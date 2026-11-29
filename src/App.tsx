@@ -12,15 +12,8 @@ import {
   preloadImages,
 } from './utils/assetLoader';
 import { AmbientBirthdayMusic } from './utils/audioPlayer';
-import {
-  HiddenSecretId,
-  getHiddenSecret,
-  recordDiscoveredSecret,
-} from './utils/hiddenInteractions';
 import { CandlelightOverlay } from './components/CandlelightOverlay';
-import { FloatingHeartsOverlay } from './components/FloatingHeartsOverlay';
 import { SceneHeader } from './components/SceneHeader';
-import { SecretRevealModal } from './components/SecretRevealModal';
 import { IntroScene } from './components/scenes/IntroScene';
 import { HeroScene } from './components/scenes/HeroScene';
 import { PolaroidsScene } from './components/scenes/PolaroidsScene';
@@ -42,9 +35,6 @@ export default function App() {
     )
   );
   const [savedWish, setSavedWish] = useState('');
-  const [hasInteracted, setHasInteracted] = useState(false);
-  const [discoveredSecrets, setDiscoveredSecrets] = useState<HiddenSecretId[]>([]);
-  const [activeSecretId, setActiveSecretId] = useState<HiddenSecretId | null>(null);
 
   // Preload all 12 images with loading state
   const [preload, setPreload] = useState<PreloadProgress>({
@@ -73,23 +63,21 @@ export default function App() {
     const engine = new AmbientBirthdayMusic();
     musicRef.current = engine;
 
-    const unlockAudioAndEffects = () => {
-      setHasInteracted(true);
+    const unlockAudio = () => {
       engine.start();
     };
 
-    window.addEventListener('pointerdown', unlockAudioAndEffects, { once: true, passive: true });
-    window.addEventListener('keydown', unlockAudioAndEffects, { once: true });
+    window.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
+    window.addEventListener('keydown', unlockAudio, { once: true });
 
     return () => {
-      window.removeEventListener('pointerdown', unlockAudioAndEffects);
-      window.removeEventListener('keydown', unlockAudioAndEffects);
+      window.removeEventListener('pointerdown', unlockAudio);
+      window.removeEventListener('keydown', unlockAudio);
       engine.dispose();
     };
   }, []);
 
   const handleToggleMute = () => {
-    setHasInteracted(true);
     setIsMuted((prev) => {
       const next = !prev;
       const engine = musicRef.current;
@@ -104,7 +92,6 @@ export default function App() {
   };
 
   const handleToggleSongPlay = () => {
-    setHasInteracted(true);
     setIsSongPlaying((prev) => {
       const next = !prev;
       const engine = musicRef.current;
@@ -119,15 +106,7 @@ export default function App() {
     });
   };
 
-  const handleRevealSecret = (secretId: HiddenSecretId) => {
-    setHasInteracted(true);
-    setDiscoveredSecrets((prev) => recordDiscoveredSecret(prev, secretId));
-    setActiveSecretId(secretId);
-  };
-
   const handleNext = () => {
-    setHasInteracted(true);
-    setActiveSecretId(null);
     if (isSongPlaying) {
       musicRef.current?.start();
     }
@@ -135,14 +114,10 @@ export default function App() {
   };
 
   const handleBack = () => {
-    setHasInteracted(true);
-    setActiveSecretId(null);
     setScene((current) => getPrevScene(current));
   };
 
   const handleReplay = () => {
-    setHasInteracted(true);
-    setActiveSecretId(null);
     setSavedWish('');
     setScene('intro');
   };
@@ -178,7 +153,6 @@ export default function App() {
           </div>
         ) : (
           <>
-            <FloatingHeartsOverlay active={hasInteracted} scene={scene} />
             <CandlelightOverlay scene={scene} />
 
             <SceneHeader
@@ -207,65 +181,27 @@ export default function App() {
                       onToggleMute={handleToggleMute}
                       onTogglePlay={handleToggleSongPlay}
                       getSongProgress={() => musicRef.current?.getProgressPercent() ?? 0}
-                      onRevealSecret={() => handleRevealSecret('intro')}
                       onNext={handleNext}
                     />
                   )}
-                  {scene === 'hero' && (
-                    <HeroScene
-                      onRevealSecret={() => handleRevealSecret('hero')}
-                      onNext={handleNext}
-                    />
-                  )}
-                  {scene === 'polaroids' && (
-                    <PolaroidsScene
-                      onRevealSecret={() => handleRevealSecret('polaroids')}
-                      onNext={handleNext}
-                    />
-                  )}
-                  {scene === 'magazine' && (
-                    <MagazineScene
-                      onRevealSecret={() => handleRevealSecret('magazine')}
-                      onNext={handleNext}
-                    />
-                  )}
-                  {scene === 'collage' && (
-                    <CollageScene
-                      onRevealSecret={() => handleRevealSecret('collage')}
-                      onNext={handleNext}
-                    />
-                  )}
+                  {scene === 'hero' && <HeroScene onNext={handleNext} />}
+                  {scene === 'polaroids' && <PolaroidsScene onNext={handleNext} />}
+                  {scene === 'magazine' && <MagazineScene onNext={handleNext} />}
+                  {scene === 'collage' && <CollageScene onNext={handleNext} />}
                   {scene === 'wish' && (
                     <WishScene
                       savedWish={savedWish}
                       onSaveWish={setSavedWish}
-                      onRevealSecret={() => handleRevealSecret('wish')}
                       onNext={handleNext}
                     />
                   )}
-                  {scene === 'idcard' && (
-                    <IdCardScene
-                      onRevealSecret={() => handleRevealSecret('idcard')}
-                      onNext={handleNext}
-                    />
-                  )}
+                  {scene === 'idcard' && <IdCardScene onNext={handleNext} />}
                   {scene === 'chat' && (
-                    <ChatScene
-                      savedWish={savedWish}
-                      hasGlobalHearts={hasInteracted}
-                      onRevealSecret={() => handleRevealSecret('chat')}
-                      onReplay={handleReplay}
-                    />
+                    <ChatScene savedWish={savedWish} onReplay={handleReplay} />
                   )}
                 </motion.div>
               </AnimatePresence>
             </main>
-
-            <SecretRevealModal
-              secret={activeSecretId ? getHiddenSecret(activeSecretId) : null}
-              discoveredCount={discoveredSecrets.length}
-              onClose={() => setActiveSecretId(null)}
-            />
           </>
         )}
       </div>

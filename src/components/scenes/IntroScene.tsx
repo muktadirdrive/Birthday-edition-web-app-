@@ -16,7 +16,6 @@ interface IntroSceneProps {
   onToggleMute?: () => void;
   onTogglePlay?: () => void;
   getSongProgress?: () => number;
-  onRevealSecret?: () => void;
   onNext: () => void;
 }
 
@@ -30,7 +29,6 @@ export function IntroScene({
   onToggleMute,
   onTogglePlay,
   getSongProgress,
-  onRevealSecret,
   onNext,
 }: IntroSceneProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -136,20 +134,12 @@ export function IntroScene({
           <span />
         )}
 
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onRevealSecret?.();
-          }}
-          aria-label="Preview badge — discover a hidden birthday note"
-          className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1 min-h-[32px] rounded-full bg-[#FAF9F6]/10 border border-[#FAF9F6]/20 backdrop-blur-md font-mono text-[11px] font-bold tracking-widest text-[#FAF9F6]/90 hover:bg-[#FAF9F6]/20 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
-        >
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF9F6]/10 border border-[#FAF9F6]/20 backdrop-blur-md font-mono text-[11px] font-bold tracking-widest text-[#FAF9F6]/90">
           <span aria-hidden="true" className="text-[#F59E0B] text-[10px]">
             ▶
           </span>
           <span>PREVIEW</span>
-        </button>
+        </span>
       </div>
 
       {/* Center Stage: Vertical Slot-Machine Roll -> Scales up 20 & fades in emotional intro */}

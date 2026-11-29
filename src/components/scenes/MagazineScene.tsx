@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
-  BookOpen,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -11,7 +10,6 @@ import {
   RectangleHorizontal,
   Repeat,
   RotateCw,
-  ScrollText,
   X,
 } from 'lucide-react';
 import {
@@ -24,19 +22,11 @@ import {
   getPrevTurnedSheets,
   getSheetForPage,
   getSheetZIndex,
-  getVisibleSpread,
 } from '../../utils/magazineBook';
-import {
-  buildEditorialSpreadGroups,
-  computeNextSpreadIndex,
-  resolveActiveSpreadFromRatios,
-} from '../../utils/editorialObserver';
-import { EditorialObserverScope } from '../EditorialReveal';
 import { MagazinePageContent } from '../MagazinePages';
 import { PhotoFrame } from '../PhotoFrame';
 
 interface MagazineSceneProps {
-  onRevealSecret?: () => void;
   onNext: () => void;
 }
 
@@ -147,17 +137,11 @@ function CreamDoodleBackdrop() {
   );
 }
 
-export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
-  const [viewMode, setViewMode] = useState<'scroll' | 'book'>('scroll');
+export function MagazineScene({ onNext }: MagazineSceneProps) {
   const [turnedSheets, setTurnedSheets] = useState(0);
   const [mobilePage, setMobilePage] = useState(1);
   const [mobileDirection, setMobileDirection] = useState<1 | -1>(1);
   const [isMobileViewport, setIsMobileViewport] = useState(false);
-
-  const [activeScrollSpread, setActiveScrollSpread] = useState(0);
-  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
-  const spreadElementRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const spreadRatiosRef = useRef<Record<number, number>>({});
 
   const [activeFlipSheet, setActiveFlipSheet] = useState<number | null>(null);
   const flipTimerRef = useRef<number | null>(null);
@@ -170,8 +154,6 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
   const [showShareModal, setShowShareModal] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const scrollGroups = buildEditorialSpreadGroups(isMobileViewport);
-
   useEffect(() => {
     const media = window.matchMedia('(max-width: 767px)');
     const syncViewport = () => setIsMobileViewport(media.matches);
@@ -179,39 +161,6 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
     media.addEventListener('change', syncViewport);
     return () => media.removeEventListener('change', syncViewport);
   }, []);
-
-  useEffect(() => {
-    if (viewMode !== 'scroll') return;
-    const root = scrollContainerRef.current;
-    if (!root || typeof IntersectionObserver !== 'function') return;
-
-    spreadRatiosRef.current = {};
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const idxAttr = entry.target.getAttribute('data-spread-index');
-          if (idxAttr === null) continue;
-          const idx = Number(idxAttr);
-          spreadRatiosRef.current[idx] = entry.isIntersecting
-            ? entry.intersectionRatio
-            : 0;
-        }
-        setActiveScrollSpread((prev) =>
-          resolveActiveSpreadFromRatios(spreadRatiosRef.current, prev)
-        );
-      },
-      {
-        root,
-        threshold: [0.15, 0.35, 0.6, 0.85],
-      }
-    );
-
-    spreadElementRefs.current.forEach((el) => {
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, [viewMode, isMobileViewport]);
 
   useEffect(() => {
     return () => {
@@ -236,22 +185,7 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
     }, 880);
   };
 
-  const scrollToSpreadIndex = (spreadIdx: number) => {
-    const clamped = Math.max(0, Math.min(scrollGroups.length - 1, spreadIdx));
-    setActiveScrollSpread(clamped);
-    spreadElementRefs.current[clamped]?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'center',
-    });
-  };
-
   const handleNextSpread = () => {
-    if (viewMode === 'scroll') {
-      scrollToSpreadIndex(
-        computeNextSpreadIndex(activeScrollSpread, 1, scrollGroups.length)
-      );
-      return;
-    }
     if (isMobileViewport) {
       if (mobilePage >= TOTAL_MAGAZINE_PAGES) return;
       setMobileDirection(1);
@@ -264,12 +198,6 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
   };
 
   const handlePrevSpread = () => {
-    if (viewMode === 'scroll') {
-      scrollToSpreadIndex(
-        computeNextSpreadIndex(activeScrollSpread, -1, scrollGroups.length)
-      );
-      return;
-    }
     if (isMobileViewport) {
       if (mobilePage <= 1) return;
       setMobileDirection(-1);
@@ -283,13 +211,6 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
   };
 
   const handleJumpToPage = (pageNumber: number) => {
-    if (viewMode === 'scroll') {
-      const targetSpreadIdx = isMobileViewport
-        ? clampSinglePage(pageNumber) - 1
-        : getSheetForPage(pageNumber);
-      scrollToSpreadIndex(targetSpreadIdx);
-      return;
-    }
     if (isMobileViewport) {
       setMobileDirection(pageNumber >= mobilePage ? 1 : -1);
       setMobilePage(clampSinglePage(pageNumber));
@@ -305,17 +226,6 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
   useEffect(() => {
     if (!autoFlip) return;
     const timer = window.setInterval(() => {
-      if (viewMode === 'scroll') {
-        setActiveScrollSpread((prev) => {
-          const next = prev >= scrollGroups.length - 1 ? 0 : prev + 1;
-          spreadElementRefs.current[next]?.scrollIntoView({
-            behavior: 'smooth',
-            block: 'center',
-          });
-          return next;
-        });
-        return;
-      }
       if (isMobileViewport) {
         setMobileDirection(1);
         setMobilePage((p) => (p >= TOTAL_MAGAZINE_PAGES ? 1 : p + 1));
@@ -328,7 +238,7 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
       }
     }, 2400);
     return () => window.clearInterval(timer);
-  }, [autoFlip, isMobileViewport, viewMode, scrollGroups.length]);
+  }, [autoFlip, isMobileViewport]);
 
   const handleCopyShareLink = async () => {
     try {
@@ -341,30 +251,18 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
     }
   };
 
-  const isAtStart =
-    viewMode === 'scroll'
-      ? activeScrollSpread <= 0
-      : isMobileViewport
-        ? mobilePage <= 1
-        : turnedSheets <= 0;
-  const isAtEnd =
-    viewMode === 'scroll'
-      ? activeScrollSpread >= scrollGroups.length - 1
-      : isMobileViewport
-        ? mobilePage >= TOTAL_MAGAZINE_PAGES
-        : turnedSheets >= TOTAL_MAGAZINE_SHEETS;
+  const isAtStart = isMobileViewport ? mobilePage <= 1 : turnedSheets <= 0;
+  const isAtEnd = isMobileViewport
+    ? mobilePage >= TOTAL_MAGAZINE_PAGES
+    : turnedSheets >= TOTAL_MAGAZINE_SHEETS;
 
-  const indicatorLabel =
-    viewMode === 'scroll'
-      ? formatMagazineIndicator(
-          activeScrollSpread,
-          isMobileViewport,
-          activeScrollSpread + 1
-        )
-      : formatMagazineIndicator(turnedSheets, isMobileViewport, mobilePage);
+  const indicatorLabel = formatMagazineIndicator(
+    turnedSheets,
+    isMobileViewport,
+    mobilePage
+  );
   const deskTiltDeg = ROTATE_ANGLES[rotateIndex];
   const centerOffsetPercent = getBookCenterOffsetPercent(turnedSheets);
-  const visibleSpread = getVisibleSpread(turnedSheets);
 
   return (
     <section
@@ -388,31 +286,6 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
           >
             <Repeat className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{autoFlip ? 'AUTO FLIP · ON' : 'AUTO FLIP'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              setViewMode((mode) => (mode === 'scroll' ? 'book' : 'scroll'))
-            }
-            aria-pressed={viewMode === 'book'}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-full font-mono text-[11px] font-bold tracking-wider border transition-colors whitespace-nowrap ${
-              viewMode === 'book'
-                ? 'bg-[#111111] text-[#FAF9F6] border-[#111111]'
-                : 'bg-[#FAF9F6]/90 text-[#111111] border-[#111111]/18 hover:border-[#111111]'
-            }`}
-          >
-            {viewMode === 'book' ? (
-              <>
-                <ScrollText className="w-3.5 h-3.5 text-[#F59E0B]" aria-hidden="true" />
-                <span>SCROLL ISSUE</span>
-              </>
-            ) : (
-              <>
-                <BookOpen className="w-3.5 h-3.5 text-[#F59E0B]" aria-hidden="true" />
-                <span>3D BOOK</span>
-              </>
-            )}
           </button>
 
           <button
@@ -443,82 +316,8 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
         </button>
       </div>
 
-      {/* Centered Magazine Stage (Editorial Scroll OR 3D Flip Book) */}
-      {viewMode === 'scroll' ? (
-        <div
-          ref={scrollContainerRef}
-          data-testid="magazine-scroll-stage"
-          className="relative z-20 flex-1 min-h-0 w-full max-w-5xl mx-auto overflow-y-auto px-2 sm:px-4 py-4 sm:py-6 scroll-smooth"
-        >
-          <EditorialObserverScope scrollRootRef={scrollContainerRef} pageVisible>
-            <motion.div
-              animate={{ rotate: deskTiltDeg }}
-              transition={{ type: 'spring', stiffness: 160, damping: 18 }}
-              className={`flex flex-col items-center gap-7 sm:gap-10 pb-6 ${
-                isWideFrame
-                  ? 'rounded-3xl bg-[#161513]/95 p-4 sm:p-8 shadow-2xl border border-[#111111]/20'
-                  : ''
-              }`}
-            >
-              {scrollGroups.map((group) => {
-                const isSingle = group.pages.length === 1;
-                return (
-                  <div
-                    key={`spread-${group.spreadIndex}`}
-                    ref={(el) => {
-                      spreadElementRefs.current[group.spreadIndex] = el;
-                    }}
-                    data-spread-index={group.spreadIndex}
-                    className={`w-full flex justify-center ${
-                      isSingle
-                        ? 'max-w-[345px] sm:max-w-[385px]'
-                        : 'max-w-[680px] lg:max-w-[780px]'
-                    }`}
-                  >
-                    <div
-                      className={`w-full grid ${
-                        isSingle ? 'grid-cols-1' : 'grid-cols-2'
-                      } rounded-md overflow-hidden border border-[#111111]/18 bg-[#FAF9F6] book-shadow-spread`}
-                    >
-                      {group.pages.map((pageNum, idx) => (
-                        <div
-                          key={pageNum}
-                          className={`relative aspect-[3/4.15] w-full overflow-hidden ${
-                            !isSingle && idx === 0
-                              ? 'border-r border-[#111111]/12'
-                              : ''
-                          }`}
-                        >
-                          <MagazinePageContent
-                            pageNumber={pageNum}
-                            isPlayingTrack={isPlayingTrack}
-                            onToggleTrack={() => setIsPlayingTrack((p) => !p)}
-                            onJumpToPage={handleJumpToPage}
-                          />
-                          {!isSingle && (
-                            <div
-                              aria-hidden="true"
-                              className={`pointer-events-none absolute inset-y-0 w-7 ${
-                                idx === 0
-                                  ? 'right-0 bg-gradient-to-l from-[#111111]/14 to-transparent'
-                                  : 'left-0 bg-gradient-to-r from-[#111111]/14 to-transparent'
-                              }`}
-                            />
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
-            </motion.div>
-          </EditorialObserverScope>
-        </div>
-      ) : (
-      <div
-        data-testid="magazine-book-stage"
-        className="relative z-20 flex-1 w-full max-w-6xl mx-auto flex items-center justify-center py-3"
-      >
+      {/* Centered 3D Magazine Stage */}
+      <div className="relative z-20 flex-1 w-full max-w-6xl mx-auto flex items-center justify-center py-3">
         <motion.div
           animate={{ rotate: deskTiltDeg }}
           transition={{ type: 'spring', stiffness: 160, damping: 18 }}
@@ -578,8 +377,6 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
                       turnedSheets,
                       activeFlipSheet
                     );
-                    const isFrontVisible = visibleSpread.rightPage === frontPage;
-                    const isBackVisible = visibleSpread.leftPage === backPage;
 
                     return (
                       <motion.div
@@ -598,14 +395,12 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
                           onClick={handleNextSpread}
                           className="group/page absolute inset-0 backface-hidden rounded-r-md overflow-hidden border border-[#111111]/15 bg-[#FAF9F6] cursor-pointer"
                         >
-                          <EditorialObserverScope pageVisible={isFrontVisible}>
-                            <MagazinePageContent
-                              pageNumber={frontPage}
-                              isPlayingTrack={isPlayingTrack}
-                              onToggleTrack={() => setIsPlayingTrack((p) => !p)}
-                              onJumpToPage={handleJumpToPage}
-                            />
-                          </EditorialObserverScope>
+                          <MagazinePageContent
+                            pageNumber={frontPage}
+                            isPlayingTrack={isPlayingTrack}
+                            onToggleTrack={() => setIsPlayingTrack((p) => !p)}
+                            onJumpToPage={handleJumpToPage}
+                          />
 
                           {/* Spine Gutter Shading */}
                           <div
@@ -643,14 +438,12 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
                           onClick={handlePrevSpread}
                           className="group/page absolute inset-0 backface-hidden rotate-y-180 rounded-l-md overflow-hidden border border-[#111111]/15 bg-[#FAF9F6] cursor-pointer"
                         >
-                          <EditorialObserverScope pageVisible={isBackVisible}>
-                            <MagazinePageContent
-                              pageNumber={backPage}
-                              isPlayingTrack={isPlayingTrack}
-                              onToggleTrack={() => setIsPlayingTrack((p) => !p)}
-                              onJumpToPage={handleJumpToPage}
-                            />
-                          </EditorialObserverScope>
+                          <MagazinePageContent
+                            pageNumber={backPage}
+                            isPlayingTrack={isPlayingTrack}
+                            onToggleTrack={() => setIsPlayingTrack((p) => !p)}
+                            onJumpToPage={handleJumpToPage}
+                          />
 
                           {/* Spine Gutter Shading (Mirrored on right edge of left page) */}
                           <div
@@ -725,14 +518,12 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
                   onClick={handleNextSpread}
                   className="relative w-full aspect-[3/4.15] rounded-md overflow-hidden border border-[#111111]/18 bg-[#FAF9F6] book-shadow-spread"
                 >
-                  <EditorialObserverScope pageVisible>
-                    <MagazinePageContent
-                      pageNumber={mobilePage}
-                      isPlayingTrack={isPlayingTrack}
-                      onToggleTrack={() => setIsPlayingTrack((p) => !p)}
-                      onJumpToPage={handleJumpToPage}
-                    />
-                  </EditorialObserverScope>
+                  <MagazinePageContent
+                    pageNumber={mobilePage}
+                    isPlayingTrack={isPlayingTrack}
+                    onToggleTrack={() => setIsPlayingTrack((p) => !p)}
+                    onJumpToPage={handleJumpToPage}
+                  />
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-[#111111]/14 to-transparent"
@@ -743,7 +534,6 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
           )}
         </motion.div>
       </div>
-      )}
 
       {/* Bottom Pill Control Bar */}
       <div className="relative z-30 w-full flex justify-center pt-1">
@@ -762,16 +552,13 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
             <span>PREV</span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => onRevealSecret?.()}
+          <span
             aria-live="polite"
-            aria-label={`Magazine page ${indicatorLabel} — tap for a hidden editor note`}
             data-testid="magazine-page-indicator"
-            className="px-3 py-1.5 rounded-full bg-[#F2ECE0] font-mono text-[11px] font-bold tracking-wider text-[#111111] hover:bg-[#F59E0B]/30 transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+            className="px-3 py-1.5 rounded-full bg-[#F2ECE0] font-mono text-[11px] font-bold tracking-wider text-[#111111] whitespace-nowrap"
           >
             {indicatorLabel}
-          </button>
+          </span>
 
           <button
             type="button"

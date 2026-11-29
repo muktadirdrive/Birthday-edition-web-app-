@@ -3,11 +3,9 @@ import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { ArrowRight, Cake, RotateCw } from 'lucide-react';
 import { ID_CARD_DATA } from '../../data/birthdayData';
 import { computePendulumTilt, getFlipAriaLabel } from '../../utils/lanyardCard';
-import { NextYearCountdown } from '../NextYearCountdown';
 import { PhotoFrame } from '../PhotoFrame';
 
 interface IdCardSceneProps {
-  onRevealSecret?: () => void;
   onNext: () => void;
 }
 
@@ -113,7 +111,7 @@ function SilverLanyardClip() {
   );
 }
 
-export function IdCardScene({ onRevealSecret, onNext }: IdCardSceneProps) {
+export function IdCardScene({ onNext }: IdCardSceneProps) {
   const [isFlipped, setIsFlipped] = useState(false);
   const draggedRef = useRef(false);
 
@@ -155,13 +153,8 @@ export function IdCardScene({ onRevealSecret, onNext }: IdCardSceneProps) {
           style={{ transformOrigin: 'top center' }}
           className="flex flex-col items-center"
         >
-          {/* Black Lanyard Ribbon with Repeating Gold Script Text (Secret VIP Perk Trigger) */}
-          <button
-            type="button"
-            onClick={() => onRevealSecret?.()}
-            aria-label="Birthday lanyard ribbon — unlock a secret VIP perk"
-            className="relative w-9 sm:w-11 h-[clamp(48px,10.5dvh,132px)] bg-[#111111] border-x border-[#F59E0B]/35 shadow-md overflow-hidden flex flex-col items-center justify-center gap-2.5 py-2 cursor-pointer hover:border-[#F59E0B]/85 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
-          >
+          {/* Black Lanyard Ribbon with Repeating Gold Script Text */}
+          <div className="relative w-9 sm:w-11 h-[clamp(58px,13dvh,148px)] bg-[#111111] border-x border-[#F59E0B]/35 shadow-md overflow-hidden flex flex-col items-center justify-center gap-2.5 py-2">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-y-0 left-1 w-px bg-[#F59E0B]/20"
@@ -179,7 +172,7 @@ export function IdCardScene({ onRevealSecret, onNext }: IdCardSceneProps) {
                 happy birthday sweety
               </span>
             ))}
-          </button>
+          </div>
 
           {/* Silver Metal Clip */}
           <SilverLanyardClip />
@@ -204,7 +197,7 @@ export function IdCardScene({ onRevealSecret, onNext }: IdCardSceneProps) {
               rotate: smoothTilt,
               transformOrigin: 'top center',
             }}
-            className="-mt-2.5 touch-none cursor-grab active:cursor-grabbing perspective-1000 w-[clamp(202px,32dvh,280px)] will-change-transform"
+            className="-mt-2.5 touch-none cursor-grab active:cursor-grabbing perspective-1000 w-[clamp(216px,35dvh,288px)] will-change-transform"
           >
             <button
               type="button"
@@ -258,7 +251,7 @@ export function IdCardScene({ onRevealSecret, onNext }: IdCardSceneProps) {
                   </div>
 
                   {/* Bottom Code & Subtle Hint */}
-                  <div className="relative z-10 pt-2.5 border-t border-[#111111]/15 flex items-center justify-between gap-2 font-mono text-[8.5px] sm:text-[10px] text-[#111111]/65 whitespace-nowrap">
+                  <div className="relative z-10 pt-3 border-t border-[#111111]/15 flex items-center justify-between font-mono text-[10px] text-[#111111]/65">
                     <span>{ID_CARD_DATA.citizenCode}</span>
                     <span>DRAG · TAP TO FLIP</span>
                   </div>
@@ -307,11 +300,8 @@ export function IdCardScene({ onRevealSecret, onNext }: IdCardSceneProps) {
         </motion.div>
       </div>
 
-      {/* Subtle Countdown to Next Year */}
-      <NextYearCountdown />
-
       {/* Bottom Controls: Show back & Continue */}
-      <div className="relative z-20 shrink-0 w-full max-w-md mx-auto flex flex-wrap items-center justify-center gap-3 pt-1.5 sm:pt-2.5">
+      <div className="relative z-20 shrink-0 w-full max-w-md mx-auto flex flex-wrap items-center justify-center gap-3 pt-2 sm:pt-3">
         <button
           type="button"
           onClick={() => setIsFlipped((prev) => !prev)}

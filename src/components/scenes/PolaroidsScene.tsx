@@ -18,7 +18,6 @@ import {
 import { PhotoFrame } from '../PhotoFrame';
 
 interface PolaroidsSceneProps {
-  onRevealSecret?: () => void;
   onNext: () => void;
 }
 
@@ -29,7 +28,7 @@ const BUTTERFLIES = [
   { id: 'b4', color: '#F59E0B', startX: '84%', startY: '62%', dx: [0, -65, 30, 0], dy: [0, -50, 35, 0], dur: 10 },
 ];
 
-export function PolaroidsScene({ onRevealSecret, onNext }: PolaroidsSceneProps) {
+export function PolaroidsScene({ onNext }: PolaroidsSceneProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const draggedRef = useRef(false);
 
@@ -115,18 +114,13 @@ export function PolaroidsScene({ onRevealSecret, onNext }: PolaroidsSceneProps) 
       className="relative h-[100dvh] w-full flex flex-col justify-between pt-14 pb-3 sm:pt-16 sm:pb-5 px-3 sm:px-8 md:px-10 grid-paper-beige overflow-hidden select-none"
     >
       {/* Top Subtitle */}
-      <div className="relative z-20 max-w-7xl mx-auto w-full flex items-center justify-between gap-2 pt-2 shrink-0">
-        <p className="font-mono text-[10px] sm:text-xs tracking-[0.16em] sm:tracking-[0.2em] text-[#111111]/65 uppercase truncate">
-          Drag cards · Tap frame to flip
+      <div className="relative z-20 max-w-7xl mx-auto w-full flex items-center justify-between gap-4 pt-2 shrink-0">
+        <p className="font-mono text-[10px] sm:text-xs tracking-[0.2em] text-[#111111]/65 uppercase">
+          Drag cards around · Tap any frame to flip
         </p>
-        <button
-          type="button"
-          onClick={() => onRevealSecret?.()}
-          aria-label="10 Moments for Sweety — discover a hidden memory note"
-          className="font-script text-lg sm:text-2xl text-[#111111]/80 hover:text-[#D97706] transition-colors cursor-pointer shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] rounded-md px-1"
-        >
+        <span className="font-script text-xl sm:text-2xl text-[#111111]/80 hidden sm:inline">
           10 Moments for Sweety
-        </button>
+        </span>
       </div>
 
       {/* Scattered Polaroids Stage */}

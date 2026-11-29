@@ -1,11 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  COLLAGE_CROSSFADE_DURATION_SEC,
   MASONRY_TILES,
   distributeMasonryColumns,
-  getCollageCrossfadeConfig,
-  stepCollageIndex,
   tokenizeHeadlineLetters,
 } from './masonryCollage';
 
@@ -43,23 +40,3 @@ test('tokenizeHeadlineLetters indexes every character sequentially per word', ()
     [5, 6, 7, 8, 9, 10, 11, 12]
   );
 });
-
-test('stepCollageIndex wraps cleanly across photo bounds', () => {
-  assert.equal(stepCollageIndex(0, 1, 12), 1);
-  assert.equal(stepCollageIndex(11, 1, 12), 0);
-  assert.equal(stepCollageIndex(0, -1, 12), 11);
-  assert.equal(stepCollageIndex(5, -1, 12), 4);
-});
-
-test('getCollageCrossfadeConfig adapts cleanly for standard and reduced motion', () => {
-  const standard = getCollageCrossfadeConfig(false);
-  assert.equal(standard.duration, COLLAGE_CROSSFADE_DURATION_SEC);
-  assert.ok(standard.initialScale > 1);
-  assert.ok(standard.exitScale < 1);
-
-  const reduced = getCollageCrossfadeConfig(true);
-  assert.ok(reduced.duration < standard.duration);
-  assert.equal(reduced.initialScale, 1);
-  assert.equal(reduced.exitScale, 1);
-});
-

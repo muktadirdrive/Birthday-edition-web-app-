@@ -122,7 +122,6 @@ export function HeroScene({ onNext }: HeroSceneProps) {
               height: bubble.sizePx,
               background: bubble.backgroundGradient,
               border: `1px solid ${bubble.borderColor}`,
-              boxShadow: bubble.glowShadow,
             }}
             initial={{
               y: 0,
@@ -207,7 +206,7 @@ export function HeroScene({ onNext }: HeroSceneProps) {
           >
             <svg
               viewBox={`0 0 ${RIBBON_VIEWBOX.width} ${RIBBON_VIEWBOX.height}`}
-              className="w-full h-full overflow-visible pointer-events-none drop-shadow-[0_0_8px_rgba(245,158,11,0.22)]"
+              className="w-full h-full overflow-visible pointer-events-none"
               aria-hidden="true"
             >
               <path
@@ -229,7 +228,7 @@ export function HeroScene({ onNext }: HeroSceneProps) {
                 }}
                 className="group absolute top-0 left-0 will-change-transform"
               >
-                <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-[74px] md:h-[74px] p-1 bg-[#FAF9F6] border border-[#111111]/20 rounded-sm shadow-[0_6px_16px_-4px_rgba(17,17,17,0.18),0_0_20px_3px_rgba(245,158,11,0.2)] group-hover:shadow-[0_10px_24px_-6px_rgba(17,17,17,0.24),0_0_28px_6px_rgba(245,158,11,0.36)] transition-[transform,box-shadow] duration-200 group-hover:scale-110 group-hover:z-20">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-[74px] md:h-[74px] p-1 bg-[#FAF9F6] border border-[#111111]/20 rounded-sm shadow-sm transition-transform duration-200 group-hover:scale-110 group-hover:z-20">
                   <PhotoFrame
                     src={tile.photo}
                     alt={tile.label}

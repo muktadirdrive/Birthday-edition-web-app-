@@ -124,16 +124,12 @@ export function FloatingHeroPolaroids() {
                 onBlur={() => setHoveredId((prev) => (prev === item.id ? null : prev))}
                 aria-label={`Open Polaroid caption: ${item.title}`}
                 aria-pressed={isSelected}
-                className={`relative group flex flex-col items-center w-[60px] sm:w-[70px] lg:w-[80px] p-1 pb-2.5 sm:p-1.5 sm:pb-3 rounded-[3px] bg-[#FAF9F6] border transition-[border-color,box-shadow,transform] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] active:scale-95 ${
+                className={`group flex flex-col items-center w-[60px] sm:w-[70px] lg:w-[80px] p-1 pb-2.5 sm:p-1.5 sm:pb-3 rounded-[3px] bg-[#FAF9F6] shadow-[0_10px_24px_-10px_rgba(17,17,17,0.34)] border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] active:scale-95 ${
                   isSelected
-                    ? 'border-[#F59E0B] ring-2 ring-[#F59E0B]/45 shadow-[0_12px_28px_-8px_rgba(17,17,17,0.28),0_0_32px_6px_rgba(245,158,11,0.38),0_0_56px_12px_rgba(251,191,36,0.2)]'
-                    : 'border-[#111111]/15 shadow-[0_10px_24px_-10px_rgba(17,17,17,0.28),0_0_24px_4px_rgba(245,158,11,0.22),0_0_46px_10px_rgba(251,191,36,0.12)] hover:border-[#F59E0B]/70 hover:shadow-[0_12px_28px_-8px_rgba(17,17,17,0.28),0_0_30px_6px_rgba(245,158,11,0.32),0_0_52px_12px_rgba(251,191,36,0.18)]'
+                    ? 'border-[#F59E0B] ring-2 ring-[#F59E0B]/45'
+                    : 'border-[#111111]/15 hover:border-[#F59E0B]/70'
                 }`}
               >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-2.5 -z-10 rounded-xl bg-[radial-gradient(circle,rgba(251,191,36,0.34)_0%,rgba(244,114,182,0.14)_52%,transparent_76%)] blur-md opacity-80 group-hover:opacity-100 transition-opacity duration-300"
-                />
                 <div className="w-full aspect-square overflow-hidden bg-[#D9D3C5]/50">
                   <PhotoFrame
                     src={item.photo}
@@ -163,7 +159,7 @@ export function FloatingHeroPolaroids() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-4 sm:bottom-7 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-md bg-[#FAF9F6]/96 backdrop-blur-md border border-[#F59E0B]/30 rounded-xl p-3 sm:p-3.5 shadow-[0_22px_48px_-14px_rgba(17,17,17,0.32),0_0_36px_6px_rgba(245,158,11,0.2)] flex items-center gap-3.5"
+            className="fixed bottom-4 sm:bottom-7 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-md bg-[#FAF9F6]/96 backdrop-blur-md border border-[#111111]/15 rounded-xl p-3 sm:p-3.5 shadow-[0_22px_48px_-14px_rgba(17,17,17,0.36)] flex items-center gap-3.5"
           >
             <div className="shrink-0 w-16 sm:w-20 p-1 pb-2.5 bg-[#FFFFFF] border border-[#111111]/15 rounded-[3px] shadow-sm -rotate-2">
               <div className="w-full aspect-square overflow-hidden">
