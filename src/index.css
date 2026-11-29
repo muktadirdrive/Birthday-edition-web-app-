@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", "Space Grotesk", sans-serif;
+  --font-grotesk: "Space Grotesk", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-script: "Dancing Script", cursive;
+  --font-chat: "Outfit", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #FAF9F6;
+  --color-ink: #111111;
+  --color-amber-accent: #F59E0B;
+  --color-beige-warm: #D9D3C5;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #FAF9F6;
+    color: #111111;
+    font-family: "Space Grotesk", sans-serif;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a[href],
+  input {
+    touch-action: manipulation;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+.paper-grain {
+  background-image: radial-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.grid-paper-beige {
+  background-color: #CFC9BB;
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.065) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.rotate-y-neg-180 {
+  transform: rotateY(-180deg);
+}
+
+.perspective-2200 {
+  perspective: 2200px;
+}
+
+.origin-left-spine {
+  transform-origin: left center;
+}
+
+.book-shadow-spread {
+  box-shadow:
+    0 24px 55px -16px rgba(17, 17, 17, 0.28),
+    0 8px 20px -8px rgba(17, 17, 17, 0.14);
+}
+
