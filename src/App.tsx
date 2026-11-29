@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import {
   SceneId,
   getNextScene,
@@ -268,6 +269,7 @@ export default function App() {
             />
           </>
         )}
+        <SpeedInsights />
       </div>
     </MotionConfig>
   );
