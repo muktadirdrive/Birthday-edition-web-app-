@@ -19,7 +19,7 @@ import { HeroScene } from './components/scenes/HeroScene';
 import { PolaroidsScene } from './components/scenes/PolaroidsScene';
 import { MagazineScene } from './components/scenes/MagazineScene';
 import { CollageScene } from './components/scenes/CollageScene';
-import { WishScene } from './components/scenes/WishScene';
+import BirthdaySurprise from './components/BirthdaySurprise';
 import { IdCardScene } from './components/scenes/IdCardScene';
 import { ChatScene } from './components/scenes/ChatScene';
 
@@ -34,7 +34,6 @@ export default function App() {
       typeof window !== 'undefined' ? window.location.search : ''
     )
   );
-  const [savedWish, setSavedWish] = useState('');
 
   // Preload all 12 images with loading state
   const [preload, setPreload] = useState<PreloadProgress>({
@@ -118,7 +117,6 @@ export default function App() {
   };
 
   const handleReplay = () => {
-    setSavedWish('');
     setScene('intro');
   };
 
@@ -188,16 +186,14 @@ export default function App() {
                   {scene === 'polaroids' && <PolaroidsScene onNext={handleNext} />}
                   {scene === 'magazine' && <MagazineScene onNext={handleNext} />}
                   {scene === 'collage' && <CollageScene onNext={handleNext} />}
-                  {scene === 'wish' && (
-                    <WishScene
-                      savedWish={savedWish}
-                      onSaveWish={setSavedWish}
-                      onNext={handleNext}
-                    />
+                  {scene === 'surprise' && (
+                    <div className="h-full w-full pt-14 overflow-hidden">
+                      <BirthdaySurprise onExitNext={handleNext} />
+                    </div>
                   )}
                   {scene === 'idcard' && <IdCardScene onNext={handleNext} />}
                   {scene === 'chat' && (
-                    <ChatScene savedWish={savedWish} onReplay={handleReplay} />
+                    <ChatScene onReplay={handleReplay} />
                   )}
                 </motion.div>
               </AnimatePresence>

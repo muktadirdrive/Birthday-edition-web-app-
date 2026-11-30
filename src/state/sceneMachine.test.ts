@@ -26,7 +26,7 @@ test('SCENE_ORDER follows the exact requested sequence', () => {
     'polaroids',
     'magazine',
     'collage',
-    'wish',
+    'surprise',
     'idcard',
     'chat',
   ]);
@@ -37,8 +37,8 @@ test('getNextScene advances sequentially and loops from chat back to intro', () 
   assert.equal(getNextScene('hero'), 'polaroids');
   assert.equal(getNextScene('polaroids'), 'magazine');
   assert.equal(getNextScene('magazine'), 'collage');
-  assert.equal(getNextScene('collage'), 'wish');
-  assert.equal(getNextScene('wish'), 'idcard');
+  assert.equal(getNextScene('collage'), 'surprise');
+  assert.equal(getNextScene('surprise'), 'idcard');
   assert.equal(getNextScene('idcard'), 'chat');
   assert.equal(getNextScene('chat'), 'intro');
 });
@@ -46,6 +46,8 @@ test('getNextScene advances sequentially and loops from chat back to intro', () 
 test('getPrevScene steps backward and clamps at intro', () => {
   assert.equal(getPrevScene('intro'), 'intro');
   assert.equal(getPrevScene('hero'), 'intro');
+  assert.equal(getPrevScene('idcard'), 'surprise');
+  assert.equal(getPrevScene('surprise'), 'collage');
   assert.equal(getPrevScene('chat'), 'idcard');
   assert.equal(canGoBack('intro'), false);
   assert.equal(canGoBack('hero'), true);
@@ -53,8 +55,10 @@ test('getPrevScene steps backward and clamps at intro', () => {
 
 test('getSceneIndex and getSceneProgress compute accurate positions', () => {
   assert.equal(getSceneIndex('intro'), 0);
+  assert.equal(getSceneIndex('surprise'), 5);
   assert.equal(getSceneIndex('chat'), 7);
   assert.equal(getSceneProgress('intro'), 1 / 8);
+  assert.equal(getSceneProgress('surprise'), 6 / 8);
   assert.equal(getSceneProgress('chat'), 1);
 });
 

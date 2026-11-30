@@ -19,6 +19,8 @@ import { PhotoFrame } from '../PhotoFrame';
 
 interface ChatSceneProps {
   savedWish?: string;
+  hasGlobalHearts?: boolean;
+  onRevealSecret?: () => void;
   onReplay: () => void;
 }
 
@@ -27,7 +29,11 @@ interface RenderedBubble extends ScriptedChatItem {
   showReadReceipt?: boolean;
 }
 
-export function ChatScene({ onReplay }: ChatSceneProps) {
+export function ChatScene({
+  hasGlobalHearts = false,
+  onRevealSecret,
+  onReplay,
+}: ChatSceneProps) {
   const scriptedItems = useMemo(() => buildInitialChatSequence(), []);
   const floatingHearts = useMemo(() => createFloatingHearts(16), []);
   const prefersReducedMotion = useReducedMotion();
@@ -152,12 +158,13 @@ export function ChatScene({ onReplay }: ChatSceneProps) {
       aria-label="Sweety iMessage Finale"
       className="relative h-[100dvh] w-full flex flex-col items-center justify-between px-4 pt-16 pb-5 bg-gradient-to-br from-[#4D0F2D] via-[#2C1347] to-[#0B1F4B] text-[#FAF9F6] font-chat overflow-hidden"
     >
-      {/* Floating Romantic Hearts Backdrop */}
-      <div
-        aria-hidden="true"
-        data-testid="floating-hearts-bg"
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-      >
+      {/* Floating Romantic Hearts Backdrop (fallback when global overlay has not triggered yet) */}
+      {!hasGlobalHearts && (
+        <div
+          aria-hidden="true"
+          data-testid="floating-hearts-bg"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        >
         {floatingHearts.map((heart) => (
           <motion.div
             key={heart.id}
@@ -213,7 +220,8 @@ export function ChatScene({ onReplay }: ChatSceneProps) {
             </svg>
           </motion.div>
         ))}
-      </div>
+        </div>
+      )}
 
       {/* Centered iPhone Mockup */}
       <div className="relative z-10 flex-1 min-h-0 w-full flex items-center justify-center py-1">
@@ -264,14 +272,19 @@ export function ChatScene({ onReplay }: ChatSceneProps) {
                   className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#13131A]"
                 />
               </div>
-              <div className="min-w-0 flex-1">
+              <button
+                type="button"
+                onClick={() => onRevealSecret?.()}
+                aria-label="Sweety chat contact — reveal a secret final note"
+                className="min-w-0 flex-1 text-left cursor-pointer rounded-lg px-1.5 py-0.5 -mx-1.5 hover:bg-white/6 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+              >
                 <p className="text-sm font-semibold text-white leading-tight truncate">
                   Sweety 💗
                 </p>
                 <p className="text-[11px] text-emerald-400/90 leading-tight mt-0.5">
                   iMessage · online now
                 </p>
-              </div>
+              </button>
             </div>
 
             {/* Auto-scrolling Message Thread */}

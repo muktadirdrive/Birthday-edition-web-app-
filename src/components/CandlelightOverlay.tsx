@@ -11,7 +11,12 @@ interface CandlelightOverlayProps {
  */
 export function CandlelightOverlay({ scene }: CandlelightOverlayProps) {
   const prefersReducedMotion = useReducedMotion();
-  const isDarkScene = scene === 'intro' || scene === 'collage' || scene === 'chat';
+
+  if (scene === 'intro') {
+    return null;
+  }
+
+  const isDarkScene = scene === 'collage' || scene === 'chat';
 
   const primaryGradient = isDarkScene
     ? 'radial-gradient(circle at center, rgba(245, 158, 11, 0.16) 0%, rgba(251, 146, 60, 0.08) 38%, rgba(245, 158, 11, 0) 70%)'

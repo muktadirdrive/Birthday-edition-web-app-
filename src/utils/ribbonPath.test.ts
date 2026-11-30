@@ -42,6 +42,7 @@ test('createHeroBubbles creates bounded semi-transparent circular bubbles', () =
     assert.ok(bubble.sizePx >= 24 && bubble.sizePx <= 78);
     assert.ok(bubble.durationSec >= 11);
     assert.ok(bubble.peakOpacity > 0 && bubble.peakOpacity <= 0.85);
+    assert.ok(bubble.glowShadow.includes('rgba('));
   }
 });
 

@@ -1,19 +1,25 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { type PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
+  Calendar,
   Check,
   Copy,
   Film,
   Heart,
   RectangleHorizontal,
   Repeat,
+  Sparkles,
   X,
 } from 'lucide-react';
 import {
+  LONG_PRESS_DURATION_MS,
+  LONG_PRESS_HOLD_FEEDBACK_DELAY_MS,
   SCATTERED_POLAROIDS,
   computeRotatedCardAngle,
   getNextAutoFlipIndex,
+  getPolaroidMemoryById,
+  hasExceededDragThreshold,
 } from '../../utils/polaroidDeck';
 import { PhotoFrame } from '../PhotoFrame';
 
@@ -29,8 +35,14 @@ const BUTTERFLIES = [
 ];
 
 export function PolaroidsScene({ onNext }: PolaroidsSceneProps) {
+  const prefersReducedMotion = useReducedMotion();
   const stageRef = useRef<HTMLDivElement | null>(null);
   const draggedRef = useRef(false);
+  const longPressTimerRef = useRef<number | null>(null);
+  const holdFeedbackTimerRef = useRef<number | null>(null);
+  const longPressResetTimerRef = useRef<number | null>(null);
+  const longPressTriggeredRef = useRef(false);
+  const pressOriginRef = useRef<{ x: number; y: number } | null>(null);
 
   const [flippedMap, setFlippedMap] = useState<Record<string, boolean>>({});
   const [zOrder, setZOrder] = useState<Record<string, number>>(() =>
@@ -47,6 +59,33 @@ export function PolaroidsScene({ onNext }: PolaroidsSceneProps) {
   const [filmMode, setFilmMode] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  const [pressingCardId, setPressingCardId] = useState<string | null>(null);
+  const [activeMemoryCardId, setActiveMemoryCardId] = useState<string | null>(null);
+
+  const activeMemoryCard = getPolaroidMemoryById(activeMemoryCardId);
+
+  const clearLongPressTimers = () => {
+    if (holdFeedbackTimerRef.current !== null) {
+      window.clearTimeout(holdFeedbackTimerRef.current);
+      holdFeedbackTimerRef.current = null;
+    }
+    if (longPressTimerRef.current !== null) {
+      window.clearTimeout(longPressTimerRef.current);
+      longPressTimerRef.current = null;
+    }
+    pressOriginRef.current = null;
+    setPressingCardId(null);
+  };
+
+  useEffect(() => {
+    return () => {
+      clearLongPressTimers();
+      if (longPressResetTimerRef.current !== null) {
+        window.clearTimeout(longPressResetTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!autoFlip) return;
@@ -65,20 +104,71 @@ export function PolaroidsScene({ onNext }: PolaroidsSceneProps) {
   }, [autoFlip]);
 
   useEffect(() => {
-    if (!showShareModal) return;
+    if (!showShareModal && !activeMemoryCardId) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setShowShareModal(false);
+      if (e.key === 'Escape') {
+        setShowShareModal(false);
+        setActiveMemoryCardId(null);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [showShareModal]);
+  }, [showShareModal, activeMemoryCardId]);
 
   const bringToFront = (id: string) => {
     topZRef.current += 1;
     setZOrder((prev) => ({ ...prev, [id]: topZRef.current }));
   };
 
+  const handleCardPointerDown = (
+    id: string,
+    e: ReactPointerEvent<HTMLButtonElement>
+  ) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+    clearLongPressTimers();
+    longPressTriggeredRef.current = false;
+    pressOriginRef.current = { x: e.clientX, y: e.clientY };
+
+    holdFeedbackTimerRef.current = window.setTimeout(() => {
+      setPressingCardId(id);
+    }, LONG_PRESS_HOLD_FEEDBACK_DELAY_MS);
+
+    longPressTimerRef.current = window.setTimeout(() => {
+      longPressTriggeredRef.current = true;
+      setPressingCardId(null);
+      bringToFront(id);
+      setActiveMemoryCardId(id);
+      if (longPressResetTimerRef.current !== null) {
+        window.clearTimeout(longPressResetTimerRef.current);
+      }
+      longPressResetTimerRef.current = window.setTimeout(() => {
+        longPressTriggeredRef.current = false;
+      }, 450);
+    }, LONG_PRESS_DURATION_MS);
+  };
+
+  const handleCardPointerMove = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    if (!pressOriginRef.current) return;
+    if (
+      hasExceededDragThreshold(pressOriginRef.current, {
+        x: e.clientX,
+        y: e.clientY,
+      })
+    ) {
+      clearLongPressTimers();
+    }
+  };
+
+  const handleCardPointerEnd = () => {
+    clearLongPressTimers();
+  };
+
   const handleCardClick = (id: string) => {
+    if (longPressTriggeredRef.current) {
+      longPressTriggeredRef.current = false;
+      return;
+    }
     if (draggedRef.current) {
       draggedRef.current = false;
       return;
@@ -116,7 +206,7 @@ export function PolaroidsScene({ onNext }: PolaroidsSceneProps) {
       {/* Top Subtitle */}
       <div className="relative z-20 max-w-7xl mx-auto w-full flex items-center justify-between gap-4 pt-2 shrink-0">
         <p className="font-mono text-[10px] sm:text-xs tracking-[0.2em] text-[#111111]/65 uppercase">
-          Drag cards around · Tap any frame to flip
+          Drag · Tap to flip · Long-press for memory
         </p>
         <span className="font-script text-xl sm:text-2xl text-[#111111]/80 hidden sm:inline">
           10 Moments for Sweety
@@ -189,6 +279,7 @@ export function PolaroidsScene({ onNext }: PolaroidsSceneProps) {
         <div className="h-full grid grid-cols-2 grid-rows-5 gap-2 py-1 md:block md:absolute md:inset-0">
           {SCATTERED_POLAROIDS.map((card, idx) => {
             const isFlipped = !!flippedMap[card.id];
+            const isPressing = pressingCardId === card.id;
             const angle = computeRotatedCardAngle(card.rotationDeg, rotateStep);
 
             return (
@@ -200,6 +291,7 @@ export function PolaroidsScene({ onNext }: PolaroidsSceneProps) {
                 dragMomentum={false}
                 onDragStart={() => {
                   draggedRef.current = true;
+                  clearLongPressTimers();
                   bringToFront(card.id);
                 }}
                 onDragEnd={() => {
@@ -208,7 +300,12 @@ export function PolaroidsScene({ onNext }: PolaroidsSceneProps) {
                   }, 60);
                 }}
                 initial={{ y: -260, opacity: 0, scale: 0.9, rotate: angle }}
-                animate={{ y: 0, opacity: 1, scale: 1, rotate: angle }}
+                animate={{
+                  y: 0,
+                  opacity: 1,
+                  scale: isPressing ? 0.97 : 1,
+                  rotate: angle,
+                }}
                 transition={{
                   type: 'spring',
                   stiffness: 165,
@@ -230,26 +327,57 @@ export function PolaroidsScene({ onNext }: PolaroidsSceneProps) {
               >
                 {/* Slow continuous drift wrapper */}
                 <motion.div
-                  animate={{
-                    x: [0, card.driftX, 0],
-                    y: [0, card.driftY, 0],
-                  }}
+                  animate={
+                    prefersReducedMotion || isPressing || activeMemoryCardId === card.id
+                      ? { x: 0, y: 0 }
+                      : {
+                          x: [0, card.driftX, 0],
+                          y: [0, card.driftY, 0],
+                        }
+                  }
                   transition={{
                     duration: 7.5 + (idx % 4) * 1.1,
-                    repeat: Infinity,
+                    repeat:
+                      prefersReducedMotion || isPressing || activeMemoryCardId === card.id
+                        ? 0
+                        : Infinity,
                     ease: 'easeInOut',
                   }}
                   className="perspective-1000 h-full md:h-auto will-change-transform"
                 >
                   <button
                     type="button"
+                    data-polaroid-id={card.id}
                     onClick={() => handleCardClick(card.id)}
+                    onPointerDown={(e) => handleCardPointerDown(card.id, e)}
+                    onPointerMove={handleCardPointerMove}
+                    onPointerUp={handleCardPointerEnd}
+                    onPointerCancel={handleCardPointerEnd}
+                    onPointerLeave={handleCardPointerEnd}
+                    onContextMenu={(e) => e.preventDefault()}
                     aria-pressed={isFlipped}
                     aria-label={`${card.caption} — ${
                       isFlipped ? 'show photo front' : 'flip to read note'
+                    }, hold for memory`}
+                    className={`relative w-full h-full md:h-auto text-left rounded-xs focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F59E0B] ${
+                      isPressing ? 'ring-2 ring-[#F59E0B] ring-offset-2 ring-offset-[#F4EFE6]' : ''
                     }`}
-                    className="w-full h-full md:h-auto text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F59E0B]"
                   >
+                    {isPressing && (
+                      <motion.span
+                        aria-hidden="true"
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{
+                          duration:
+                            (LONG_PRESS_DURATION_MS -
+                              LONG_PRESS_HOLD_FEEDBACK_DELAY_MS) /
+                            1000,
+                          ease: 'linear',
+                        }}
+                        className="pointer-events-none absolute bottom-0 left-0 right-0 z-30 h-1 origin-left rounded-b-xs bg-[#F59E0B]"
+                      />
+                    )}
                     <div
                       className={`relative w-full h-full md:h-auto transition-transform duration-500 preserve-3d ${
                         isFlipped ? 'rotate-y-180' : ''
@@ -461,6 +589,93 @@ export function PolaroidsScene({ onNext }: PolaroidsSceneProps) {
                     </>
                   )}
                 </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Personalized Long-Press Memory Modal */}
+      <AnimatePresence>
+        {activeMemoryCard && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Memory for ${activeMemoryCard.caption}`}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setActiveMemoryCardId(null)}
+            className="fixed inset-0 z-50 bg-[#111111]/55 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+          >
+            <motion.div
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 1, scale: 1, y: 0 }
+                  : { opacity: 0, scale: 0.93, y: 12 }
+              }
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.95, y: 8 }
+              }
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-sm rounded-2xl bg-[#FAF9F6] text-[#111111] border border-[#111111]/15 shadow-2xl overflow-hidden"
+            >
+              <div className="p-4 sm:p-5 flex items-start gap-3.5">
+                <PhotoFrame
+                  src={activeMemoryCard.photo}
+                  alt={activeMemoryCard.caption}
+                  className="w-20 h-20 rounded-xl shrink-0 border border-[#111111]/12 shadow-sm"
+                  label={activeMemoryCard.caption}
+                />
+
+                <div className="min-w-0 flex-1">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F59E0B]/15 text-[#B45309] font-mono text-[10px] font-bold tracking-[0.14em] uppercase">
+                    <Calendar className="w-3 h-3 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{activeMemoryCard.memoryDate}</span>
+                  </span>
+
+                  <h2 className="mt-1.5 font-script text-3xl text-[#111111] leading-none truncate">
+                    {activeMemoryCard.caption}
+                  </h2>
+                  <p className="mt-1 font-mono text-[10px] tracking-[0.14em] text-[#111111]/55 uppercase">
+                    {activeMemoryCard.date}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveMemoryCardId(null)}
+                  aria-label="Close memory note"
+                  className="w-8 h-8 rounded-full bg-[#111111]/8 text-[#111111]/75 flex items-center justify-center shrink-0 hover:bg-[#111111] hover:text-[#FAF9F6] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-[#111111]/10 bg-[#F4EFE6]/65">
+                <p className="font-serif italic text-[15px] leading-relaxed text-[#111111]/90">
+                  “{activeMemoryCard.memoryStory}”
+                </p>
+
+                <div className="mt-4 flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] text-[#111111]/55 uppercase">
+                    <Sparkles className="w-3 h-3 text-[#F59E0B]" aria-hidden="true" />
+                    <span>Keepsake Note</span>
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveMemoryCardId(null)}
+                    className="px-3.5 py-1.5 min-h-[34px] rounded-lg bg-[#111111] text-[#FAF9F6] font-mono text-[11px] font-bold tracking-wider hover:bg-[#F59E0B] hover:text-[#111111] transition-colors"
+                  >
+                    CLOSE
+                  </button>
+                </div>
               </div>
             </motion.div>
           </motion.div>

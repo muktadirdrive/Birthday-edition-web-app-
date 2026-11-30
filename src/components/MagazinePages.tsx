@@ -1,4 +1,5 @@
 import { Heart, Pause, Play, Sparkles } from 'lucide-react';
+import { EditorialReveal } from './EditorialReveal';
 import { PhotoFrame } from './PhotoFrame';
 import { MAGAZINE_TOC_ENTRIES } from '../utils/magazineBook';
 
@@ -59,7 +60,7 @@ function PageFolio({ pageNumber, light = false }: { pageNumber: number; light?: 
   const isLeft = pageNumber % 2 === 0;
   return (
     <div
-      className={`mt-auto pt-2 flex items-center justify-between font-mono text-[9px] tracking-[0.18em] uppercase ${
+      className={`w-full mt-auto pt-2 flex items-center justify-between font-mono text-[9px] tracking-[0.18em] uppercase ${
         light ? 'text-[#FAF9F6]/65' : 'text-[#111111]/45'
       }`}
     >
@@ -94,16 +95,16 @@ export function MagazinePageContent({
             className="absolute inset-0 bg-gradient-to-b from-[#111111]/55 via-[#111111]/5 to-[#111111]/75"
           />
 
-          <div className="relative z-10 px-5 pt-4 text-center">
+          <EditorialReveal variant="text" delayMs={50} className="relative z-10 px-5 pt-4 text-center">
             <p className="font-mono text-[9px] sm:text-[10px] tracking-[0.28em] text-[#F59E0B] font-bold uppercase mb-1 drop-shadow-xs">
               BIRTHDAY SPECIAL EDITION
             </p>
             <h2 className="font-serif font-bold text-5xl sm:text-6xl leading-[0.86] tracking-[0.08em] text-[#FAF9F6] drop-shadow-md">
               VOGUE
             </h2>
-          </div>
+          </EditorialReveal>
 
-          <div className="relative z-10 px-4 pb-4 flex items-end justify-between gap-3">
+          <EditorialReveal variant="text" delayMs={130} className="relative z-10 px-4 pb-4 flex items-end justify-between gap-3">
             <div className="bg-[#FAF9F6] text-[#111111] p-1.5 rounded-[2px] shadow-sm shrink-0">
               <EditorialBarcode />
             </div>
@@ -115,7 +116,7 @@ export function MagazinePageContent({
                 FEATURING THE GIRL WHO OWNS MY HEART — SWEETY
               </p>
             </div>
-          </div>
+          </EditorialReveal>
         </div>
       );
 
@@ -123,16 +124,16 @@ export function MagazinePageContent({
     case 2:
       return (
         <div className="w-full h-full bg-[#FAF6EC] text-[#111111] p-5 sm:p-6 flex flex-col">
-          <div className="border-b border-[#111111]/20 pb-3 mb-3">
+          <EditorialReveal variant="text" delayMs={40} className="border-b border-[#111111]/20 pb-3 mb-3">
             <p className="font-mono text-[9px] tracking-[0.24em] text-[#F59E0B] uppercase">
               INSIDE THIS ISSUE
             </p>
             <h3 className="font-serif font-bold text-2xl sm:text-3xl tracking-tight text-[#111111]">
               TABLE OF CONTENTS
             </h3>
-          </div>
+          </EditorialReveal>
 
-          <div className="flex-1 flex flex-col justify-center divide-y divide-[#111111]/10">
+          <EditorialReveal variant="text" delayMs={110} className="flex-1 flex flex-col justify-center divide-y divide-[#111111]/10">
             {MAGAZINE_TOC_ENTRIES.map((entry) => (
               <button
                 key={entry.num}
@@ -161,7 +162,7 @@ export function MagazinePageContent({
                 </span>
               </button>
             ))}
-          </div>
+          </EditorialReveal>
 
           <PageFolio pageNumber={2} />
         </div>
@@ -171,14 +172,14 @@ export function MagazinePageContent({
     case 3:
       return (
         <div className="w-full h-full bg-[#FAF6EC] text-[#111111] p-5 sm:p-6 flex flex-col">
-          <div className="flex items-baseline justify-between border-b border-[#111111]/15 pb-2 mb-3">
+          <EditorialReveal variant="text" delayMs={40} className="flex items-baseline justify-between border-b border-[#111111]/15 pb-2 mb-3">
             <span className="font-serif italic text-sm text-[#111111]/80">
               Visual Index
             </span>
             <span className="font-mono text-[9px] tracking-[0.2em] text-[#111111]/55">
               VOL. 20 · ARCHIVE
             </span>
-          </div>
+          </EditorialReveal>
 
           <div className="grid grid-cols-2 grid-rows-2 gap-2.5 flex-1 min-h-0">
             {[
@@ -186,8 +187,13 @@ export function MagazinePageContent({
               { src: '/photos/p3.jpg', cap: '02 · Golden Smile' },
               { src: '/photos/p4.jpg', cap: '03 · Little Princess' },
               { src: '/photos/p5.jpg', cap: '04 · Endless Joy' },
-            ].map((item) => (
-              <div key={item.cap} className="flex flex-col min-h-0 overflow-hidden">
+            ].map((item, idx) => (
+              <EditorialReveal
+                key={item.cap}
+                variant="photo"
+                delayMs={60 + idx * 55}
+                className="flex flex-col min-h-0 overflow-hidden h-full"
+              >
                 <div className="flex-1 min-h-0 rounded-[2px] overflow-hidden border border-[#111111]/12 bg-[#D9D3C5]">
                   <PhotoFrame
                     src={item.src}
@@ -199,7 +205,7 @@ export function MagazinePageContent({
                 <span className="font-mono text-[9px] text-[#111111]/65 mt-1 truncate shrink-0">
                   {item.cap}
                 </span>
-              </div>
+              </EditorialReveal>
             ))}
           </div>
 
@@ -211,28 +217,36 @@ export function MagazinePageContent({
     case 4:
       return (
         <div className="w-full h-full bg-[#FAF9F6] text-[#111111] p-5 sm:p-6 flex flex-col">
-          <p className="font-mono text-[9px] tracking-[0.22em] text-[#F59E0B] uppercase font-bold">
-            COVER FEATURE
-          </p>
-          <h3 className="font-serif font-bold text-2xl sm:text-3xl leading-[1.02] tracking-tight mt-1 mb-3">
-            WHO’S THAT GIRL?
-          </h3>
+          <EditorialReveal variant="text" delayMs={40}>
+            <p className="font-mono text-[9px] tracking-[0.22em] text-[#F59E0B] uppercase font-bold">
+              COVER FEATURE
+            </p>
+            <h3 className="font-serif font-bold text-2xl sm:text-3xl leading-[1.02] tracking-tight mt-1 mb-3">
+              WHO’S THAT GIRL?
+            </h3>
+          </EditorialReveal>
 
-          <div className="h-44 sm:h-48 w-full rounded-[2px] overflow-hidden border border-[#111111]/15 mb-3 shrink-0">
+          <EditorialReveal
+            variant="photo"
+            delayMs={90}
+            className="h-44 sm:h-48 w-full rounded-[2px] overflow-hidden border border-[#111111]/15 mb-3 shrink-0"
+          >
             <PhotoFrame
               src="/photos/p2.jpg"
               alt="Sweety editorial spotlight portrait"
               className="w-full h-full"
               label="Spotlight"
             />
-          </div>
+          </EditorialReveal>
 
-          <p className="font-serif text-[11px] sm:text-xs leading-relaxed text-[#111111]/85">
-            <span className="float-left font-serif font-bold text-3xl leading-[0.82] pr-2 pt-1 text-[#F59E0B]">
-              S
-            </span>
-            he walks into a quiet room and the whole atmosphere changes without her even trying. Sweety carries warmth in the smallest gestures—the way her eyes light up mid-story and the kindness she hands out effortlessly.
-          </p>
+          <EditorialReveal variant="text" delayMs={150}>
+            <p className="font-serif text-[11px] sm:text-xs leading-relaxed text-[#111111]/85">
+              <span className="float-left font-serif font-bold text-3xl leading-[0.82] pr-2 pt-1 text-[#F59E0B]">
+                S
+              </span>
+              he walks into a quiet room and the whole atmosphere changes without her even trying. Sweety carries warmth in the smallest gestures—the way her eyes light up mid-story and the kindness she hands out effortlessly.
+            </p>
+          </EditorialReveal>
 
           <PageFolio pageNumber={4} />
         </div>
@@ -243,20 +257,26 @@ export function MagazinePageContent({
       return (
         <div className="w-full h-full bg-[#FAF9F6] text-[#111111] p-5 sm:p-6 flex flex-col justify-between">
           <div className="flex-1 min-h-0 flex flex-col gap-3">
-            <div className="flex-1 min-h-0 rounded-[2px] overflow-hidden border border-[#111111]/15">
+            <EditorialReveal
+              variant="photo"
+              delayMs={60}
+              className="flex-1 min-h-0 rounded-[2px] overflow-hidden border border-[#111111]/15"
+            >
               <PhotoFrame
                 src="/photos/p3.jpg"
                 alt="Editorial portrait of Sweety"
                 className="w-full h-full"
                 label="Editorial Feature"
               />
-            </div>
+            </EditorialReveal>
 
-            <blockquote className="font-serif italic text-sm sm:text-base leading-snug text-[#111111] border-t border-b border-[#111111]/15 py-2.5 text-center">
-              “Effortless grace, wild laughter, and a heart that makes every ordinary day unforgettable.”
-            </blockquote>
+            <EditorialReveal variant="text" delayMs={120}>
+              <blockquote className="font-serif italic text-sm sm:text-base leading-snug text-[#111111] border-t border-b border-[#111111]/15 py-2.5 text-center">
+                “Effortless grace, wild laughter, and a heart that makes every ordinary day unforgettable.”
+              </blockquote>
+            </EditorialReveal>
 
-            <div className="grid grid-cols-2 gap-3 font-grotesk text-[10px] text-[#111111]/75">
+            <EditorialReveal variant="text" delayMs={170} className="grid grid-cols-2 gap-3 font-grotesk text-[10px] text-[#111111]/75">
               <div>
                 <p className="font-mono text-[8px] uppercase tracking-wider text-[#F59E0B] font-bold">
                   SIGNATURE VIBE
@@ -269,7 +289,7 @@ export function MagazinePageContent({
                 </p>
                 <p>Every dream catching up to her</p>
               </div>
-            </div>
+            </EditorialReveal>
           </div>
 
           <PageFolio pageNumber={5} />
@@ -280,12 +300,14 @@ export function MagazinePageContent({
     case 6:
       return (
         <div className="w-full h-full bg-[#FAF6EC] text-[#111111] p-5 sm:p-6 flex flex-col">
-          <p className="font-mono text-[9px] tracking-[0.2em] text-[#F59E0B] font-bold uppercase">
-            LOVE NOTES
-          </p>
-          <h3 className="font-serif font-bold text-xl sm:text-2xl leading-tight mt-0.5 mb-3">
-            5 reasons you own my heart…
-          </h3>
+          <EditorialReveal variant="text" delayMs={40}>
+            <p className="font-mono text-[9px] tracking-[0.2em] text-[#F59E0B] font-bold uppercase">
+              LOVE NOTES
+            </p>
+            <h3 className="font-serif font-bold text-xl sm:text-2xl leading-tight mt-0.5 mb-3">
+              5 reasons you own my heart…
+            </h3>
+          </EditorialReveal>
 
           <ol className="flex-1 flex flex-col justify-center space-y-2.5">
             {[
@@ -295,13 +317,19 @@ export function MagazinePageContent({
               'Your kindness comes naturally, without ever asking for applause.',
               'Simply put: life got infinitely brighter the day you arrived.',
             ].map((reason, idx) => (
-              <li key={idx} className="flex items-start gap-2.5">
-                <span className="font-serif italic font-bold text-base text-[#F59E0B] leading-none pt-0.5 shrink-0">
-                  0{idx + 1}
-                </span>
-                <p className="font-grotesk text-[11px] sm:text-xs leading-snug text-[#111111]/85">
-                  {reason}
-                </p>
+              <li key={idx}>
+                <EditorialReveal
+                  variant="text"
+                  delayMs={75 + idx * 45}
+                  className="flex items-start gap-2.5"
+                >
+                  <span className="font-serif italic font-bold text-base text-[#F59E0B] leading-none pt-0.5 shrink-0">
+                    0{idx + 1}
+                  </span>
+                  <p className="font-grotesk text-[11px] sm:text-xs leading-snug text-[#111111]/85">
+                    {reason}
+                  </p>
+                </EditorialReveal>
               </li>
             ))}
           </ol>
@@ -314,30 +342,36 @@ export function MagazinePageContent({
     case 7:
       return (
         <div className="w-full h-full bg-[#F2ECE0] text-[#111111] p-5 sm:p-6 flex flex-col items-center justify-between">
-          <div className="w-full flex items-center justify-between">
+          <EditorialReveal variant="text" delayMs={40} className="w-full flex items-center justify-between">
             <span className="font-mono text-[9px] tracking-[0.2em] text-[#111111]/55 uppercase">
               SPECIAL SNAPSHOT
             </span>
             <Sparkles className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
-          </div>
+          </EditorialReveal>
 
-          <div className="relative bg-[#FAF9F6] p-2.5 pb-4 rounded-[2px] border border-[#111111]/15 shadow-md -rotate-2 w-[82%] max-w-[230px]">
-            <div
-              aria-hidden="true"
-              className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-4 bg-[#F59E0B]/40 rotate-1"
-            />
-            <div className="aspect-square w-full overflow-hidden bg-[#D9D3C5]">
-              <PhotoFrame
-                src="/photos/p4.jpg"
-                alt="Meet my birthday princess"
-                className="w-full h-full"
-                label="Birthday Princess"
+          <EditorialReveal
+            variant="photo"
+            delayMs={100}
+            className="w-full flex justify-center"
+          >
+            <div className="relative bg-[#FAF9F6] p-2.5 pb-4 rounded-[2px] border border-[#111111]/15 shadow-md -rotate-2 w-[82%] max-w-[230px]">
+              <div
+                aria-hidden="true"
+                className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-4 bg-[#F59E0B]/40 rotate-1"
               />
+              <div className="aspect-square w-full overflow-hidden bg-[#D9D3C5]">
+                <PhotoFrame
+                  src="/photos/p4.jpg"
+                  alt="Meet my birthday princess"
+                  className="w-full h-full"
+                  label="Birthday Princess"
+                />
+              </div>
+              <p className="font-script text-xl sm:text-2xl text-[#111111] text-center mt-2 leading-none">
+                Meet my birthday princess
+              </p>
             </div>
-            <p className="font-script text-xl sm:text-2xl text-[#111111] text-center mt-2 leading-none">
-              Meet my birthday princess
-            </p>
-          </div>
+          </EditorialReveal>
 
           <PageFolio pageNumber={7} />
         </div>
@@ -347,7 +381,7 @@ export function MagazinePageContent({
     case 8:
       return (
         <div className="w-full h-full bg-[#FAF9F6] text-[#111111] p-5 sm:p-6 flex flex-col justify-between">
-          <div>
+          <EditorialReveal variant="text" delayMs={40}>
             <p className="font-mono text-[9px] tracking-[0.2em] text-[#F59E0B] font-bold uppercase">
               SOUNDTRACK
             </p>
@@ -357,7 +391,7 @@ export function MagazinePageContent({
             <p className="font-grotesk text-[11px] text-[#111111]/75 mt-1.5 leading-relaxed">
               The music playing softly, city lights blurring past the window, and neither of us wanting the night to end.
             </p>
-          </div>
+          </EditorialReveal>
 
           {/* Dripping-style Music Player Mockup */}
           <div className="relative my-2">
@@ -436,19 +470,23 @@ export function MagazinePageContent({
     case 9:
       return (
         <div className="w-full h-full bg-[#FAF9F6] text-[#111111] p-5 sm:p-6 flex flex-col overflow-hidden">
-          <p className="font-serif italic text-sm text-[#111111]/75 mb-2.5 shrink-0">
-            Frames I never want to lose
-          </p>
+          <EditorialReveal variant="text" delayMs={40} className="shrink-0">
+            <p className="font-serif italic text-sm text-[#111111]/75 mb-2.5">
+              Frames I never want to lose
+            </p>
+          </EditorialReveal>
           <div className="grid grid-cols-2 grid-rows-2 gap-2.5 flex-1 min-h-0">
             {[
               { src: '/photos/p6.jpg', caption: 'Golden hour smiles' },
               { src: '/photos/p7.jpg', caption: 'Coffee & nonstop talk' },
               { src: '/photos/p8.jpg', caption: 'Your happiest wink' },
               { src: '/photos/p9.jpg', caption: 'Our favourite evening' },
-            ].map((item) => (
-              <div
+            ].map((item, idx) => (
+              <EditorialReveal
                 key={item.caption}
-                className="bg-[#FAF6EC] p-1.5 rounded-[2px] border border-[#111111]/12 flex flex-col min-h-0 overflow-hidden"
+                variant="photo"
+                delayMs={60 + idx * 50}
+                className="bg-[#FAF6EC] p-1.5 rounded-[2px] border border-[#111111]/12 flex flex-col min-h-0 overflow-hidden h-full"
               >
                 <div className="flex-1 min-h-0 overflow-hidden bg-[#D9D3C5]">
                   <PhotoFrame
@@ -461,7 +499,7 @@ export function MagazinePageContent({
                 <p className="font-script text-sm text-center text-[#111111] mt-1 truncate shrink-0">
                   {item.caption}
                 </p>
-              </div>
+              </EditorialReveal>
             ))}
           </div>
 
@@ -473,25 +511,29 @@ export function MagazinePageContent({
     case 10:
       return (
         <div className="w-full h-full bg-[#F4EFE2] text-[#111111] p-5 flex flex-col justify-between">
-          <div>
+          <EditorialReveal variant="text" delayMs={40}>
             <p className="font-mono text-[9px] tracking-[0.22em] text-[#F59E0B] font-bold uppercase">
               SCRAPBOOK · PART I
             </p>
             <h3 className="font-display font-extrabold text-2xl tracking-tight">
               PHOTO DUMP
             </h3>
-          </div>
+          </EditorialReveal>
 
           <div className="relative flex-1 my-2 flex flex-col items-center justify-center gap-2">
-            <div className="bg-[#FAF9F6] p-2 pb-3 border border-[#111111]/15 shadow-md -rotate-3 w-[78%]">
-              <div className="aspect-[4/3] overflow-hidden">
-                <PhotoFrame src="/photos/p10.jpg" alt="Photo dump smile" className="w-full h-full" label="Dump 1" />
+            <EditorialReveal variant="photo" delayMs={95} className="w-full flex justify-center">
+              <div className="bg-[#FAF9F6] p-2 pb-3 border border-[#111111]/15 shadow-md -rotate-3 w-[78%]">
+                <div className="aspect-[4/3] overflow-hidden">
+                  <PhotoFrame src="/photos/p10.jpg" alt="Photo dump smile" className="w-full h-full" label="Dump 1" />
+                </div>
+                <p className="font-script text-base text-center mt-1">Caught mid-laugh ♡</p>
               </div>
-              <p className="font-script text-base text-center mt-1">Caught mid-laugh ♡</p>
-            </div>
-            <p className="font-script text-lg text-[#111111]/80 rotate-2">
-              “zero bad angles, ever.”
-            </p>
+            </EditorialReveal>
+            <EditorialReveal variant="text" delayMs={150}>
+              <p className="font-script text-lg text-[#111111]/80 rotate-2">
+                “zero bad angles, ever.”
+              </p>
+            </EditorialReveal>
           </div>
 
           <PageFolio pageNumber={10} />
@@ -502,25 +544,33 @@ export function MagazinePageContent({
       return (
         <div className="w-full h-full bg-[#F4EFE2] text-[#111111] p-5 flex flex-col justify-between">
           <div className="grid grid-cols-2 gap-3 flex-1 items-center">
-            <div className="bg-[#FAF9F6] p-1.5 pb-3 border border-[#111111]/15 shadow-sm rotate-2">
-              <div className="aspect-square overflow-hidden">
-                <PhotoFrame src="/photos/p11.jpg" alt="Scrapbook sunny snap" className="w-full h-full" label="Dump 2" />
+            <EditorialReveal variant="photo" delayMs={60}>
+              <div className="bg-[#FAF9F6] p-1.5 pb-3 border border-[#111111]/15 shadow-sm rotate-2">
+                <div className="aspect-square overflow-hidden">
+                  <PhotoFrame src="/photos/p11.jpg" alt="Scrapbook sunny snap" className="w-full h-full" label="Dump 2" />
+                </div>
+                <p className="font-script text-sm text-center mt-1">Sunshine</p>
               </div>
-              <p className="font-script text-sm text-center mt-1">Sunshine</p>
-            </div>
-            <div className="bg-[#FAF9F6] p-1.5 pb-3 border border-[#111111]/15 shadow-sm -rotate-3 translate-y-3">
-              <div className="aspect-square overflow-hidden">
-                <PhotoFrame src="/photos/p12.jpg" alt="Scrapbook candid snap" className="w-full h-full" label="Dump 3" />
+            </EditorialReveal>
+            <EditorialReveal variant="photo" delayMs={125}>
+              <div className="bg-[#FAF9F6] p-1.5 pb-3 border border-[#111111]/15 shadow-sm -rotate-3 translate-y-3">
+                <div className="aspect-square overflow-hidden">
+                  <PhotoFrame src="/photos/p12.jpg" alt="Scrapbook candid snap" className="w-full h-full" label="Dump 3" />
+                </div>
+                <p className="font-script text-sm text-center mt-1">Main character</p>
               </div>
-              <p className="font-script text-sm text-center mt-1">Main character</p>
-            </div>
+            </EditorialReveal>
           </div>
 
-          <div className="bg-[#FAF9F6]/80 border border-dashed border-[#111111]/25 rounded-md px-3 py-2 text-center my-2">
+          <EditorialReveal
+            variant="text"
+            delayMs={170}
+            className="bg-[#FAF9F6]/80 border border-dashed border-[#111111]/25 rounded-md px-3 py-2 text-center my-2"
+          >
             <p className="font-script text-lg text-[#111111]">
               Note to self: save every single photo like this forever ✨
             </p>
-          </div>
+          </EditorialReveal>
 
           <PageFolio pageNumber={11} />
         </div>
@@ -529,23 +579,27 @@ export function MagazinePageContent({
     case 12:
       return (
         <div className="w-full h-full bg-[#F4EFE2] text-[#111111] p-5 flex flex-col justify-between">
-          <div className="flex items-center justify-between">
+          <EditorialReveal variant="text" delayMs={40} className="flex items-center justify-between">
             <span className="font-display font-bold text-sm uppercase tracking-wider">
               PHOTO DUMP · II
             </span>
             <Heart className="w-4 h-4 text-[#EC4899] fill-[#EC4899]" aria-hidden="true" />
-          </div>
+          </EditorialReveal>
 
           <div className="flex-1 flex flex-col justify-center gap-2.5 my-2">
-            <div className="bg-[#FAF9F6] p-2 pb-3 border border-[#111111]/15 shadow-md rotate-2 w-[82%] self-end">
-              <div className="aspect-[16/10] overflow-hidden">
-                <PhotoFrame src="/photos/p1.jpg" alt="Photo dump portrait" className="w-full h-full" label="Dump 4" />
+            <EditorialReveal variant="photo" delayMs={100} className="w-full flex justify-end">
+              <div className="bg-[#FAF9F6] p-2 pb-3 border border-[#111111]/15 shadow-md rotate-2 w-[82%]">
+                <div className="aspect-[16/10] overflow-hidden">
+                  <PhotoFrame src="/photos/p1.jpg" alt="Photo dump portrait" className="w-full h-full" label="Dump 4" />
+                </div>
+                <p className="font-script text-base text-center mt-1">My favourite view</p>
               </div>
-              <p className="font-script text-base text-center mt-1">My favourite view</p>
-            </div>
-            <p className="font-script text-lg text-[#111111]/85 -rotate-2 self-start pl-2">
-              always radiant ☀️
-            </p>
+            </EditorialReveal>
+            <EditorialReveal variant="text" delayMs={155}>
+              <p className="font-script text-lg text-[#111111]/85 -rotate-2 self-start pl-2">
+                always radiant ☀️
+              </p>
+            </EditorialReveal>
           </div>
 
           <PageFolio pageNumber={12} />
@@ -556,25 +610,29 @@ export function MagazinePageContent({
       return (
         <div className="w-full h-full bg-[#F4EFE2] text-[#111111] p-5 flex flex-col justify-between">
           <div className="flex-1 grid grid-cols-2 gap-2.5 content-center">
-            <div className="bg-[#FAF9F6] p-1.5 pb-2.5 border border-[#111111]/15 shadow-sm -rotate-2">
-              <div className="aspect-square overflow-hidden">
-                <PhotoFrame src="/photos/p3.jpg" alt="Photo dump glowing smile" className="w-full h-full" label="Dump 5" />
+            <EditorialReveal variant="photo" delayMs={60}>
+              <div className="bg-[#FAF9F6] p-1.5 pb-2.5 border border-[#111111]/15 shadow-sm -rotate-2">
+                <div className="aspect-square overflow-hidden">
+                  <PhotoFrame src="/photos/p3.jpg" alt="Photo dump glowing smile" className="w-full h-full" label="Dump 5" />
+                </div>
+                <p className="font-script text-sm text-center mt-1">Pure joy</p>
               </div>
-              <p className="font-script text-sm text-center mt-1">Pure joy</p>
-            </div>
-            <div className="bg-[#FAF9F6] p-1.5 pb-2.5 border border-[#111111]/15 shadow-sm rotate-3 translate-y-2">
-              <div className="aspect-square overflow-hidden">
-                <PhotoFrame src="/photos/p6.jpg" alt="Photo dump weekend" className="w-full h-full" label="Dump 6" />
+            </EditorialReveal>
+            <EditorialReveal variant="photo" delayMs={125}>
+              <div className="bg-[#FAF9F6] p-1.5 pb-2.5 border border-[#111111]/15 shadow-sm rotate-3 translate-y-2">
+                <div className="aspect-square overflow-hidden">
+                  <PhotoFrame src="/photos/p6.jpg" alt="Photo dump weekend" className="w-full h-full" label="Dump 6" />
+                </div>
+                <p className="font-script text-sm text-center mt-1">Iconic ✨</p>
               </div>
-              <p className="font-script text-sm text-center mt-1">Iconic ✨</p>
-            </div>
+            </EditorialReveal>
           </div>
 
-          <div className="my-2 text-center">
+          <EditorialReveal variant="text" delayMs={175} className="my-2 text-center">
             <p className="font-script text-xl text-[#111111]">
               Endlessly grateful for every chaotic, sweet frame with you.
             </p>
-          </div>
+          </EditorialReveal>
 
           <PageFolio pageNumber={13} />
         </div>
@@ -585,14 +643,20 @@ export function MagazinePageContent({
       return (
         <div className="w-full h-full bg-[#FAF6EC] text-[#111111] p-5 sm:p-6 flex flex-col justify-between">
           <div>
-            <p className="font-mono text-[9px] tracking-[0.22em] text-[#F59E0B] font-bold uppercase">
-              FROM THE HEART
-            </p>
-            <h3 className="font-serif font-bold text-xl sm:text-2xl leading-tight mt-0.5 mb-3">
-              A LOVE LETTER TO YOU
-            </h3>
+            <EditorialReveal variant="text" delayMs={40}>
+              <p className="font-mono text-[9px] tracking-[0.22em] text-[#F59E0B] font-bold uppercase">
+                FROM THE HEART
+              </p>
+              <h3 className="font-serif font-bold text-xl sm:text-2xl leading-tight mt-0.5 mb-3">
+                A LOVE LETTER TO YOU
+              </h3>
+            </EditorialReveal>
 
-            <div className="space-y-2.5 font-serif text-[11px] sm:text-xs leading-[1.65] text-[#111111]/85">
+            <EditorialReveal
+              variant="text"
+              delayMs={115}
+              className="space-y-2.5 font-serif text-[11px] sm:text-xs leading-[1.65] text-[#111111]/85"
+            >
               <p>Dearest Sweety,</p>
               <p>
                 Every single year you grow into someone even kinder, braver, and brighter than before. Watching you smile over the smallest things is honestly my favourite sight in the entire world.
@@ -600,7 +664,7 @@ export function MagazinePageContent({
               <p>
                 Thank you for making ordinary afternoons feel like something worth remembering forever, and for bringing warmth into every space you step into.
               </p>
-            </div>
+            </EditorialReveal>
           </div>
 
           <PageFolio pageNumber={14} />
@@ -610,12 +674,18 @@ export function MagazinePageContent({
     case 15:
       return (
         <div className="w-full h-full bg-[#FAF6EC] text-[#111111] p-5 flex flex-col justify-between items-center overflow-hidden">
-          <p className="font-mono text-[9px] tracking-[0.22em] text-[#111111]/70 uppercase font-bold shrink-0">
-            FILMSTRIP MEMORIES
-          </p>
+          <EditorialReveal variant="text" delayMs={40} className="shrink-0">
+            <p className="font-mono text-[9px] tracking-[0.22em] text-[#111111]/70 uppercase font-bold">
+              FILMSTRIP MEMORIES
+            </p>
+          </EditorialReveal>
 
           {/* 35mm Filmstrip */}
-          <div className="w-[74%] max-w-[205px] flex-1 min-h-0 my-2 bg-[#141414] rounded-xs px-3 py-2 shadow-md overflow-hidden">
+          <EditorialReveal
+            variant="photo"
+            delayMs={100}
+            className="w-[74%] max-w-[205px] flex-1 min-h-0 my-2 bg-[#141414] rounded-xs px-3 py-2 shadow-md overflow-hidden"
+          >
             <div className="grid grid-rows-4 gap-1.5 h-full min-h-0">
               {[
                 { src: '/photos/p4.jpg', code: '01A' },
@@ -638,7 +708,7 @@ export function MagazinePageContent({
                 </div>
               ))}
             </div>
-          </div>
+          </EditorialReveal>
 
           <div className="w-full shrink-0">
             <PageFolio pageNumber={15} />
@@ -649,7 +719,11 @@ export function MagazinePageContent({
     case 16:
       return (
         <div className="w-full h-full bg-[#FAF6EC] text-[#111111] p-5 sm:p-6 flex flex-col justify-between">
-          <div className="space-y-3 font-serif text-[11px] sm:text-xs leading-[1.68] text-[#111111]/85 my-auto">
+          <EditorialReveal
+            variant="text"
+            delayMs={70}
+            className="space-y-3 font-serif text-[11px] sm:text-xs leading-[1.68] text-[#111111]/85 my-auto"
+          >
             <p className="font-mono text-[9px] tracking-[0.2em] text-[#F59E0B] uppercase font-bold">
               CHAPTER 20 & BEYOND
             </p>
@@ -659,7 +733,7 @@ export function MagazinePageContent({
             <p>
               May this new chapter hand you loud laughter, gentle mornings, bold adventures, and every single wish you whisper before blowing out the candles.
             </p>
-          </div>
+          </EditorialReveal>
 
           <PageFolio pageNumber={16} />
         </div>
@@ -669,18 +743,20 @@ export function MagazinePageContent({
       return (
         <div className="w-full h-full bg-[#FAF6EC] text-[#111111] p-5 sm:p-6 flex flex-col justify-between">
           <div className="my-auto space-y-4">
-            <p className="font-serif text-[11px] sm:text-xs leading-[1.68] text-[#111111]/85">
-              I’m endlessly proud of the girl you are, and even luckier to cheer for you through every page still unwritten. Happy Birthday, my favourite person.
-            </p>
+            <EditorialReveal variant="text" delayMs={60}>
+              <p className="font-serif text-[11px] sm:text-xs leading-[1.68] text-[#111111]/85">
+                I’m endlessly proud of the girl you are, and even luckier to cheer for you through every page still unwritten. Happy Birthday, my favourite person.
+              </p>
+            </EditorialReveal>
 
-            <div className="pt-4 border-t border-[#111111]/15">
+            <EditorialReveal variant="text" delayMs={140} className="pt-4 border-t border-[#111111]/15">
               <p className="font-serif italic text-xs text-[#111111]/70">
                 Always yours,
               </p>
               <p className="font-script text-2xl sm:text-3xl text-[#111111] mt-1">
                 Your Boyfriend ♡
               </p>
-            </div>
+            </EditorialReveal>
           </div>
 
           <PageFolio pageNumber={17} />
@@ -692,11 +768,13 @@ export function MagazinePageContent({
     default:
       return (
         <div className="w-full h-full bg-[#111111] text-[#FAF9F6] p-6 flex flex-col justify-between items-center text-center">
-          <p className="font-mono text-[9px] tracking-[0.26em] text-[#F59E0B] uppercase">
-            THE SWEETY ISSUE · FINALE
-          </p>
+          <EditorialReveal variant="text" delayMs={40}>
+            <p className="font-mono text-[9px] tracking-[0.26em] text-[#F59E0B] uppercase">
+              THE SWEETY ISSUE · FINALE
+            </p>
+          </EditorialReveal>
 
-          <div className="space-y-3 my-auto">
+          <EditorialReveal variant="text" delayMs={100} className="space-y-3 my-auto">
             <Heart className="w-5 h-5 text-[#F59E0B] mx-auto" aria-hidden="true" />
             <p className="font-serif italic text-2xl sm:text-3xl text-[#FAF9F6]">
               This is our story
@@ -704,14 +782,14 @@ export function MagazinePageContent({
             <p className="font-mono text-[9px] tracking-[0.2em] text-[#D9D3C5]/70 uppercase">
               CRAFTED WITH LOVE FOR SWEETY
             </p>
-          </div>
+          </EditorialReveal>
 
-          <div className="w-full flex items-end justify-between border-t border-[#FAF9F6]/15 pt-4">
+          <EditorialReveal variant="text" delayMs={150} className="w-full flex items-end justify-between border-t border-[#FAF9F6]/15 pt-4">
             <EditorialBarcode dark />
             <span className="font-mono text-[9px] tracking-[0.18em] text-[#FAF9F6]/65">
               PAGE 18 / 18
             </span>
-          </div>
+          </EditorialReveal>
         </div>
       );
   }

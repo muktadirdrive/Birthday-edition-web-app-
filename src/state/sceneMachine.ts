@@ -4,7 +4,7 @@ export type SceneId =
   | 'polaroids'
   | 'magazine'
   | 'collage'
-  | 'wish'
+  | 'surprise'
   | 'idcard'
   | 'chat';
 
@@ -14,7 +14,7 @@ export const SCENE_ORDER: readonly SceneId[] = [
   'polaroids',
   'magazine',
   'collage',
-  'wish',
+  'surprise',
   'idcard',
   'chat',
 ] as const;
@@ -31,7 +31,7 @@ export const SCENE_META: Record<SceneId, SceneMeta> = {
   polaroids: { id: 'polaroids', chapter: '03', label: 'Polaroid Deck' },
   magazine: { id: 'magazine', chapter: '04', label: 'The Issue' },
   collage: { id: 'collage', chapter: '05', label: 'Scrapbook' },
-  wish: { id: 'wish', chapter: '06', label: 'Make a Wish' },
+  surprise: { id: 'surprise', chapter: '06', label: 'Birthday Surprise' },
   idcard: { id: 'idcard', chapter: '07', label: 'VIP Pass' },
   chat: { id: 'chat', chapter: '08', label: 'Birthday Notes' },
 };

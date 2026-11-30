@@ -142,3 +142,42 @@ export function tokenizeHeadlineLetters(text: string): LetterWordToken[] {
     return { word, letters };
   });
 }
+
+export const COLLAGE_CROSSFADE_DURATION_SEC = 0.55;
+
+export function stepCollageIndex(
+  currentIndex: number,
+  delta: 1 | -1,
+  total: number = MASONRY_TILES.length
+): number {
+  if (total <= 0) return 0;
+  return (((currentIndex + delta) % total) + total) % total;
+}
+
+export interface CollageCrossfadeConfig {
+  duration: number;
+  initialScale: number;
+  exitScale: number;
+  ease: readonly [number, number, number, number];
+}
+
+export function getCollageCrossfadeConfig(
+  reducedMotion: boolean
+): CollageCrossfadeConfig {
+  if (reducedMotion) {
+    return {
+      duration: 0.12,
+      initialScale: 1,
+      exitScale: 1,
+      ease: [0.22, 1, 0.36, 1],
+    };
+  }
+
+  return {
+    duration: COLLAGE_CROSSFADE_DURATION_SEC,
+    initialScale: 1.03,
+    exitScale: 0.985,
+    ease: [0.22, 1, 0.36, 1],
+  };
+}
+

@@ -12,12 +12,18 @@ import { FriendshipTimeline } from '../FriendshipTimeline';
 interface WishSceneProps {
   savedWish?: string;
   onSaveWish?: (wish: string) => void;
+  onRevealSecret?: () => void;
   onNext: () => void;
 }
 
 const WORD_TOKENS = tokenizeHeadlineLetters('Happy Birthday');
 
-export function WishScene({ savedWish = '', onSaveWish, onNext }: WishSceneProps) {
+export function WishScene({
+  savedWish = '',
+  onSaveWish,
+  onRevealSecret,
+  onNext,
+}: WishSceneProps) {
   const prefersReducedMotion = useReducedMotion();
   const [revealKey, setRevealKey] = useState(0);
   const [draftWish, setDraftWish] = useState('');
@@ -89,17 +95,35 @@ export function WishScene({ savedWish = '', onSaveWish, onNext }: WishSceneProps
           ))}
         </h2>
 
-        {/* Gold Divider with Centered Diamond */}
+        {/* Gold Divider with Centered Interactive Diamond */}
         <motion.div
           initial={{ opacity: 0, scaleX: 0.2 }}
           animate={{ opacity: 1, scaleX: 1 }}
           transition={{ duration: 0.7, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          aria-hidden="true"
           className="my-2.5 sm:my-4 w-44 sm:w-64 flex items-center justify-center gap-3"
         >
-          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#D4941B]" />
-          <span className="w-2 h-2 rotate-45 bg-[#F59E0B] border border-[#B7791F] shrink-0" />
-          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#D4941B]" />
+          <span
+            aria-hidden="true"
+            className="h-px flex-1 bg-gradient-to-r from-transparent to-[#D4941B]"
+          />
+          <button
+            type="button"
+            onClick={() => {
+              triggerWishConfetti(Boolean(prefersReducedMotion));
+              onRevealSecret?.();
+            }}
+            aria-label="Golden diamond emblem — reveal a secret birthday wish"
+            className="p-2 -m-2 cursor-pointer group rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+          >
+            <span
+              aria-hidden="true"
+              className="block w-2.5 h-2.5 rotate-45 bg-[#F59E0B] border border-[#B7791F] transition-transform duration-200 group-hover:scale-125 group-hover:rotate-90"
+            />
+          </button>
+          <span
+            aria-hidden="true"
+            className="h-px flex-1 bg-gradient-to-l from-transparent to-[#D4941B]"
+          />
         </motion.div>
 
         {/* Closing Wish Line */}

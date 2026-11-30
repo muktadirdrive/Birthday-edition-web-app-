@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   ChevronLeft,
@@ -13,6 +13,8 @@ import {
   MASONRY_TILES,
   MasonryTile,
   distributeMasonryColumns,
+  getCollageCrossfadeConfig,
+  stepCollageIndex,
 } from '../../utils/masonryCollage';
 import { PhotoFrame } from '../PhotoFrame';
 
@@ -24,6 +26,8 @@ const COLUMN_SPEEDS_SEC = [46, 56, 49, 60];
 const COLUMN_INITIAL_OFFSET = ['pt-0', 'pt-12', 'pt-4', 'pt-16'];
 
 export function CollageScene({ onNext }: CollageSceneProps) {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const crossfade = getCollageCrossfadeConfig(prefersReducedMotion);
   const [columnCount, setColumnCount] = useState(4);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [isPaused, setIsPaused] = useState(false);
@@ -50,13 +54,11 @@ export function CollageScene({ onNext }: CollageSceneProps) {
         setSelectedIndex(null);
       } else if (e.key === 'ArrowRight') {
         setSelectedIndex((idx) =>
-          idx === null ? null : (idx + 1) % MASONRY_TILES.length
+          idx === null ? null : stepCollageIndex(idx, 1)
         );
       } else if (e.key === 'ArrowLeft') {
         setSelectedIndex((idx) =>
-          idx === null
-            ? null
-            : (idx - 1 + MASONRY_TILES.length) % MASONRY_TILES.length
+          idx === null ? null : stepCollageIndex(idx, -1)
         );
       }
     };
@@ -65,7 +67,7 @@ export function CollageScene({ onNext }: CollageSceneProps) {
   }, [selectedIndex]);
 
   const columns = distributeMasonryColumns(MASONRY_TILES, columnCount);
-  const driftActive = !isPaused && selectedIndex === null;
+  const driftActive = !isPaused && selectedIndex === null && !prefersReducedMotion;
 
   return (
     <section
@@ -183,7 +185,7 @@ export function CollageScene({ onNext }: CollageSceneProps) {
           onClick={onNext}
           className="group inline-flex items-center gap-2.5 px-5 py-2.5 min-h-[44px] rounded-full bg-[#F59E0B] text-[#111111] font-grotesk font-bold text-xs sm:text-sm hover:bg-[#FAF9F6] transition-colors shadow-xl whitespace-nowrap shrink-0"
         >
-          <span>Read Birthday Wish</span>
+          <span>Open Birthday Surprise</span>
           <ArrowRight
             className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
             aria-hidden="true"
@@ -222,25 +224,47 @@ export function CollageScene({ onNext }: CollageSceneProps) {
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
 
-              <div className="relative aspect-[4/3] w-full bg-[#090909]">
-                <PhotoFrame
-                  src={selectedTile.photo}
-                  alt={selectedTile.title}
-                  className="w-full h-full"
-                  imgClassName="object-contain bg-black"
-                  label={selectedTile.title}
-                />
+              <div className="relative aspect-[4/3] w-full bg-[#090909] overflow-hidden">
+                <AnimatePresence initial={false}>
+                  <motion.div
+                    key={selectedTile.id}
+                    data-testid="collage-lightbox-frame"
+                    data-photo-id={selectedTile.id}
+                    initial={{
+                      opacity: 0,
+                      scale: crossfade.initialScale,
+                    }}
+                    animate={{
+                      opacity: 1,
+                      scale: 1,
+                    }}
+                    exit={{
+                      opacity: 0,
+                      scale: crossfade.exitScale,
+                    }}
+                    transition={{
+                      duration: crossfade.duration,
+                      ease: crossfade.ease,
+                    }}
+                    className="absolute inset-0 will-change-transform"
+                  >
+                    <PhotoFrame
+                      src={selectedTile.photo}
+                      alt={selectedTile.title}
+                      className="w-full h-full"
+                      imgClassName="object-contain bg-black"
+                      label={selectedTile.title}
+                    />
+                  </motion.div>
+                </AnimatePresence>
 
                 <button
                   type="button"
                   onClick={() =>
-                    setSelectedIndex(
-                      (selectedIndex - 1 + MASONRY_TILES.length) %
-                        MASONRY_TILES.length
-                    )
+                    setSelectedIndex(stepCollageIndex(selectedIndex, -1))
                   }
                   aria-label="Previous expanded photo"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 text-[#FAF9F6] border border-[#FAF9F6]/20 flex items-center justify-center hover:bg-[#F59E0B] hover:text-[#111111] transition-colors"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/70 text-[#FAF9F6] border border-[#FAF9F6]/20 flex items-center justify-center hover:bg-[#F59E0B] hover:text-[#111111] transition-colors"
                 >
                   <ChevronLeft className="w-5 h-5" aria-hidden="true" />
                 </button>
@@ -248,27 +272,41 @@ export function CollageScene({ onNext }: CollageSceneProps) {
                 <button
                   type="button"
                   onClick={() =>
-                    setSelectedIndex((selectedIndex + 1) % MASONRY_TILES.length)
+                    setSelectedIndex(stepCollageIndex(selectedIndex, 1))
                   }
                   aria-label="Next expanded photo"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 text-[#FAF9F6] border border-[#FAF9F6]/20 flex items-center justify-center hover:bg-[#F59E0B] hover:text-[#111111] transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/70 text-[#FAF9F6] border border-[#FAF9F6]/20 flex items-center justify-center hover:bg-[#F59E0B] hover:text-[#111111] transition-colors"
                 >
                   <ChevronRight className="w-5 h-5" aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-[#FAF9F6]/12">
-                <div>
-                  <h3 className="font-serif font-semibold text-xl text-[#FAF9F6]">
-                    {selectedTile.title}
-                  </h3>
-                  <p className="font-grotesk text-xs text-[#D9D3C5]/80 mt-0.5">
-                    {selectedTile.caption}
-                  </p>
-                </div>
-                <span className="font-mono text-xs text-[#F59E0B] shrink-0">
-                  {selectedTile.date} · {selectedIndex + 1} / {MASONRY_TILES.length}
-                </span>
+              <div className="px-5 py-4 border-t border-[#FAF9F6]/12 min-h-[74px] flex items-center">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={selectedTile.id}
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{
+                      duration: prefersReducedMotion ? 0.1 : 0.28,
+                      ease: crossfade.ease,
+                    }}
+                    className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  >
+                    <div>
+                      <h3 className="font-serif font-semibold text-xl text-[#FAF9F6]">
+                        {selectedTile.title}
+                      </h3>
+                      <p className="font-grotesk text-xs text-[#D9D3C5]/80 mt-0.5">
+                        {selectedTile.caption}
+                      </p>
+                    </div>
+                    <span className="font-mono text-xs text-[#F59E0B] shrink-0">
+                      {selectedTile.date} · {selectedIndex + 1} / {MASONRY_TILES.length}
+                    </span>
+                  </motion.div>
+                </AnimatePresence>
               </div>
             </motion.div>
           </motion.div>

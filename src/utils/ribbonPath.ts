@@ -60,24 +60,29 @@ export interface DreamyBubbleConfig {
   peakOpacity: number;
   backgroundGradient: string;
   borderColor: string;
+  glowShadow: string;
 }
 
 const BUBBLE_PALETTES = [
   {
-    bg: 'radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.72), rgba(245, 158, 11, 0.18) 62%, rgba(245, 158, 11, 0.05) 100%)',
-    border: 'rgba(245, 158, 11, 0.24)',
+    bg: 'radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.78), rgba(245, 158, 11, 0.2) 62%, rgba(245, 158, 11, 0.05) 100%)',
+    border: 'rgba(245, 158, 11, 0.28)',
+    glow: '0 0 22px 4px rgba(245, 158, 11, 0.24), 0 0 46px 10px rgba(251, 191, 36, 0.14)',
   },
   {
-    bg: 'radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.75), rgba(251, 146, 60, 0.14) 60%, rgba(251, 146, 60, 0.04) 100%)',
-    border: 'rgba(251, 146, 60, 0.22)',
+    bg: 'radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(251, 146, 60, 0.16) 60%, rgba(251, 146, 60, 0.04) 100%)',
+    border: 'rgba(251, 146, 60, 0.24)',
+    glow: '0 0 20px 4px rgba(251, 146, 60, 0.2), 0 0 42px 8px rgba(253, 186, 116, 0.14)',
   },
   {
-    bg: 'radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.78), rgba(217, 211, 197, 0.36) 65%, rgba(217, 211, 197, 0.08) 100%)',
-    border: 'rgba(17, 17, 17, 0.09)',
+    bg: 'radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.82), rgba(217, 211, 197, 0.36) 65%, rgba(217, 211, 197, 0.08) 100%)',
+    border: 'rgba(245, 158, 11, 0.16)',
+    glow: '0 0 20px 3px rgba(255, 251, 235, 0.72), 0 0 38px 8px rgba(245, 158, 11, 0.14)',
   },
   {
-    bg: 'radial-gradient(circle at 30% 32%, rgba(255, 255, 255, 0.7), rgba(244, 114, 182, 0.12) 62%, rgba(244, 114, 182, 0.04) 100%)',
-    border: 'rgba(244, 114, 182, 0.18)',
+    bg: 'radial-gradient(circle at 30% 32%, rgba(255, 255, 255, 0.76), rgba(244, 114, 182, 0.15) 62%, rgba(244, 114, 182, 0.04) 100%)',
+    border: 'rgba(244, 114, 182, 0.22)',
+    glow: '0 0 22px 4px rgba(244, 114, 182, 0.2), 0 0 44px 10px rgba(251, 207, 232, 0.16)',
   },
 ] as const;
 
@@ -98,6 +103,7 @@ export function createHeroBubbles(count = 14): DreamyBubbleConfig[] {
       peakOpacity: Number((0.42 + (idx % 4) * 0.12).toFixed(2)),
       backgroundGradient: palette.bg,
       borderColor: palette.border,
+      glowShadow: palette.glow,
     };
   });
 }

@@ -16,6 +16,7 @@ interface IntroSceneProps {
   onToggleMute?: () => void;
   onTogglePlay?: () => void;
   getSongProgress?: () => number;
+  onRevealSecret?: () => void;
   onNext: () => void;
 }
 
@@ -29,6 +30,7 @@ export function IntroScene({
   onToggleMute,
   onTogglePlay,
   getSongProgress,
+  onRevealSecret,
   onNext,
 }: IntroSceneProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -85,23 +87,6 @@ export function IntroScene({
       data-phase={phase}
       className="relative h-[100dvh] w-full overflow-hidden bg-[#000000] text-[#FAF9F6] flex flex-col justify-between select-none"
     >
-      {/* Background Dark Blurred Photo (fades in when 20 lands) */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: isScaledUp ? 1 : 0 }}
-        transition={{ duration: 0.9, ease: 'easeOut' }}
-        className="pointer-events-none absolute inset-0 z-0"
-        aria-hidden="true"
-      >
-        <PhotoFrame
-          src={HERO_PHOTO}
-          alt=""
-          className="w-full h-full"
-          imgClassName="w-full h-full object-cover scale-110 blur-xl brightness-[0.34] saturate-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/70" />
-      </motion.div>
-
       {/* Full-Screen Tap Target (tapping anywhere advances to next scene) */}
       <button
         type="button"
@@ -134,12 +119,20 @@ export function IntroScene({
           <span />
         )}
 
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF9F6]/10 border border-[#FAF9F6]/20 backdrop-blur-md font-mono text-[11px] font-bold tracking-widest text-[#FAF9F6]/90">
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onRevealSecret?.();
+          }}
+          aria-label="Preview badge — discover a hidden birthday note"
+          className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1 min-h-[32px] rounded-full bg-[#FAF9F6]/10 border border-[#FAF9F6]/20 backdrop-blur-md font-mono text-[11px] font-bold tracking-widest text-[#FAF9F6]/90 hover:bg-[#FAF9F6]/20 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+        >
           <span aria-hidden="true" className="text-[#F59E0B] text-[10px]">
             ▶
           </span>
           <span>PREVIEW</span>
-        </span>
+        </button>
       </div>
 
       {/* Center Stage: Vertical Slot-Machine Roll -> Scales up 20 & fades in emotional intro */}

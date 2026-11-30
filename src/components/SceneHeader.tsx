@@ -60,7 +60,7 @@ export function SceneHeader({
             /
           </span>
           <span className="tabular-nums opacity-60">
-            0{SCENE_ORDER.length}
+            {String(SCENE_ORDER.length).padStart(2, '0')}
           </span>
           <span aria-hidden="true" className="mx-2 opacity-40">
             ·
