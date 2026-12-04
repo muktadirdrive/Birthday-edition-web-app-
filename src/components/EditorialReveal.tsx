@@ -23,6 +23,11 @@ const EditorialObserverContext = createContext<EditorialObserverContextValue>({
   pageVisible: true,
 });
 
+export function useEditorialPageActive(): boolean {
+  const { pageVisible } = useContext(EditorialObserverContext);
+  return pageVisible;
+}
+
 export function EditorialObserverScope({
   scrollRootRef = null,
   pageVisible = true,
@@ -70,6 +75,11 @@ export function EditorialReveal({
 
     if (!pageVisible || hasEntered) return;
 
+    if (!scrollRootRef) {
+      setHasEntered(true);
+      return;
+    }
+
     const target = elementRef.current;
     if (!target) return;
 
@@ -89,9 +99,9 @@ export function EditorialReveal({
         }
       },
       {
-        root: scrollRootRef?.current ?? null,
-        threshold: 0.14,
-        rootMargin: '0px 0px -3% 0px',
+        root: scrollRootRef.current ?? null,
+        threshold: 0.04,
+        rootMargin: '0px 0px -2% 0px',
       }
     );
 

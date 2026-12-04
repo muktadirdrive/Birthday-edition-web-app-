@@ -408,7 +408,10 @@ export function PolaroidsScene({ onNext }: PolaroidsSceneProps) {
                         >
                           <PhotoFrame
                             src={card.photo}
-                            alt={card.caption}
+                            alt={card.alt}
+                            loading="lazy"
+                            sizes="(max-width: 767px) 45vw, 176px"
+                            objectPosition={card.objectPosition ?? '50% 28%'}
                             className="w-full h-full"
                             imgClassName="pointer-events-none"
                             label={card.caption}
@@ -549,7 +552,10 @@ export function PolaroidsScene({ onNext }: PolaroidsSceneProps) {
                   >
                     <PhotoFrame
                       src={item.photo}
-                      alt={item.caption}
+                      alt={item.alt}
+                      loading="lazy"
+                      sizes="(max-width: 640px) 42vw, 140px"
+                      objectPosition={item.objectPosition ?? '50% 28%'}
                       className="aspect-square w-full"
                       imgClassName="sepia-[0.2] contrast-[1.06]"
                       label={item.caption}
@@ -628,7 +634,10 @@ export function PolaroidsScene({ onNext }: PolaroidsSceneProps) {
               <div className="p-4 sm:p-5 flex items-start gap-3.5">
                 <PhotoFrame
                   src={activeMemoryCard.photo}
-                  alt={activeMemoryCard.caption}
+                  alt={activeMemoryCard.alt}
+                  loading="lazy"
+                  sizes="80px"
+                  objectPosition={activeMemoryCard.objectPosition ?? '50% 28%'}
                   className="w-20 h-20 rounded-xl shrink-0 border border-[#111111]/12 shadow-sm"
                   label={activeMemoryCard.caption}
                 />

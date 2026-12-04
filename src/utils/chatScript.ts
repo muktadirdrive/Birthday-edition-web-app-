@@ -15,12 +15,12 @@ export const FIRST_MESSAGES: string[] = [
 export const CORE_BIRTHDAY_MESSAGES: string[] = [
   'i hope ye dekh ke apke chotu se face pe ek badi si smile to aai hogi,',
   'nahi bhi aai to kal 11 baje se or surprises milna start ho jayengeee,',
-  'Afterall m hito hu jiski responsibility h wo smile maintain krna 🥲',
-  'Happpyeee birthday Sweety 🫂',
+  'Afterall m hito hu jiski responsibility h wo smile maintain krna 🫣',
+  'Happpyeee birthday Ayshaaaa 🫶',
 ];
 
 export const AUTO_TYPED_REPLIES: string[] = [
-  'Happppyeee birthday Sweety ❤️',
+  'Happpyyeee birthday My Girl 💖',
   'Now go enjoy every second of your special day, birthday girl ✨',
 ];
 

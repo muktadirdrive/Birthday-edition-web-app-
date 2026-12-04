@@ -9,14 +9,19 @@ import {
   hasExceededDragThreshold,
 } from './polaroidDeck';
 
-test('SCATTERED_POLAROIDS has 10 cards with rotations within -8 to +8 degrees and memory details', () => {
+test('SCATTERED_POLAROIDS has 10 unique cards with rotations within -8 to +8 degrees and memory details', () => {
   assert.equal(SCATTERED_POLAROIDS.length, 10);
+  assert.equal(new Set(SCATTERED_POLAROIDS.map((c) => c.photo)).size, 10);
   for (const card of SCATTERED_POLAROIDS) {
     assert.ok(
       card.rotationDeg >= -8 && card.rotationDeg <= 8,
       `rotation ${card.rotationDeg} out of [-8, 8]`
     );
-    assert.ok(card.photo.startsWith('/photos/p'));
+    assert.ok(
+      card.photo.startsWith('/photos/') || card.photo.startsWith('/assets/aistudio/'),
+      `unexpected photo path ${card.photo}`
+    );
+    assert.ok(card.alt.trim().length > 15);
     assert.ok(card.memoryDate.trim().length > 0);
     assert.ok(card.memoryStory.trim().length > 10);
   }

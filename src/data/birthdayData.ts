@@ -39,6 +39,15 @@ export interface ChatMessage {
 }
 
 export const HERO_PHOTO = '/photos/p1.jpg';
+export const HERO_PHOTO_ALT =
+  'Sweety in a pink saree with jasmine gajra smiling on a sunlit garden path';
+export const INTRO_TRACK_COVER =
+  '/assets/aistudio/801326416_17987870868116111_2767242430005145612_n_055f602c.webp';
+export const INTRO_TRACK_COVER_ALT =
+  'Retro portrait of Sweety in a deep crimson saree beside a vintage Bengali cinema poster';
+export const CHAT_AVATAR_PHOTO = '/photos/p4.jpg';
+export const CHAT_AVATAR_ALT =
+  'Sweety in a black floral top and crimson dupatta smiling outdoors';
 
 export const POLAROID_MEMORIES: PolaroidMemory[] = [
   {
@@ -172,7 +181,9 @@ export const ID_CARD_DATA = {
   status: 'PERMANENTLY CELEBRATED',
   superpower: 'Turning ordinary days into core memories',
   birthright: 'Unlimited cake, zero chores, permanent front-row seat',
-  photo: '/photos/p1.jpg',
+  photo: '/photos/p5.jpg',
+  photoAlt:
+    'Close-up portrait of Sweety in a pink saree and gold jhumkas in front of an arch',
 };
 
 export const INITIAL_CHAT_MESSAGES: ChatMessage[] = [

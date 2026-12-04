@@ -1,13 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { BACKGROUND_SONG_META } from '../../utils/audioPlayer';
 import {
-  INTRO_GREETING_TEXT,
-  buildGreetingRevealWords,
-} from '../../utils/greetingReveal';
-import { HERO_PHOTO } from '../../data/birthdayData';
-import { buildCountdownSequence, formatTimer } from '../../state/sceneMachine';
+  HERO_PHOTO,
+  HERO_PHOTO_ALT,
+  INTRO_TRACK_COVER,
+  INTRO_TRACK_COVER_ALT,
+} from '../../data/birthdayData';
+import {
+  INTRO_TOTAL_REVEAL_MS,
+  buildCountdownSequence,
+  computeIntroTypewriterState,
+  formatTimer,
+} from '../../state/sceneMachine';
 import { PhotoFrame } from '../PhotoFrame';
 
 interface IntroSceneProps {
@@ -20,10 +26,6 @@ interface IntroSceneProps {
   onNext: () => void;
 }
 
-type IntroPhase = 'rolling' | 'landed' | 'revealed';
-
-const ROW_HEIGHT_PX = 104;
-
 export function IntroScene({
   isMuted = false,
   isPlaying: externalIsPlaying,
@@ -33,36 +35,65 @@ export function IntroScene({
   onRevealSecret,
   onNext,
 }: IntroSceneProps) {
-  const prefersReducedMotion = useReducedMotion();
-  const sequence = useMemo(() => buildCountdownSequence(72, 20), []);
-  const greetingWords = useMemo(
-    () => buildGreetingRevealWords(INTRO_GREETING_TEXT),
-    []
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const countdownNumbers = useMemo(() => buildCountdownSequence(72, 20), []);
+
+  const [phase, setPhase] = useState<'countdown' | 'greeting'>(() =>
+    prefersReducedMotion ? 'greeting' : 'countdown'
   );
-  const [phase, setPhase] = useState<IntroPhase>('rolling');
+  const [revealElapsedMs, setRevealElapsedMs] = useState<number>(() =>
+    prefersReducedMotion ? INTRO_TOTAL_REVEAL_MS : 0
+  );
+
   const [localPlaying, setLocalPlaying] = useState(true);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
-  const [trackProgress, setTrackProgress] = useState(18);
+  const [trackProgress, setTrackProgress] = useState(14);
   const isPlaying = externalIsPlaying ?? localPlaying;
 
+  // Phase 1 -> Phase 2 after rolling 72..20 countdown completes
   useEffect(() => {
-    const landTimer = window.setTimeout(() => {
-      setPhase('landed');
-    }, 1550);
+    if (prefersReducedMotion) {
+      setPhase('greeting');
+      setRevealElapsedMs(INTRO_TOTAL_REVEAL_MS);
+      return;
+    }
 
-    const revealTimer = window.setTimeout(() => {
-      setPhase('revealed');
-    }, 2150);
+    const timer = window.setTimeout(() => {
+      setPhase('greeting');
+    }, 2350);
 
-    return () => {
-      window.clearTimeout(landTimer);
-      window.clearTimeout(revealTimer);
+    return () => window.clearTimeout(timer);
+  }, [prefersReducedMotion]);
+
+  // Phase 2 typewriter reveal timeline
+  useEffect(() => {
+    if (phase !== 'greeting') return;
+    if (prefersReducedMotion) {
+      setRevealElapsedMs(INTRO_TOTAL_REVEAL_MS);
+      return;
+    }
+
+    let rafId = 0;
+    const startTime = performance.now();
+
+    const tick = (now: number) => {
+      const diff = now - startTime;
+      if (diff >= INTRO_TOTAL_REVEAL_MS) {
+        setRevealElapsedMs(INTRO_TOTAL_REVEAL_MS);
+        return;
+      }
+      setRevealElapsedMs(diff);
+      rafId = window.requestAnimationFrame(tick);
     };
-  }, []);
 
+    rafId = window.requestAnimationFrame(tick);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [phase, prefersReducedMotion]);
+
+  // Live song timer + progress bar ticker
   useEffect(() => {
-    if (phase !== 'revealed') return;
-
     const ticker = window.setInterval(() => {
       setElapsedSeconds((prev) => prev + 1);
       const livePct = getSongProgress?.() ?? 0;
@@ -74,29 +105,35 @@ export function IntroScene({
         );
       }
     }, 1000);
-
     return () => window.clearInterval(ticker);
-  }, [phase, isPlaying, getSongProgress]);
+  }, [isPlaying, getSongProgress]);
 
-  const targetOffset = -(sequence.length - 1) * ROW_HEIGHT_PX;
-  const isScaledUp = phase !== 'rolling';
+  const snapshot = useMemo(
+    () =>
+      computeIntroTypewriterState(
+        prefersReducedMotion ? INTRO_TOTAL_REVEAL_MS : revealElapsedMs
+      ),
+    [prefersReducedMotion, revealElapsedMs]
+  );
+
+  const showMusicCard =
+    prefersReducedMotion || (phase === 'greeting' && snapshot.showPlayerCard);
 
   return (
     <section
       aria-label="Birthday Countdown Preview"
-      data-phase={phase}
       className="relative h-[100dvh] w-full overflow-hidden bg-[#000000] text-[#FAF9F6] flex flex-col justify-between select-none"
     >
-      {/* Full-Screen Tap Target (tapping anywhere advances to next scene) */}
+      {/* Full-screen click layer to continue to Page 2 */}
       <button
         type="button"
         onClick={onNext}
         aria-label="Tap anywhere to continue"
-        className="absolute inset-0 z-10 w-full h-full bg-transparent cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-[#F59E0B]"
+        className="absolute inset-0 z-10 w-full h-full cursor-pointer bg-transparent focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#F59E0B]"
       />
 
-      {/* Top Bar: Mute toggle + PREVIEW pill at top right */}
-      <div className="relative z-20 pointer-events-none flex items-center justify-between px-5 pt-5 sm:px-8 sm:pt-7">
+      {/* TOP BAR: Sound toggle & Preview secret trigger */}
+      <div className="relative z-30 shrink-0 pointer-events-none flex items-center justify-between px-4 pt-4 sm:px-8 sm:pt-6">
         {onToggleMute ? (
           <button
             type="button"
@@ -106,7 +143,7 @@ export function IntroScene({
             }}
             aria-pressed={isMuted}
             aria-label={isMuted ? 'Unmute background music' : 'Mute background music'}
-            className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-[#FAF9F6]/10 border border-[#FAF9F6]/20 backdrop-blur-md font-mono text-[11px] font-bold tracking-wider text-[#FAF9F6]/90 hover:bg-[#FAF9F6]/20 transition-colors"
+            className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-[#FAF9F6]/10 border border-[#FAF9F6]/18 backdrop-blur-md font-mono text-[11px] font-bold tracking-wider text-[#FAF9F6]/90 hover:bg-[#FAF9F6]/20 transition-colors"
           >
             {isMuted ? (
               <VolumeX className="w-3.5 h-3.5 text-[#F59E0B]" aria-hidden="true" />
@@ -126,7 +163,7 @@ export function IntroScene({
             onRevealSecret?.();
           }}
           aria-label="Preview badge — discover a hidden birthday note"
-          className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1 min-h-[32px] rounded-full bg-[#FAF9F6]/10 border border-[#FAF9F6]/20 backdrop-blur-md font-mono text-[11px] font-bold tracking-widest text-[#FAF9F6]/90 hover:bg-[#FAF9F6]/20 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+          className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1 min-h-[32px] rounded-full bg-[#FAF9F6]/10 border border-[#FAF9F6]/18 backdrop-blur-md font-mono text-[11px] font-bold tracking-widest text-[#FAF9F6]/90 hover:bg-[#FAF9F6]/20 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
         >
           <span aria-hidden="true" className="text-[#F59E0B] text-[10px]">
             ▶
@@ -135,271 +172,214 @@ export function IntroScene({
         </button>
       </div>
 
-      {/* Center Stage: Vertical Slot-Machine Roll -> Scales up 20 & fades in emotional intro */}
-      <div className="relative z-20 pointer-events-none flex-1 flex flex-col items-center justify-center px-6">
-        {!isScaledUp ? (
-          <div className="flex flex-col items-center">
-            <div className="h-[104px] overflow-hidden relative flex items-start justify-center">
-              <motion.div
-                initial={{ y: 0, scaleY: 1.18, opacity: 0.7 }}
-                animate={{
-                  y: [0, targetOffset],
-                  scaleY: [1.18, 1.12, 1],
-                  opacity: [0.7, 0.85, 1],
-                }}
-                transition={{
-                  y: { duration: 1.45, ease: [0.16, 1, 0.3, 1] },
-                  scaleY: { duration: 1.45, times: [0, 0.72, 1] },
-                  opacity: { duration: 1.45, times: [0, 0.72, 1] },
-                }}
-                className="flex flex-col items-center will-change-transform"
-              >
-                {sequence.map((num) => (
-                  <div
-                    key={num}
-                    className="h-[104px] flex items-center justify-center font-mono font-bold text-7xl sm:text-8xl tracking-tighter text-[#FAF9F6] tabular-nums"
-                  >
-                    {num}
-                  </div>
-                ))}
-              </motion.div>
-            </div>
-
-            <motion.p
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 font-mono text-[11px] sm:text-xs font-bold tracking-[0.3em] text-[#D9D3C5]/85 uppercase"
+      {/* CENTER STAGE: Countdown -> Typewriter Birthday Greeting */}
+      <div className="relative z-20 pointer-events-none flex-1 min-h-0 w-full max-w-4xl mx-auto px-5 flex flex-col items-center justify-center text-center">
+        <AnimatePresence mode="wait">
+          {phase === 'countdown' ? (
+            <motion.div
+              key="countdown-stage"
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 1.04 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col items-center justify-center"
             >
-              COUNTING THE YEARS
-            </motion.p>
-          </div>
-        ) : (
-          <>
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 flex items-center justify-center overflow-hidden"
+              <div className="h-[112px] sm:h-[144px] overflow-hidden relative flex items-start justify-center">
+                <motion.div
+                  initial={{ y: 0 }}
+                  animate={{
+                    y: `-${((countdownNumbers.length - 1) / countdownNumbers.length) * 100}%`,
+                  }}
+                  transition={{
+                    duration: 1.85,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="flex flex-col items-center"
+                >
+                  {countdownNumbers.map((num, idx) => (
+                    <span
+                      key={`${num}-${idx}`}
+                      className="h-[112px] sm:h-[144px] flex items-center justify-center font-serif font-bold tabular-nums text-[84px] sm:text-[116px] leading-none text-[#FAF9F6]"
+                    >
+                      {num}
+                    </span>
+                  ))}
+                </motion.div>
+              </div>
+              <p className="mt-3 font-mono text-[11px] sm:text-xs tracking-[0.32em] uppercase text-[#F59E0B]/90">
+                COUNTING THE YEARS
+              </p>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="greeting-stage"
+              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.45 }}
+              className="relative flex flex-col items-center justify-center max-w-2xl"
             >
-              <motion.div
-                initial={{ scale: 1, opacity: 1 }}
-                animate={{
-                  scale: phase === 'revealed' ? 5.6 : 6.6,
-                  opacity: phase === 'revealed' ? 0.15 : 0.92,
-                }}
-                transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-                className="font-mono font-bold text-7xl sm:text-8xl md:text-9xl tracking-tighter text-[#FAF9F6] tabular-nums leading-none will-change-transform"
-              >
-                20
-              </motion.div>
-            </div>
+              {/* Settled "20" backdrop numeral */}
+              {snapshot.numberSettled ? (
+                <motion.span
+                  aria-hidden="true"
+                  initial={{ opacity: 0.9, scale: 0.7 }}
+                  animate={{ opacity: 0.055, scale: 1.25 }}
+                  transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                  className="pointer-events-none absolute font-serif font-bold text-[150px] sm:text-[220px] leading-none text-[#FAF9F6] select-none"
+                >
+                  {snapshot.typedNumber}
+                </motion.span>
+              ) : (
+                <div className="font-serif font-bold text-[88px] sm:text-[124px] leading-none text-[#F59E0B] tabular-nums">
+                  {snapshot.typedNumber}
+                  {snapshot.activeField === 'number' && (
+                    <span className="inline-block w-[3px] h-[0.8em] ml-1 bg-[#F59E0B] align-middle animate-pulse" />
+                  )}
+                </div>
+              )}
 
-            <AnimatePresence>
-              {phase === 'revealed' && (
-                <div className="relative z-10 my-auto max-w-xl mx-auto text-center flex flex-col items-center">
-                  <motion.p
+              {snapshot.numberSettled && (
+                <div className="relative z-10 flex flex-col items-center">
+                  {/* Crisp Portrait Card (no glow) */}
+                  <motion.div
                     initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={
-                      prefersReducedMotion
-                        ? { duration: 0.01 }
-                        : { duration: 0.9, delay: 0.06, ease: [0.22, 1, 0.36, 1] }
-                    }
-                    className="font-script text-3xl sm:text-5xl text-[#F59E0B] leading-tight drop-shadow-sm will-change-transform"
+                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                    className="w-28 h-36 sm:w-36 sm:h-44 p-1.5 pb-3 rounded-sm bg-[#FAF9F6] border border-[#FAF9F6]/20 shadow-lg mb-4 sm:mb-5 -rotate-1"
                   >
-                    Happy 20th Birthday
-                  </motion.p>
+                    <div className="w-full h-full overflow-hidden bg-[#181512]">
+                      <PhotoFrame
+                        src={HERO_PHOTO}
+                        alt={HERO_PHOTO_ALT}
+                        loading="lazy"
+                        sizes="(max-width: 640px) 112px, 144px"
+                        objectPosition="50% 25%"
+                        className="w-full h-full"
+                        label="Sweety"
+                      />
+                    </div>
+                  </motion.div>
 
-                  <h1 className="mt-2 font-serif font-semibold text-4xl sm:text-6xl tracking-tight text-[#FAF9F6] leading-tight">
-                    <span className="sr-only">{INTRO_GREETING_TEXT}</span>
-                    <span
-                      aria-hidden="true"
-                      data-testid="intro-greeting-letters"
-                      className="inline-flex flex-wrap items-baseline justify-center gap-x-[0.26em]"
-                    >
-                      {greetingWords.map((word) => (
-                        <span
-                          key={word.id}
-                          className="inline-flex items-baseline whitespace-nowrap"
-                        >
-                          {word.glyphs.map((glyph) => (
-                            <motion.span
-                              key={glyph.id}
-                              data-greeting-glyph={glyph.char}
-                              initial={
-                                prefersReducedMotion
-                                  ? { opacity: 1, y: 0, scale: 1 }
-                                  : {
-                                      opacity: 0,
-                                      y: 22,
-                                      scale: glyph.isEmoji ? 0.6 : 0.86,
-                                      rotate: glyph.isEmoji ? -10 : -3,
-                                      filter: 'blur(6px)',
-                                    }
-                              }
-                              animate={
-                                prefersReducedMotion
-                                  ? { opacity: 1, y: 0, scale: 1 }
-                                  : {
-                                      opacity: 1,
-                                      y: 0,
-                                      scale: glyph.isEmoji ? [0.6, 1.16, 1] : 1,
-                                      rotate: 0,
-                                      filter: 'blur(0px)',
-                                    }
-                              }
-                              transition={
-                                prefersReducedMotion
-                                  ? { duration: 0.01 }
-                                  : {
-                                      duration: glyph.duration,
-                                      delay: glyph.delay,
-                                      ease: [0.22, 1, 0.36, 1],
-                                      ...(glyph.isEmoji
-                                        ? {
-                                            scale: {
-                                              duration: glyph.duration * 1.15,
-                                              delay: glyph.delay,
-                                              times: [0, 0.65, 1],
-                                              ease: [0.22, 1, 0.36, 1],
-                                            },
-                                          }
-                                        : {}),
-                                    }
-                              }
-                              className={
-                                glyph.isEmoji
-                                  ? 'inline-block will-change-transform origin-bottom'
-                                  : 'inline-block will-change-transform'
-                              }
-                            >
-                              {glyph.char}
-                            </motion.span>
-                          ))}
-                        </span>
-                      ))}
-                    </span>
+                  {/* Eyebrow */}
+                  <p className="font-script text-2xl sm:text-4xl text-[#F59E0B] min-h-[1.3em]">
+                    {snapshot.typedEyebrow}
+                    {snapshot.activeField === 'eyebrow' && (
+                      <span className="inline-block w-[2px] h-[0.9em] ml-1 bg-[#F59E0B] align-middle animate-pulse" />
+                    )}
+                  </p>
+
+                  {/* Main Title */}
+                  <h1 className="mt-1 font-serif font-bold text-4xl sm:text-6xl tracking-tight text-[#FAF9F6] min-h-[1.15em]">
+                    {snapshot.typedTitle}
+                    {snapshot.activeField === 'title' && (
+                      <span className="inline-block w-[3px] h-[0.85em] ml-1 bg-[#FAF9F6] align-middle animate-pulse" />
+                    )}
                   </h1>
 
+                  {/* Subtitle */}
+                  <p className="mt-3 font-serif italic text-sm sm:text-lg text-[#D9D3C5] leading-relaxed max-w-lg min-h-[3.2em]">
+                    {snapshot.typedSubtitle}
+                    {snapshot.activeField === 'subtitle' && (
+                      <span className="inline-block w-[2px] h-[1em] ml-1 bg-[#D9D3C5] align-middle animate-pulse" />
+                    )}
+                  </p>
+
+                  {/* Continue prompt */}
                   <motion.p
-                    initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={
-                      prefersReducedMotion
-                        ? { duration: 0.01 }
-                        : { duration: 0.9, delay: 1.05, ease: [0.22, 1, 0.36, 1] }
-                    }
-                    className="mt-3 font-serif italic text-sm sm:text-lg text-[#D9D3C5]/90 leading-relaxed max-w-md text-balance will-change-transform"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: snapshot.isComplete ? 0.72 : 0 }}
+                    transition={{ duration: 0.45 }}
+                    className="mt-5 font-mono text-[11px] tracking-[0.26em] uppercase text-[#FAF9F6]"
                   >
-                    Twenty years of warmth, laughter, and the quiet magic you bring into every single day.
+                    Tap anywhere to continue
                   </motion.p>
                 </div>
               )}
-            </AnimatePresence>
-
-            <AnimatePresence>
-              {phase === 'revealed' && (
-                <motion.p
-                  initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={
-                    prefersReducedMotion
-                      ? { duration: 0.01 }
-                      : { duration: 0.75, delay: 1.35, ease: [0.22, 1, 0.36, 1] }
-                  }
-                  className="relative z-10 pb-3 font-grotesk text-[11px] tracking-[0.26em] uppercase text-[#FAF9F6]/75 will-change-transform"
-                >
-                  Tap anywhere to continue
-                </motion.p>
-              )}
-            </AnimatePresence>
-          </>
-        )}
-      </div>
-
-      {/* Bottom Row: Music Card + Small Live Timer */}
-      <div className="relative z-20 px-5 pb-6 sm:px-8 sm:pb-8 min-h-[104px] flex flex-col sm:flex-row sm:items-end justify-between gap-4 pointer-events-none">
-        <AnimatePresence>
-          {phase === 'revealed' && (
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-auto w-full sm:w-80 rounded-2xl bg-[#111111]/85 border border-[#FAF9F6]/15 backdrop-blur-md p-3.5 shadow-xl"
-            >
-              <div className="flex items-center gap-3">
-                <PhotoFrame
-                  src={HERO_PHOTO}
-                  alt={`${BACKGROUND_SONG_META.title} cover thumbnail`}
-                  className="w-12 h-12 rounded-xl shrink-0 border border-[#FAF9F6]/15"
-                  label={BACKGROUND_SONG_META.title}
-                />
-
-                <div className="min-w-0 flex-1">
-                  <p className="font-grotesk font-bold text-sm text-[#FAF9F6] truncate">
-                    {BACKGROUND_SONG_META.title}
-                  </p>
-                  <p className="font-mono text-[10px] tracking-[0.18em] text-[#F59E0B] truncate mt-0.5">
-                    {BACKGROUND_SONG_META.subtitle}
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (onTogglePlay) {
-                      onTogglePlay();
-                    } else {
-                      setLocalPlaying((prev) => !prev);
-                    }
-                  }}
-                  aria-label={
-                    isPlaying
-                      ? `Pause ${BACKGROUND_SONG_META.title}`
-                      : `Play ${BACKGROUND_SONG_META.title}`
-                  }
-                  className="w-10 h-10 rounded-full bg-[#F59E0B] text-[#111111] flex items-center justify-center shrink-0 hover:bg-[#FAF9F6] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF9F6]"
-                >
-                  {isPlaying ? (
-                    <Pause className="w-4 h-4 fill-current" aria-hidden="true" />
-                  ) : (
-                    <Play className="w-4 h-4 fill-current ml-0.5" aria-hidden="true" />
-                  )}
-                </button>
-              </div>
-
-              {/* Progress Bar */}
-              <div
-                className="mt-3 h-1 w-full rounded-full bg-[#FAF9F6]/15 overflow-hidden"
-                role="progressbar"
-                aria-label="Song playback progress"
-                aria-valuenow={Math.round(trackProgress)}
-                aria-valuemin={0}
-                aria-valuemax={100}
-              >
-                <motion.div
-                  className="h-full w-full origin-left bg-[#F59E0B]"
-                  animate={{ scaleX: trackProgress / 100 }}
-                  transition={{ duration: 0.7, ease: 'linear' }}
-                />
-              </div>
             </motion.div>
           )}
         </AnimatePresence>
+      </div>
 
-        <AnimatePresence>
-          {phase === 'revealed' && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="self-end font-mono text-xs tabular-nums tracking-widest text-[#D9D3C5]/80"
+      {/* BOTTOM BAR: Compact Music Player Card */}
+      <div className="relative z-30 shrink-0 px-4 pb-4 sm:px-8 sm:pb-6 flex justify-center sm:justify-start pointer-events-none">
+        <motion.div
+          initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+          animate={showMusicCard ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          onClick={(e) => e.stopPropagation()}
+          className={`pointer-events-auto rounded-2xl bg-[#111111]/88 border border-[#FAF9F6]/15 backdrop-blur-md shadow-xl p-3 sm:p-3.5 w-full max-w-[330px] ${
+            showMusicCard ? 'pointer-events-auto' : 'pointer-events-none'
+          }`}
+        >
+          <div className="flex items-center gap-3">
+            <PhotoFrame
+              src={INTRO_TRACK_COVER}
+              alt={INTRO_TRACK_COVER_ALT}
+              loading="lazy"
+              sizes="(max-width: 640px) 40px, 44px"
+              objectPosition="50% 25%"
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl shrink-0 border border-[#FAF9F6]/15"
+              label={BACKGROUND_SONG_META.title}
+            />
+
+            <div className="min-w-0 flex-1">
+              <p className="font-grotesk font-bold text-sm text-[#FAF9F6] truncate">
+                {BACKGROUND_SONG_META.title}
+              </p>
+              <p className="font-mono text-[10px] tracking-[0.18em] text-[#F59E0B] truncate mt-0.5">
+                {BACKGROUND_SONG_META.subtitle}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                if (onTogglePlay) {
+                  onTogglePlay();
+                } else {
+                  setLocalPlaying((prev) => !prev);
+                }
+              }}
+              aria-label={
+                isPlaying
+                  ? `Pause ${BACKGROUND_SONG_META.title}`
+                  : `Play ${BACKGROUND_SONG_META.title}`
+              }
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#F59E0B] text-[#111111] flex items-center justify-center shrink-0 hover:bg-[#FAF9F6] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF9F6]"
+            >
+              {isPlaying ? (
+                <Pause className="w-4 h-4 fill-current" aria-hidden="true" />
+              ) : (
+                <Play className="w-4 h-4 fill-current ml-0.5" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+
+          <div className="mt-2 flex justify-end">
+            <span
+              className="font-mono text-[11px] tabular-nums tracking-widest text-[#D9D3C5]/85"
               aria-label="Live preview timer"
             >
               {formatTimer(elapsedSeconds)}
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </span>
+          </div>
+
+          <div
+            className="mt-1.5 h-1 w-full rounded-full bg-[#FAF9F6]/15 overflow-hidden"
+            role="progressbar"
+            aria-label="Song playback progress"
+            aria-valuenow={Math.round(trackProgress)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          >
+            <motion.div
+              className="h-full w-full origin-left bg-[#F59E0B]"
+              animate={{ scaleX: trackProgress / 100 }}
+              transition={{ duration: 0.7, ease: 'linear' }}
+            />
+          </div>
+        </motion.div>
       </div>
     </section>
   );

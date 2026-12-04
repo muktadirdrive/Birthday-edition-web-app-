@@ -9,10 +9,17 @@ import {
   tokenizeHeadlineLetters,
 } from './masonryCollage';
 
-test('MASONRY_TILES contains all 12 Sweety photos', () => {
+test('MASONRY_TILES contains 12 unique matched Sweety photos with alt texts', () => {
   assert.equal(MASONRY_TILES.length, 12);
-  assert.equal(MASONRY_TILES[0].photo, '/photos/p1.jpg');
-  assert.equal(MASONRY_TILES[11].photo, '/photos/p12.jpg');
+  assert.equal(new Set(MASONRY_TILES.map((tile) => tile.photo)).size, 12);
+  assert.equal(
+    MASONRY_TILES[0].photo,
+    '/assets/aistudio/806350547_17988345156116111_3074326452183487169_n_e13b62b6.webp'
+  );
+  assert.equal(MASONRY_TILES[11].photo, '/photos/p3.jpg');
+  for (const tile of MASONRY_TILES) {
+    assert.ok(tile.alt.trim().length > 15, `tile ${tile.id} should have descriptive alt`);
+  }
 });
 
 test('distributeMasonryColumns balances tiles across columns without losing items', () => {

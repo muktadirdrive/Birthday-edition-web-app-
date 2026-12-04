@@ -35,14 +35,24 @@ export const CONFIG = {
   noteLinedText: "The world is a little brighter because you're in it.",
   noteYellowText: 'You have a way of making ordinary moments feel special.',
   photos: {
-    intro: 'photo1.jpg',
-    letter1: 'photo2.jpg',
-    letter2: 'photo3.jpg',
-    film1: 'photo4.jpg',
-    film2: 'photo5.jpg',
-    film3: 'photo6.jpg',
-    journalStar: 'photo7.jpg',
-    journalTama: 'photo8.jpg',
+    intro: '/photos/p1.jpg',
+    letter1: '/assets/aistudio/photo_2026-11-08_13-55-27_580c4c3f.jpg',
+    letter2: '/assets/aistudio/801326416_17987870868116111_2767242430005145612_n_055f602c.webp',
+    film1: '/assets/aistudio/706437046_122114645288808870_6806523539165364582_n_43411b67.jpg',
+    film2: '/assets/aistudio/797841135_122128396406808870_5593753408357628516_n_f447c8f0.jpg',
+    film3: '/photos/p2.jpg',
+    journalStar: '/assets/aistudio/866027168_17996215575116111_8220254977838833992_n_ab08f039.webp',
+    journalTama: '/assets/aistudio/864149799_17996215599116111_251950500600360621_n_83a35e4a.webp',
+  },
+  photoAlts: {
+    intro: 'Sweety wearing a pink saree and jasmine flowers on a sunlit garden path',
+    letter1: 'Muktadir and Sweety smiling side by side indoors beside the keyboard',
+    letter2: 'Vintage portrait of Sweety in a deep red saree with an orange flower in her hair',
+    film1: 'Sweety in magenta kameez tucking a red hibiscus flower behind her ear in a sunlit garden',
+    film2: 'Sweety in navy outfit browsing stacks of books in a cozy bookstore',
+    film3: 'Sweety in mustard saree holding white and yellow flowers on a rainy evening',
+    journalStar: 'Sweety in lilac attire and striped hijab smiling beside a yellow-cheeked cockatiel bird',
+    journalTama: 'Sweety leaning lovingly over her desk smiling down at the cockatiel bird',
   },
   bgm: 'bgm.mp3', // optional in /public/birthday/ — mute button hides automatically if missing
 } as const;
@@ -172,21 +182,21 @@ export const PLACEMENT = {
       top: '10%',
       width: '78%',
       height: '80%',
-      objectPosition: '50% 25%',
+      objectPosition: '50% 44%',
     } as PhotoWindowPlacement,
     letterRococoTop: {
       left: '17%',
       top: '25.5%',
       width: '66%',
       height: '52%',
-      objectPosition: '50% 28%',
+      objectPosition: '50% 22%',
     } as PhotoWindowPlacement,
     letterRococoBottom: {
       left: '17%',
       top: '25.5%',
       width: '66%',
       height: '52%',
-      objectPosition: '50% 25%',
+      objectPosition: '50% 26%',
     } as PhotoWindowPlacement,
     film1: {
       left: '29%',
@@ -194,7 +204,7 @@ export const PLACEMENT = {
       width: '54%',
       height: '26%',
       rotate: 4,
-      objectPosition: '50% 25%',
+      objectPosition: '50% 20%',
     } as PhotoWindowPlacement,
     film2: {
       left: '24%',
@@ -202,7 +212,7 @@ export const PLACEMENT = {
       width: '54%',
       height: '26%',
       rotate: 4,
-      objectPosition: '50% 28%',
+      objectPosition: '50% 24%',
     } as PhotoWindowPlacement,
     film3: {
       left: '19%',
@@ -219,7 +229,7 @@ export const PLACEMENT = {
       height: '66%',
       clipPath:
         'polygon(50% 0%, 63% 35%, 99% 38%, 71% 61%, 80% 96%, 50% 76%, 20% 96%, 29% 61%, 1% 38%, 37% 35%)',
-      objectPosition: '50% 30%',
+      objectPosition: '50% 45%',
     } as PhotoWindowPlacement,
     journalTama: {
       left: '24.5%',
@@ -227,7 +237,7 @@ export const PLACEMENT = {
       width: '51%',
       height: '32.5%',
       borderRadius: '10%',
-      objectPosition: '50% 30%',
+      objectPosition: '50% 42%',
     } as PhotoWindowPlacement,
   },
 } as const;
@@ -529,6 +539,9 @@ function Asset({
     <img
       src={src}
       alt={alt}
+      loading={!chromaKey ? 'lazy' : undefined}
+      decoding={!chromaKey ? 'async' : undefined}
+      sizes={!chromaKey ? '(max-width: 767px) 60vw, 28vw' : undefined}
       draggable={draggable}
       onError={() => {
         failedAssetSet.add(url);
@@ -1461,7 +1474,7 @@ export default function BirthdaySurprise({
                   frameName="frame-stamp.png"
                   frameAlt="Scalloped stamp photo frame"
                   photoName={CONFIG.photos.intro}
-                  photoAlt={`${CONFIG.recipientName} portrait`}
+                  photoAlt={CONFIG.photoAlts.intro}
                   frameSpec={PLACEMENT.intro.frameStamp}
                   windowPlacement={PLACEMENT.photoWindows.introStamp}
                   reducedMotion={prefersReducedMotion}
@@ -2304,7 +2317,7 @@ export default function BirthdaySurprise({
                   frameName="frame-rococo.png"
                   frameAlt="Pink rococo frame top"
                   photoName={CONFIG.photos.letter1}
-                  photoAlt={`${CONFIG.recipientName} photo 1`}
+                  photoAlt={CONFIG.photoAlts.letter1}
                   frameSpec={PLACEMENT.giftLetter.rococoTop}
                   windowPlacement={PLACEMENT.photoWindows.letterRococoTop}
                   reducedMotion={prefersReducedMotion}
@@ -2315,7 +2328,7 @@ export default function BirthdaySurprise({
                   frameName="frame-rococo.png"
                   frameAlt="Pink rococo frame bottom"
                   photoName={CONFIG.photos.letter2}
-                  photoAlt={`${CONFIG.recipientName} photo 2`}
+                  photoAlt={CONFIG.photoAlts.letter2}
                   frameSpec={PLACEMENT.giftLetter.rococoBottom}
                   windowPlacement={PLACEMENT.photoWindows.letterRococoBottom}
                   reducedMotion={prefersReducedMotion}
@@ -2434,17 +2447,17 @@ export default function BirthdaySurprise({
                         {
                           photo: CONFIG.photos.film1,
                           win: PLACEMENT.photoWindows.film1,
-                          alt: `${CONFIG.recipientName} film memory 1`,
+                          alt: CONFIG.photoAlts.film1,
                         },
                         {
                           photo: CONFIG.photos.film2,
                           win: PLACEMENT.photoWindows.film2,
-                          alt: `${CONFIG.recipientName} film memory 2`,
+                          alt: CONFIG.photoAlts.film2,
                         },
                         {
                           photo: CONFIG.photos.film3,
                           win: PLACEMENT.photoWindows.film3,
-                          alt: `${CONFIG.recipientName} film memory 3`,
+                          alt: CONFIG.photoAlts.film3,
                         },
                       ] as const
                     ).map((slot, i) => (
@@ -2684,7 +2697,7 @@ export default function BirthdaySurprise({
                   frameName="frame-star.png"
                   frameAlt="Pink star photo frame"
                   photoName={CONFIG.photos.journalStar}
-                  photoAlt={`${CONFIG.recipientName} star photo`}
+                  photoAlt={CONFIG.photoAlts.journalStar}
                   frameSpec={PLACEMENT.giftJournal.frameStar}
                   windowPlacement={PLACEMENT.photoWindows.journalStar}
                   reducedMotion={prefersReducedMotion}
@@ -2791,7 +2804,7 @@ export default function BirthdaySurprise({
                   frameName="frame-tamagotchi.png"
                   frameAlt="Pink Tamagotchi keychain frame"
                   photoName={CONFIG.photos.journalTama}
-                  photoAlt={`${CONFIG.recipientName} Tamagotchi photo`}
+                  photoAlt={CONFIG.photoAlts.journalTama}
                   frameSpec={PLACEMENT.giftJournal.frameTamagotchi}
                   windowPlacement={PLACEMENT.photoWindows.journalTama}
                   reducedMotion={prefersReducedMotion}

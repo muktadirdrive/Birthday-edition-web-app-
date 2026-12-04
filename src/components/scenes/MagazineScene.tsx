@@ -43,14 +43,62 @@ interface MagazineSceneProps {
 const ROTATE_ANGLES = [0, -3, 3];
 
 const CONTACT_SHEET_THUMBS = [
-  { label: '01 · VOGUE Cover', src: '/photos/p1.jpg', page: 1 },
-  { label: '02 · Contents', src: '/photos/p2.jpg', page: 2 },
-  { label: "04 · Who's That Girl", src: '/photos/p3.jpg', page: 4 },
-  { label: '07 · Birthday Princess', src: '/photos/p4.jpg', page: 7 },
-  { label: '08 · Our Song', src: '/photos/p5.jpg', page: 8 },
-  { label: '10 · Photo Dump', src: '/photos/p10.jpg', page: 10 },
-  { label: '15 · Filmstrip', src: '/photos/p6.jpg', page: 15 },
-  { label: '18 · Back Cover', src: '/photos/p11.jpg', page: 18 },
+  {
+    label: '01 · VOGUE Cover',
+    src: '/photos/p1.jpg',
+    alt: 'Sweety in a pink saree with jasmine flowers on the magazine cover',
+    objectPosition: '50% 47%',
+    page: 1,
+  },
+  {
+    label: '03 · Visual Index',
+    src: '/photos/p2.jpg',
+    alt: 'Sweety in a mustard yellow saree holding flowers in evening rain',
+    objectPosition: '50% 25%',
+    page: 3,
+  },
+  {
+    label: "04 · Who's That Girl",
+    src: '/assets/aistudio/801326416_17987870868116111_2767242430005145612_n_055f602c.webp',
+    alt: 'Retro crimson saree portrait of Sweety beside a vintage cinema poster',
+    objectPosition: '50% 25%',
+    page: 4,
+  },
+  {
+    label: '07 · Birthday Princess',
+    src: '/assets/aistudio/706437046_122114645288808870_6806523539165364582_n_43411b67.jpg',
+    alt: 'Sweety tucking a red hibiscus flower behind her ear outdoors',
+    objectPosition: '50% 20%',
+    page: 7,
+  },
+  {
+    label: '08 · Our Song',
+    src: '/assets/aistudio/864149799_17996215599116111_251950500600360621_n_83a35e4a.webp',
+    alt: 'Sweety smiling softly down at a yellow-cheeked cockatiel bird on a desk',
+    objectPosition: '50% 42%',
+    page: 8,
+  },
+  {
+    label: '10 · Photo Dump',
+    src: '/photos/p4.jpg',
+    alt: 'Sweety in a crimson dupatta smiling beside a brick garden pond',
+    objectPosition: '50% 22%',
+    page: 10,
+  },
+  {
+    label: '11 · Blue Skies',
+    src: '/assets/aistudio/photo_2026-12-03_10-45-21_9ae17d7e.jpg',
+    alt: 'Sweety in navy embroidered dress standing beneath a clear blue sky',
+    objectPosition: '50% 38%',
+    page: 11,
+  },
+  {
+    label: '15 · 35mm Filmstrip',
+    src: '/assets/aistudio/photo_2026-11-08_13-55-27_580c4c3f.jpg',
+    alt: 'Muktadir and Sweety smiling side by side indoors',
+    objectPosition: '50% 22%',
+    page: 15,
+  },
 ];
 
 function CreamDoodleBackdrop() {
@@ -83,7 +131,7 @@ function CreamDoodleBackdrop() {
               <path d="M18 9 C23 2, 29 5, 25 9 C23 11, 20 10, 18 9 Z" />
             </g>
 
-            {/* Cake doodle */}
+            {/* Botanical leaf doodle */}
             <g
               transform="translate(148, 22) rotate(7)"
               fill="none"
@@ -92,11 +140,8 @@ function CreamDoodleBackdrop() {
               strokeLinecap="round"
               strokeLinejoin="round"
             >
-              <rect x="4" y="22" width="32" height="14" rx="2" />
-              <rect x="8" y="13" width="24" height="9" rx="1.5" />
-              <path d="M4 26 Q10 30 16 26 Q22 30 28 26 Q32 29 36 26" />
-              <line x1="20" y1="6" x2="20" y2="13" />
-              <path d="M20 2 C18 4, 18 6, 20 6 C22 6, 22 4, 20 2 Z" />
+              <path d="M6 34 C12 18, 24 8, 36 6 C34 20, 22 32, 6 34 Z" />
+              <path d="M6 34 C16 24, 24 16, 36 6" />
             </g>
 
             {/* Bow doodle */}
@@ -155,6 +200,9 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
   const [isMobileViewport, setIsMobileViewport] = useState(false);
 
   const [activeScrollSpread, setActiveScrollSpread] = useState(0);
+  const [revealedScrollSpreads, setRevealedScrollSpreads] = useState<Record<number, boolean>>({
+    0: true,
+  });
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const spreadElementRefs = useRef<(HTMLDivElement | null)[]>([]);
   const spreadRatiosRef = useRef<Record<number, number>>({});
@@ -188,6 +236,7 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
     spreadRatiosRef.current = {};
     const observer = new IntersectionObserver(
       (entries) => {
+        const newlyVisible: number[] = [];
         for (const entry of entries) {
           const idxAttr = entry.target.getAttribute('data-spread-index');
           if (idxAttr === null) continue;
@@ -195,6 +244,22 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
           spreadRatiosRef.current[idx] = entry.isIntersecting
             ? entry.intersectionRatio
             : 0;
+          if (entry.isIntersecting) {
+            newlyVisible.push(idx);
+          }
+        }
+        if (newlyVisible.length > 0) {
+          setRevealedScrollSpreads((prev) => {
+            let changed = false;
+            const next = { ...prev };
+            for (const idx of newlyVisible) {
+              if (!next[idx]) {
+                next[idx] = true;
+                changed = true;
+              }
+            }
+            return changed ? next : prev;
+          });
         }
         setActiveScrollSpread((prev) =>
           resolveActiveSpreadFromRatios(spreadRatiosRef.current, prev)
@@ -202,7 +267,7 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
       },
       {
         root,
-        threshold: [0.15, 0.35, 0.6, 0.85],
+        threshold: [0.1, 0.25, 0.5, 0.75],
       }
     );
 
@@ -239,6 +304,7 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
   const scrollToSpreadIndex = (spreadIdx: number) => {
     const clamped = Math.max(0, Math.min(scrollGroups.length - 1, spreadIdx));
     setActiveScrollSpread(clamped);
+    setRevealedScrollSpreads((prev) => (prev[clamped] ? prev : { ...prev, [clamped]: true }));
     spreadElementRefs.current[clamped]?.scrollIntoView({
       behavior: 'smooth',
       block: 'center',
@@ -448,44 +514,55 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
         <div
           ref={scrollContainerRef}
           data-testid="magazine-scroll-stage"
-          className="relative z-20 flex-1 min-h-0 w-full max-w-5xl mx-auto overflow-y-auto px-2 sm:px-4 py-4 sm:py-6 scroll-smooth"
+          className="relative z-20 flex-1 min-h-0 w-full max-w-6xl mx-auto overflow-y-auto px-2 sm:px-4 py-4 sm:py-6 scroll-smooth"
         >
-          <EditorialObserverScope scrollRootRef={scrollContainerRef} pageVisible>
-            <motion.div
-              animate={{ rotate: deskTiltDeg }}
-              transition={{ type: 'spring', stiffness: 160, damping: 18 }}
-              className={`flex flex-col items-center gap-7 sm:gap-10 pb-6 ${
-                isWideFrame
-                  ? 'rounded-3xl bg-[#161513]/95 p-4 sm:p-8 shadow-2xl border border-[#111111]/20'
-                  : ''
-              }`}
-            >
-              {scrollGroups.map((group) => {
-                const isSingle = group.pages.length === 1;
-                return (
-                  <div
-                    key={`spread-${group.spreadIndex}`}
-                    ref={(el) => {
-                      spreadElementRefs.current[group.spreadIndex] = el;
-                    }}
-                    data-spread-index={group.spreadIndex}
-                    className={`w-full flex justify-center ${
-                      isSingle
-                        ? 'max-w-[345px] sm:max-w-[385px]'
-                        : 'max-w-[680px] lg:max-w-[780px]'
-                    }`}
+          <motion.div
+            animate={{ rotate: deskTiltDeg }}
+            transition={{ type: 'spring', stiffness: 160, damping: 18 }}
+            className={`flex flex-col items-center gap-8 sm:gap-12 pb-6 ${
+              isWideFrame
+                ? 'rounded-3xl bg-[#161513]/95 p-4 sm:p-8 shadow-2xl border border-[#111111]/20'
+                : ''
+            }`}
+          >
+            {scrollGroups.map((group) => {
+              const isSingle = group.pages.length === 1;
+              const isSpreadActive =
+                Boolean(revealedScrollSpreads[group.spreadIndex]) ||
+                group.spreadIndex === activeScrollSpread;
+
+              return (
+                <div
+                  key={`spread-${group.spreadIndex}`}
+                  ref={(el) => {
+                    spreadElementRefs.current[group.spreadIndex] = el;
+                  }}
+                  data-spread-index={group.spreadIndex}
+                  className={`w-full flex justify-center ${
+                    isSingle
+                      ? 'max-w-[372px] sm:max-w-[495px]'
+                      : 'max-w-[820px] lg:max-w-[1040px]'
+                  }`}
+                >
+                  <EditorialObserverScope
+                    scrollRootRef={scrollContainerRef}
+                    pageVisible={isSpreadActive}
                   >
                     <div
                       className={`w-full grid ${
                         isSingle ? 'grid-cols-1' : 'grid-cols-2'
-                      } rounded-md overflow-hidden border border-[#111111]/18 bg-[#FAF9F6] book-shadow-spread`}
+                      } rounded-md overflow-hidden border border-[#111111]/18 bg-[#f3e7d3] book-shadow-spread`}
                     >
                       {group.pages.map((pageNum, idx) => (
                         <div
                           key={pageNum}
-                          className={`relative aspect-[3/4.15] w-full overflow-hidden ${
+                          className={`relative w-full overflow-hidden ${
+                            isMobileViewport
+                              ? 'min-h-[580px] h-auto'
+                              : 'aspect-[3/4.08]'
+                          } ${
                             !isSingle && idx === 0
-                              ? 'border-r border-[#111111]/12'
+                              ? 'border-r border-[#111111]/14'
                               : ''
                           }`}
                         >
@@ -495,36 +572,26 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
                             onToggleTrack={() => setIsPlayingTrack((p) => !p)}
                             onJumpToPage={handleJumpToPage}
                           />
-                          {!isSingle && (
-                            <div
-                              aria-hidden="true"
-                              className={`pointer-events-none absolute inset-y-0 w-7 ${
-                                idx === 0
-                                  ? 'right-0 bg-gradient-to-l from-[#111111]/14 to-transparent'
-                                  : 'left-0 bg-gradient-to-r from-[#111111]/14 to-transparent'
-                              }`}
-                            />
-                          )}
                         </div>
                       ))}
                     </div>
-                  </div>
-                );
-              })}
-            </motion.div>
-          </EditorialObserverScope>
+                  </EditorialObserverScope>
+                </div>
+              );
+            })}
+          </motion.div>
         </div>
       ) : (
       <div
         data-testid="magazine-book-stage"
-        className="relative z-20 flex-1 w-full max-w-6xl mx-auto flex items-center justify-center py-3"
+        className="relative z-20 flex-1 w-full max-w-6xl mx-auto flex items-center justify-center py-2"
       >
         <motion.div
           animate={{ rotate: deskTiltDeg }}
           transition={{ type: 'spring', stiffness: 160, damping: 18 }}
           className={`w-full flex items-center justify-center transition-all duration-500 ${
             isWideFrame
-              ? 'max-w-[920px] aspect-[16/9] rounded-3xl bg-[#161513]/95 p-4 sm:p-6 shadow-2xl border border-[#111111]/20'
+              ? 'max-w-[940px] aspect-[16/9] rounded-3xl bg-[#161513]/95 p-4 sm:p-6 shadow-2xl border border-[#111111]/20'
               : ''
           }`}
         >
@@ -536,8 +603,8 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
                 transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
                 className={`relative perspective-2200 ${
                   isWideFrame
-                    ? 'w-[560px] lg:w-[640px] h-[390px] lg:h-[430px]'
-                    : 'w-[660px] lg:w-[760px] h-[460px] lg:h-[515px]'
+                    ? 'w-[min(86vw,840px)] h-[min(calc(100dvh-225px),550px)]'
+                    : 'w-[min(92vw,960px)] xl:w-[min(92vw,1040px)] h-[min(calc(100dvh-185px),685px)]'
                 }`}
               >
                 {/* Desk cast shadow beneath book */}
@@ -596,7 +663,9 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
                         {/* FRONT FACE (Odd pages: 1, 3, 5, ..., 17) */}
                         <div
                           onClick={handleNextSpread}
-                          className="group/page absolute inset-0 backface-hidden rounded-r-md overflow-hidden border border-[#111111]/15 bg-[#FAF9F6] cursor-pointer"
+                          className={`group/page absolute inset-0 backface-hidden rounded-r-md overflow-hidden border border-[#111111]/15 bg-[#FAF9F6] ${
+                            isFrontVisible ? 'cursor-pointer pointer-events-auto' : 'pointer-events-none'
+                          }`}
                         >
                           <EditorialObserverScope pageVisible={isFrontVisible}>
                             <MagazinePageContent
@@ -610,7 +679,7 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
                           {/* Spine Gutter Shading */}
                           <div
                             aria-hidden="true"
-                            className="pointer-events-none absolute inset-y-0 left-0 w-9 bg-gradient-to-r from-[#111111]/18 via-[#111111]/05 to-transparent"
+                            className="pointer-events-none absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-[#111111]/10 via-[#111111]/03 to-transparent"
                           />
 
                           {/* Realistic Page Curl Highlight + Shadow during turn */}
@@ -641,7 +710,9 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
                         {/* BACK FACE (Even pages: 2, 4, 6, ..., 18) */}
                         <div
                           onClick={handlePrevSpread}
-                          className="group/page absolute inset-0 backface-hidden rotate-y-180 rounded-l-md overflow-hidden border border-[#111111]/15 bg-[#FAF9F6] cursor-pointer"
+                          className={`group/page absolute inset-0 backface-hidden rotate-y-180 rounded-l-md overflow-hidden border border-[#111111]/15 bg-[#FAF9F6] ${
+                            isBackVisible ? 'cursor-pointer pointer-events-auto' : 'pointer-events-none'
+                          }`}
                         >
                           <EditorialObserverScope pageVisible={isBackVisible}>
                             <MagazinePageContent
@@ -655,7 +726,7 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
                           {/* Spine Gutter Shading (Mirrored on right edge of left page) */}
                           <div
                             aria-hidden="true"
-                            className="pointer-events-none absolute inset-y-0 right-0 w-9 bg-gradient-to-l from-[#111111]/18 via-[#111111]/05 to-transparent"
+                            className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-[#111111]/10 via-[#111111]/03 to-transparent"
                           />
 
                           {/* Realistic Curl Highlight during turn */}
@@ -692,7 +763,7 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
 
           {/* MOBILE SINGLE-PAGE 3D CURL FLIP */}
           {isMobileViewport && (
-            <div className="w-full max-w-[345px] perspective-2200 mx-auto">
+            <div className="w-full max-w-[370px] perspective-2200 mx-auto">
               <AnimatePresence mode="wait" custom={mobileDirection}>
                 <motion.div
                   key={mobilePage}
@@ -723,7 +794,7 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
                       mobileDirection === 1 ? 'left center' : 'right center',
                   }}
                   onClick={handleNextSpread}
-                  className="relative w-full aspect-[3/4.15] rounded-md overflow-hidden border border-[#111111]/18 bg-[#FAF9F6] book-shadow-spread"
+                  className="relative w-full h-[min(calc(100dvh-185px),625px)] rounded-md overflow-hidden border border-[#111111]/18 bg-[#f3e7d3] book-shadow-spread"
                 >
                   <EditorialObserverScope pageVisible>
                     <MagazinePageContent
@@ -733,10 +804,6 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
                       onJumpToPage={handleJumpToPage}
                     />
                   </EditorialObserverScope>
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-[#111111]/14 to-transparent"
-                  />
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -866,7 +933,10 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
                   >
                     <PhotoFrame
                       src={item.src}
-                      alt={item.label}
+                      alt={item.alt}
+                      loading="lazy"
+                      sizes="(max-width: 640px) 42vw, 160px"
+                      objectPosition={item.objectPosition}
                       className="aspect-[4/3] w-full"
                       imgClassName="sepia-[0.14] contrast-[1.06] group-hover:scale-105 transition-transform duration-300"
                       label={item.label}

@@ -12,13 +12,13 @@ test('buildInitialChatSequence ends with the hug message flagged for Read receip
   const seq = buildInitialChatSequence();
   assert.ok(seq.length >= CORE_BIRTHDAY_MESSAGES.length);
   const last = seq[seq.length - 1];
-  assert.equal(last.text, 'Happpyeee birthday Sweety 🫂');
+  assert.equal(last.text, 'Happpyeee birthday Ayshaaaa 🫶');
   assert.equal(last.showReceiptAndHeart, true);
   assert.equal(seq[seq.length - 2].showReceiptAndHeart, false);
 });
 
 test('AUTO_TYPED_REPLIES begins with the exact requested birthday line and includes a second reply', () => {
-  assert.equal(AUTO_TYPED_REPLIES[0], 'Happppyeee birthday Sweety ❤️');
+  assert.equal(AUTO_TYPED_REPLIES[0], 'Happpyyeee birthday My Girl 💖');
   assert.equal(AUTO_TYPED_REPLIES.length, 2);
 });
 

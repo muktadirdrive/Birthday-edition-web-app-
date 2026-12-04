@@ -116,7 +116,10 @@ export function CollageScene({ onNext }: CollageSceneProps) {
                       <div className={`w-full ${tile.aspectClass} overflow-hidden`}>
                         <PhotoFrame
                           src={tile.photo}
-                          alt={`${tile.title} — ${tile.caption}`}
+                          alt={tile.alt}
+                          loading="lazy"
+                          sizes="(max-width: 639px) 46vw, (max-width: 1023px) 30vw, 23vw"
+                          objectPosition={tile.objectPosition ?? '50% 28%'}
                           className="w-full h-full transition-transform duration-700 group-hover:scale-[1.04]"
                           label={tile.title}
                         />
@@ -250,7 +253,10 @@ export function CollageScene({ onNext }: CollageSceneProps) {
                   >
                     <PhotoFrame
                       src={selectedTile.photo}
-                      alt={selectedTile.title}
+                      alt={selectedTile.alt}
+                      loading="lazy"
+                      sizes="(max-width: 768px) 92vw, 768px"
+                      objectPosition="50% 50%"
                       className="w-full h-full"
                       imgClassName="object-contain bg-black"
                       label={selectedTile.title}

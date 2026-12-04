@@ -242,10 +242,10 @@ export function IdCardScene({ onRevealSecret, onNext }: IdCardSceneProps) {
                   {/* Center Typographic Badge Hierarchy */}
                   <div className="relative z-10 text-center my-auto space-y-2 py-2 px-1">
                     <p className="font-mono text-[9.5px] sm:text-[11px] font-bold tracking-[0.22em] text-[#B45309] uppercase">
-                      HAPPY BIRTHDAY
+                      BIRTHDAY GIRL
                     </p>
                     <h2 className="font-display font-extrabold text-[clamp(1.25rem,3.3dvh,2rem)] tracking-tight text-[#111111] leading-none">
-                      SWEETY
+                      AYSHA
                     </h2>
                     <div className="pt-2 flex items-center justify-center gap-2">
                       <span className="h-px w-4 bg-[#111111]/25 shrink-0" />
@@ -290,7 +290,10 @@ export function IdCardScene({ onRevealSecret, onNext }: IdCardSceneProps) {
                     <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-[#FAF9F6] shadow-md bg-[#D9D3C5]">
                       <PhotoFrame
                         src={ID_CARD_DATA.photo}
-                        alt="Sweety birthday VIP portrait"
+                        alt={ID_CARD_DATA.photoAlt}
+                        loading="lazy"
+                        sizes="(max-width: 640px) 80px, 96px"
+                        objectPosition="50% 22%"
                         className="w-full h-full"
                         label="Sweety VIP"
                       />

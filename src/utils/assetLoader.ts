@@ -1,7 +1,22 @@
-export const BIRTHDAY_PHOTO_ASSETS: readonly string[] = Array.from(
-  { length: 12 },
-  (_, i) => `/photos/p${i + 1}.jpg`
-);
+export const BIRTHDAY_PHOTO_ASSETS: readonly string[] = [
+  '/photos/p1.jpg',
+  '/photos/p2.jpg',
+  '/photos/p3.jpg',
+  '/photos/p4.jpg',
+  '/photos/p5.jpg',
+  '/photos/p6.jpg',
+  '/photos/p7.jpg',
+  '/assets/aistudio/810449065_122130468470808870_8662417658104766806_n_5e7177fc.jpg',
+  '/assets/aistudio/866027168_17996215575116111_8220254977838833992_n_ab08f039.webp',
+  '/assets/aistudio/801326416_17987870868116111_2767242430005145612_n_055f602c.webp',
+  '/assets/aistudio/806350547_17988345156116111_3074326452183487169_n_e13b62b6.webp',
+  '/assets/aistudio/photo_2026-11-08_13-55-27_580c4c3f.jpg',
+  '/assets/aistudio/photo_2026-12-03_10-45-21_9ae17d7e.jpg',
+  '/assets/aistudio/797841135_122128396406808870_5593753408357628516_n_f447c8f0.jpg',
+  '/assets/aistudio/864149799_17996215599116111_251950500600360621_n_83a35e4a.webp',
+  '/assets/aistudio/706437046_122114645288808870_6806523539165364582_n_43411b67.jpg',
+  '/assets/aistudio/733810519_122119246118808870_4806572910990244745_n_20441cd5.jpg',
+];
 
 export interface PreloadProgress {
   loaded: number;

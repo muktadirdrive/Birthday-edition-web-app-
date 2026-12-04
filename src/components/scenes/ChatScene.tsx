@@ -15,6 +15,7 @@ import {
   createFloatingHearts,
   getNextTypingSlice,
 } from '../../utils/chatScript';
+import { CHAT_AVATAR_ALT, CHAT_AVATAR_PHOTO } from '../../data/birthdayData';
 import { PhotoFrame } from '../PhotoFrame';
 
 interface ChatSceneProps {
@@ -262,8 +263,11 @@ export function ChatScene({
               />
               <div className="relative w-9 h-9 rounded-full overflow-hidden border border-white/20 shrink-0">
                 <PhotoFrame
-                  src="/photos/p1.jpg"
-                  alt="Sweety avatar"
+                  src={CHAT_AVATAR_PHOTO}
+                  alt={CHAT_AVATAR_ALT}
+                  loading="lazy"
+                  sizes="36px"
+                  objectPosition="50% 22%"
                   className="w-full h-full"
                   label="Sweety"
                 />
@@ -279,7 +283,7 @@ export function ChatScene({
                 className="min-w-0 flex-1 text-left cursor-pointer rounded-lg px-1.5 py-0.5 -mx-1.5 hover:bg-white/6 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
               >
                 <p className="text-sm font-semibold text-white leading-tight truncate">
-                  Sweety 💗
+                  FEEL 💗
                 </p>
                 <p className="text-[11px] text-emerald-400/90 leading-tight mt-0.5">
                   iMessage · online now
@@ -413,7 +417,7 @@ export function ChatScene({
       {/* Footer Love Note + Replay Link */}
       <div className="relative z-10 flex flex-col items-center gap-1.5 pt-2 text-center">
         <p className="font-mono text-[11px] tracking-[0.26em] text-[#FAF9F6]/75 uppercase">
-          FOR SWEETY · WITH ALL MY LOVE
+          FOR AYSHA · WITH MY LOVE
         </p>
         <button
           type="button"

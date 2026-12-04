@@ -7,6 +7,9 @@ interface PhotoFrameProps {
   className?: string;
   imgClassName?: string;
   label?: string;
+  loading?: 'lazy' | 'eager';
+  sizes?: string;
+  objectPosition?: string;
 }
 
 export function PhotoFrame({
@@ -15,6 +18,9 @@ export function PhotoFrame({
   className = '',
   imgClassName = '',
   label,
+  loading = 'lazy',
+  sizes = '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw',
+  objectPosition,
 }: PhotoFrameProps) {
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [failed, setFailed] = useState(false);
@@ -60,9 +66,13 @@ export function PhotoFrame({
         ref={imgRef}
         src={src}
         alt={alt}
+        loading={loading}
+        decoding="async"
+        sizes={sizes}
         referrerPolicy="no-referrer"
         onLoad={() => setLoaded(true)}
         onError={() => setFailed(true)}
+        style={objectPosition ? { objectPosition } : undefined}
         className={`w-full h-full object-cover transition-opacity duration-300 ${
           loaded ? 'opacity-100' : 'opacity-0'
         } ${imgClassName}`}
