@@ -133,7 +133,7 @@ export function formatTimer(totalSeconds: number): string {
 export const INTRO_GREETING_COPY = {
   number: '20',
   eyebrow: 'Happy 20th Birthday',
-  title: 'For Aysha',
+  title: 'Aysha Siddika',
   subtitle:
     'Twenty years of warmth, laughter, and the quiet magic you bring into every single day.',
 } as const;
@@ -173,7 +173,7 @@ export function computeIntroTypewriterState(elapsedMs: number): IntroTypewriterS
     : 0;
   const typedEyebrow = INTRO_GREETING_COPY.eyebrow.slice(0, eyebrowChars);
 
-  // 3. Type "For Aysha" (1680ms -> 2140ms)
+  // 3. Type "Aysha Siddika" (1680ms -> 2278ms)
   const titleElapsed = Math.max(0, t - 1680);
   const titleChars =
     t >= 1680

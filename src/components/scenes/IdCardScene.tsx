@@ -135,10 +135,62 @@ export function IdCardScene({ onRevealSecret, onNext }: IdCardSceneProps) {
   return (
     <section
       aria-label="Official Aysha VIP Lanyard Pass"
-      className="relative h-[100dvh] w-full flex flex-col items-center justify-between px-4 sm:px-8 pt-14 pb-4 sm:pb-6 bg-[#FAF9F6] paper-grain overflow-hidden select-none"
+      className="relative h-[100dvh] w-full flex flex-col items-center justify-between px-4 sm:px-8 pt-14 pb-4 sm:pb-6 bg-[#4a0712] overflow-hidden select-none"
     >
+      {/* Attached Romantic Burgundy Heartfelt Scrapbook Background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
+      >
+        <img
+          src="/assets/aistudio/Romantic_Burgundy_Heartfelt_Scrapbook_045e72de.webp"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+
+        {/* Mobile portrait corner accents from /public/cover/ so narrow screens retain floral/paper borders */}
+        <img
+          src="/cover/torn-paper-tr.png"
+          alt=""
+          className="sm:hidden absolute top-10 -right-10 w-36 h-36 object-contain opacity-90 drop-shadow-[0_6px_14px_rgba(0,0,0,0.4)]"
+        />
+        <img
+          src="/cover/torn-paper-bl.png"
+          alt=""
+          className="sm:hidden absolute -bottom-10 -left-10 w-40 h-40 object-contain opacity-90 drop-shadow-[0_6px_14px_rgba(0,0,0,0.45)]"
+        />
+        <img
+          src="/cover/babys-breath.png"
+          alt=""
+          className="sm:hidden absolute top-11 -left-3 w-32 h-32 object-contain rotate-12 opacity-90 drop-shadow-[0_6px_12px_rgba(0,0,0,0.35)]"
+        />
+        <img
+          src="/cover/flower-tl.png"
+          alt=""
+          className="sm:hidden absolute top-6 -left-10 w-36 h-36 object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.5)]"
+        />
+        <img
+          src="/cover/flower-br.png"
+          alt=""
+          className="sm:hidden absolute -bottom-10 -right-10 w-40 h-40 object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.55)]"
+        />
+
+        {/* Subtle drifting burgundy petals along outer left/right edges */}
+        <span className="scrapbook-petal scrapbook-petal-1 left-[8%] -top-6 w-3 h-4 rounded-[80%_20%_70%_30%] bg-[#e11d48]/50" />
+        <span className="scrapbook-petal scrapbook-petal-2 left-[90%] -top-6 w-2.5 h-3.5 rounded-[70%_30%_80%_20%] bg-[#fda4af]/45" />
+
+        {/* Subtle dark edge vignette to frame the central VIP lanyard pass */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 68% 66% at 50% 50%, rgba(74, 7, 18, 0.08) 0%, rgba(28, 3, 7, 0.42) 100%)',
+          }}
+        />
+      </div>
+
       {/* Hanging Pendulum Lanyard + Draggable Beige ID Card Assembly */}
-      <div className="relative flex-1 min-h-0 w-full max-w-3xl mx-auto flex flex-col items-center justify-center">
+      <div className="relative z-10 flex-1 min-h-0 w-full max-w-3xl mx-auto flex flex-col items-center justify-center">
         <motion.div
           initial={{ rotate: -10, y: -24, opacity: 0 }}
           animate={{ rotate: [3.2, -3.2, 3.2], y: 0, opacity: 1 }}
@@ -315,7 +367,7 @@ export function IdCardScene({ onRevealSecret, onNext }: IdCardSceneProps) {
           type="button"
           onClick={() => setIsFlipped((prev) => !prev)}
           aria-pressed={isFlipped}
-          className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full border border-[#111111]/22 bg-[#FAF9F6] text-[#111111] font-grotesk font-medium text-sm hover:border-[#111111] transition-colors whitespace-nowrap"
+          className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full border border-[#FAF9F6]/30 bg-[#FAF9F6] text-[#111111] font-grotesk font-medium text-sm shadow-lg hover:border-[#F59E0B] transition-colors whitespace-nowrap"
         >
           <RotateCw className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
           <span>{getFlipAriaLabel(isFlipped)}</span>
@@ -324,7 +376,7 @@ export function IdCardScene({ onRevealSecret, onNext }: IdCardSceneProps) {
         <button
           type="button"
           onClick={onNext}
-          className="group inline-flex items-center gap-2.5 px-6 py-2.5 min-h-[44px] rounded-full bg-[#111111] text-[#FAF9F6] font-grotesk font-medium text-sm hover:bg-[#F59E0B] hover:text-[#111111] transition-colors whitespace-nowrap"
+          className="group inline-flex items-center gap-2.5 px-6 py-2.5 min-h-[44px] rounded-full bg-[#111111] border border-[#FAF9F6]/25 text-[#FAF9F6] font-grotesk font-medium text-sm shadow-lg hover:bg-[#F59E0B] hover:text-[#111111] hover:border-[#F59E0B] transition-colors whitespace-nowrap"
         >
           <span>Continue</span>
           <ArrowRight

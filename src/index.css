@@ -89,3 +89,119 @@
     0 8px 20px -8px rgba(17, 17, 17, 0.14);
 }
 
+@keyframes scrapbookFloatPetal {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(26px, 108dvh, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes scrapbookFlutter {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg) scaleX(1);
+  }
+  50% {
+    transform: translate3d(5px, -8px, 0) rotate(4deg) scaleX(0.84);
+  }
+}
+
+@keyframes scrapbookTwinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes scrapbookConfettiDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate3d(6px, 14px, 0) rotate(110deg);
+    opacity: 0.8;
+  }
+}
+
+.scrapbook-petal {
+  position: absolute;
+  will-change: transform, opacity;
+  animation: scrapbookFloatPetal 14s linear infinite;
+}
+
+.scrapbook-petal-2 {
+  animation-duration: 17s;
+  animation-delay: 3.5s;
+}
+
+.scrapbook-petal-3 {
+  animation-duration: 15.5s;
+  animation-delay: 7s;
+}
+
+.scrapbook-petal-4 {
+  animation-duration: 18s;
+  animation-delay: 1.5s;
+}
+
+.scrapbook-flutter {
+  will-change: transform;
+  animation: scrapbookFlutter 4.6s ease-in-out infinite;
+}
+
+.scrapbook-flutter-slow {
+  will-change: transform;
+  animation: scrapbookFlutter 5.8s ease-in-out 1.2s infinite;
+}
+
+.scrapbook-twinkle {
+  will-change: transform, opacity;
+  animation: scrapbookTwinkle 3.4s ease-in-out infinite;
+}
+
+.scrapbook-twinkle-delay {
+  will-change: transform, opacity;
+  animation: scrapbookTwinkle 4.2s ease-in-out 1.4s infinite;
+}
+
+.scrapbook-confetti {
+  position: absolute;
+  will-change: transform, opacity;
+  animation: scrapbookConfettiDrift 7s ease-in-out infinite;
+}
+
+.scrapbook-confetti-2 {
+  animation-delay: 2.1s;
+}
+
+.scrapbook-confetti-3 {
+  animation-delay: 4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrapbook-petal,
+  .scrapbook-flutter,
+  .scrapbook-flutter-slow,
+  .scrapbook-twinkle,
+  .scrapbook-twinkle-delay,
+  .scrapbook-confetti {
+    animation: none !important;
+  }
+}

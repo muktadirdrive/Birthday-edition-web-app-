@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { BACKGROUND_SONG_META } from '../../utils/audioPlayer';
@@ -15,6 +15,7 @@ import {
   formatTimer,
 } from '../../state/sceneMachine';
 import { PhotoFrame } from '../PhotoFrame';
+import { IntroScrapbookBackdrop } from '../IntroScrapbookBackdrop';
 
 interface IntroSceneProps {
   isMuted?: boolean;
@@ -49,6 +50,22 @@ export function IntroScene({
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [trackProgress, setTrackProgress] = useState(14);
   const isPlaying = externalIsPlaying ?? localPlaying;
+  const mysteryBoxRef = useRef<HTMLDivElement | null>(null);
+
+  const updateSpotlight = (clientX: number, clientY: number) => {
+    const el = mysteryBoxRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--x', `${clientX - rect.left}px`);
+    el.style.setProperty('--y', `${clientY - rect.top}px`);
+  };
+
+  const hideSpotlight = () => {
+    const el = mysteryBoxRef.current;
+    if (!el) return;
+    el.style.setProperty('--x', '-999px');
+    el.style.setProperty('--y', '-999px');
+  };
 
   // Phase 1 -> Phase 2 after rolling 72..20 countdown completes
   useEffect(() => {
@@ -122,8 +139,10 @@ export function IntroScene({
   return (
     <section
       aria-label="Birthday Countdown Preview"
-      className="relative h-[100dvh] w-full overflow-hidden bg-[#000000] text-[#FAF9F6] flex flex-col justify-between select-none"
+      className="relative h-[100dvh] w-full overflow-hidden bg-[#f2e5d2] text-[#2b0710] flex flex-col justify-between select-none"
     >
+      <IntroScrapbookBackdrop />
+
       {/* Full-screen click layer to continue to Page 2 */}
       <button
         type="button"
@@ -143,7 +162,7 @@ export function IntroScene({
             }}
             aria-pressed={isMuted}
             aria-label={isMuted ? 'Unmute background music' : 'Mute background music'}
-            className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-[#FAF9F6]/10 border border-[#FAF9F6]/18 backdrop-blur-md font-mono text-[11px] font-bold tracking-wider text-[#FAF9F6]/90 hover:bg-[#FAF9F6]/20 transition-colors"
+            className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-[#2b0710]/80 border border-[#FAF9F6]/25 backdrop-blur-md font-mono text-[11px] font-bold tracking-wider text-[#FAF9F6] shadow-md hover:bg-[#2b0710]/95 transition-colors"
           >
             {isMuted ? (
               <VolumeX className="w-3.5 h-3.5 text-[#F59E0B]" aria-hidden="true" />
@@ -163,7 +182,7 @@ export function IntroScene({
             onRevealSecret?.();
           }}
           aria-label="Preview badge — discover a hidden birthday note"
-          className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1 min-h-[32px] rounded-full bg-[#FAF9F6]/10 border border-[#FAF9F6]/18 backdrop-blur-md font-mono text-[11px] font-bold tracking-widest text-[#FAF9F6]/90 hover:bg-[#FAF9F6]/20 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
+          className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1 min-h-[32px] rounded-full bg-[#2b0710]/80 border border-[#FAF9F6]/25 backdrop-blur-md font-mono text-[11px] font-bold tracking-widest text-[#FAF9F6] shadow-md hover:bg-[#2b0710]/95 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
         >
           <span aria-hidden="true" className="text-[#F59E0B] text-[10px]">
             ▶
@@ -199,14 +218,14 @@ export function IntroScene({
                   {countdownNumbers.map((num, idx) => (
                     <span
                       key={`${num}-${idx}`}
-                      className="h-[112px] sm:h-[144px] flex items-center justify-center font-serif font-bold tabular-nums text-[84px] sm:text-[116px] leading-none text-[#FAF9F6]"
+                      className="h-[112px] sm:h-[144px] flex items-center justify-center font-serif font-bold tabular-nums text-[84px] sm:text-[116px] leading-none text-[#3b0a16]"
                     >
                       {num}
                     </span>
                   ))}
                 </motion.div>
               </div>
-              <p className="mt-3 font-mono text-[11px] sm:text-xs tracking-[0.32em] uppercase text-[#F59E0B]/90">
+              <p className="mt-3 font-mono text-[11px] sm:text-xs tracking-[0.32em] uppercase text-[#8e132c] font-bold">
                 COUNTING THE YEARS
               </p>
             </motion.div>
@@ -223,17 +242,17 @@ export function IntroScene({
                 <motion.span
                   aria-hidden="true"
                   initial={{ opacity: 0.9, scale: 0.7 }}
-                  animate={{ opacity: 0.055, scale: 1.25 }}
+                  animate={{ opacity: 0.08, scale: 1.25 }}
                   transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                  className="pointer-events-none absolute font-serif font-bold text-[150px] sm:text-[220px] leading-none text-[#FAF9F6] select-none"
+                  className="pointer-events-none absolute font-serif font-bold text-[150px] sm:text-[220px] leading-none text-[#6b1024] select-none"
                 >
                   {snapshot.typedNumber}
                 </motion.span>
               ) : (
-                <div className="font-serif font-bold text-[88px] sm:text-[124px] leading-none text-[#F59E0B] tabular-nums">
+                <div className="font-serif font-bold text-[88px] sm:text-[124px] leading-none text-[#9f1239] tabular-nums">
                   {snapshot.typedNumber}
                   {snapshot.activeField === 'number' && (
-                    <span className="inline-block w-[3px] h-[0.8em] ml-1 bg-[#F59E0B] align-middle animate-pulse" />
+                    <span className="inline-block w-[3px] h-[0.8em] ml-1 bg-[#9f1239] align-middle animate-pulse" />
                   )}
                 </div>
               )}
@@ -245,7 +264,7 @@ export function IntroScene({
                     initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    className="w-28 h-36 sm:w-36 sm:h-44 p-1.5 pb-3 rounded-sm bg-[#FAF9F6] border border-[#FAF9F6]/20 shadow-lg mb-4 sm:mb-5 -rotate-1"
+                    className="w-28 h-36 sm:w-36 sm:h-44 p-1.5 pb-3 rounded-sm bg-[#FAF9F6] border border-[#5a0f1f]/15 shadow-[0_14px_30px_rgba(43,7,16,0.28)] mb-4 sm:mb-5 -rotate-1"
                   >
                     <div className="w-full h-full overflow-hidden bg-[#181512]">
                       <PhotoFrame
@@ -261,38 +280,94 @@ export function IntroScene({
                   </motion.div>
 
                   {/* Eyebrow */}
-                  <p className="font-script text-2xl sm:text-4xl text-[#F59E0B] min-h-[1.3em]">
+                  <p className="font-script text-2xl sm:text-4xl text-[#b45309] min-h-[1.3em]">
                     {snapshot.typedEyebrow}
                     {snapshot.activeField === 'eyebrow' && (
-                      <span className="inline-block w-[2px] h-[0.9em] ml-1 bg-[#F59E0B] align-middle animate-pulse" />
+                      <span className="inline-block w-[2px] h-[0.9em] ml-1 bg-[#b45309] align-middle animate-pulse" />
                     )}
                   </p>
 
                   {/* Main Title */}
-                  <h1 className="mt-1 font-serif font-bold text-4xl sm:text-6xl tracking-tight text-[#FAF9F6] min-h-[1.15em]">
+                  <h1 className="mt-1 font-serif font-bold text-[clamp(2rem,8.5vw,3.75rem)] leading-[1.1] tracking-tight text-[#2b0710] min-h-[1.15em] whitespace-nowrap">
                     {snapshot.typedTitle}
                     {snapshot.activeField === 'title' && (
-                      <span className="inline-block w-[3px] h-[0.85em] ml-1 bg-[#FAF9F6] align-middle animate-pulse" />
+                      <span className="inline-block w-[3px] h-[0.85em] ml-1 bg-[#2b0710] align-middle animate-pulse" />
                     )}
                   </h1>
 
                   {/* Subtitle */}
-                  <p className="mt-3 font-serif italic text-sm sm:text-lg text-[#D9D3C5] leading-relaxed max-w-lg min-h-[3.2em]">
+                  <p className="mt-3 font-serif italic text-sm sm:text-lg text-[#4a1d28] leading-relaxed max-w-lg min-h-[3.2em]">
                     {snapshot.typedSubtitle}
                     {snapshot.activeField === 'subtitle' && (
-                      <span className="inline-block w-[2px] h-[1em] ml-1 bg-[#D9D3C5] align-middle animate-pulse" />
+                      <span className="inline-block w-[2px] h-[1em] ml-1 bg-[#4a1d28] align-middle animate-pulse" />
                     )}
                   </p>
 
                   {/* Continue prompt */}
                   <motion.p
                     initial={{ opacity: 0 }}
-                    animate={{ opacity: snapshot.isComplete ? 0.72 : 0 }}
+                    animate={{ opacity: snapshot.isComplete ? 0.78 : 0 }}
                     transition={{ duration: 0.45 }}
-                    className="mt-5 font-mono text-[11px] tracking-[0.26em] uppercase text-[#FAF9F6]"
+                    className="mt-5 font-mono text-[11px] tracking-[0.26em] uppercase text-[#5a0f1f] font-bold"
                   >
                     Tap anywhere to continue
                   </motion.p>
+
+                  {/* Hidden Mystery Torchlight Section */}
+                  <motion.div
+                    ref={mysteryBoxRef}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: snapshot.isComplete ? 1 : 0 }}
+                    transition={{ duration: 0.5, delay: 0.1 }}
+                    aria-label="Hidden mystery message"
+                    onMouseDown={(e) => e.stopPropagation()}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onClick={(e) => e.stopPropagation()}
+                    onMouseEnter={(e) => updateSpotlight(e.clientX, e.clientY)}
+                    onMouseMove={(e) => updateSpotlight(e.clientX, e.clientY)}
+                    onMouseLeave={hideSpotlight}
+                    onTouchStart={(e) => {
+                      e.stopPropagation();
+                      const touch = e.touches[0];
+                      if (touch) updateSpotlight(touch.clientX, touch.clientY);
+                    }}
+                    onTouchMove={(e) => {
+                      e.stopPropagation();
+                      const touch = e.touches[0];
+                      if (touch) updateSpotlight(touch.clientX, touch.clientY);
+                    }}
+                    onTouchEnd={(e) => {
+                      e.stopPropagation();
+                      hideSpotlight();
+                    }}
+                    onTouchCancel={hideSpotlight}
+                    style={
+                      {
+                        '--x': '-999px',
+                        '--y': '-999px',
+                        cursor: 'none',
+                        touchAction: 'none',
+                        border: '1px dashed rgba(90, 15, 31, 0.22)',
+                      } as CSSProperties
+                    }
+                    className="mt-4 relative inline-flex items-center justify-center rounded-xl p-0 pointer-events-auto"
+                  >
+                    <span
+                      style={{
+                        fontFamily: '"Dancing Script", cursive',
+                        color: '#b45309',
+                        textShadow:
+                          '0 0 10px rgba(245, 158, 11, 0.45), 0 0 22px rgba(159, 18, 57, 0.25)',
+                        WebkitMaskImage:
+                          'radial-gradient(circle 70px at var(--x) var(--y), rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.65) 45%, rgba(0, 0, 0, 0) 100%)',
+                        maskImage:
+                          'radial-gradient(circle 70px at var(--x) var(--y), rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.65) 45%, rgba(0, 0, 0, 0) 100%)',
+                      }}
+                      className="inline-flex items-center justify-center px-8 py-3 sm:px-10 sm:py-3.5 text-2xl sm:text-3xl leading-none select-none pointer-events-none"
+                    >
+                      My Girl 😘
+                    </span>
+                  </motion.div>
                 </div>
               )}
             </motion.div>
