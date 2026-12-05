@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { Analytics } from '@vercel/analytics/react';
 import {
   SceneId,
   getNextScene,
@@ -122,11 +123,12 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div
-        className="relative h-[100dvh] w-full bg-[#FAF9F6] text-[#111111] overflow-hidden"
-        data-scene={scene}
-        data-loaded={preload.done ? 'true' : 'false'}
-      >
+      <>
+        <div
+          className="relative h-[100dvh] w-full bg-[#FAF9F6] text-[#111111] overflow-hidden"
+          data-scene={scene}
+          data-loaded={preload.done ? 'true' : 'false'}
+        >
         {!preload.done ? (
           <div
             role="status"
@@ -201,6 +203,8 @@ export default function App() {
           </>
         )}
       </div>
+      <Analytics />
+    </>
     </MotionConfig>
   );
 }
