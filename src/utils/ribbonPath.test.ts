@@ -46,7 +46,7 @@ test('createHeroBubbles creates bounded semi-transparent circular bubbles', () =
   }
 });
 
-test('HERO_FLOATING_POLAROIDS provides distinct Sweety frames with heartfelt captions', () => {
+test('HERO_FLOATING_POLAROIDS provides distinct Aysha frames with heartfelt captions', () => {
   assert.equal(HERO_FLOATING_POLAROIDS.length, 5);
   const ids = new Set(HERO_FLOATING_POLAROIDS.map((item) => item.id));
   assert.equal(ids.size, 5);

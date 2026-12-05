@@ -46,56 +46,56 @@ const CONTACT_SHEET_THUMBS = [
   {
     label: '01 · VOGUE Cover',
     src: '/photos/p1.jpg',
-    alt: 'Sweety in a pink saree with jasmine flowers on the magazine cover',
+    alt: 'Aysha in a pink saree with jasmine flowers on the magazine cover',
     objectPosition: '50% 47%',
     page: 1,
   },
   {
     label: '03 · Visual Index',
     src: '/photos/p2.jpg',
-    alt: 'Sweety in a mustard yellow saree holding flowers in evening rain',
+    alt: 'Aysha in a mustard yellow saree holding flowers in evening rain',
     objectPosition: '50% 25%',
     page: 3,
   },
   {
     label: "04 · Who's That Girl",
     src: '/assets/aistudio/801326416_17987870868116111_2767242430005145612_n_055f602c.webp',
-    alt: 'Retro crimson saree portrait of Sweety beside a vintage cinema poster',
+    alt: 'Retro crimson saree portrait of Aysha beside a vintage cinema poster',
     objectPosition: '50% 25%',
     page: 4,
   },
   {
     label: '07 · Birthday Princess',
     src: '/assets/aistudio/706437046_122114645288808870_6806523539165364582_n_43411b67.jpg',
-    alt: 'Sweety tucking a red hibiscus flower behind her ear outdoors',
+    alt: 'Aysha tucking a red hibiscus flower behind her ear outdoors',
     objectPosition: '50% 20%',
     page: 7,
   },
   {
     label: '08 · Our Song',
     src: '/assets/aistudio/864149799_17996215599116111_251950500600360621_n_83a35e4a.webp',
-    alt: 'Sweety smiling softly down at a yellow-cheeked cockatiel bird on a desk',
+    alt: 'Aysha smiling softly down at a yellow-cheeked cockatiel bird on a desk',
     objectPosition: '50% 42%',
     page: 8,
   },
   {
     label: '10 · Photo Dump',
     src: '/photos/p4.jpg',
-    alt: 'Sweety in a crimson dupatta smiling beside a brick garden pond',
+    alt: 'Aysha in a crimson dupatta smiling beside a brick garden pond',
     objectPosition: '50% 22%',
     page: 10,
   },
   {
     label: '11 · Blue Skies',
     src: '/assets/aistudio/photo_2026-12-03_10-45-21_9ae17d7e.jpg',
-    alt: 'Sweety in navy embroidered dress standing beneath a clear blue sky',
+    alt: 'Aysha in navy embroidered dress standing beneath a clear blue sky',
     objectPosition: '50% 38%',
     page: 11,
   },
   {
     label: '15 · 35mm Filmstrip',
     src: '/assets/aistudio/photo_2026-11-08_13-55-27_580c4c3f.jpg',
-    alt: 'Muktadir and Sweety smiling side by side indoors',
+    alt: 'Muktadir and Aysha smiling side by side indoors',
     objectPosition: '50% 22%',
     page: 15,
   },
@@ -110,7 +110,7 @@ function CreamDoodleBackdrop() {
       <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern
-            id="sweety-cream-doodles"
+            id="aysha-cream-doodles"
             width="240"
             height="240"
             patternUnits="userSpaceOnUse"
@@ -186,7 +186,7 @@ function CreamDoodleBackdrop() {
             />
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill="url(#sweety-cream-doodles)" />
+        <rect width="100%" height="100%" fill="url(#aysha-cream-doodles)" />
       </svg>
     </div>
   );
@@ -434,7 +434,7 @@ export function MagazineScene({ onRevealSecret, onNext }: MagazineSceneProps) {
 
   return (
     <section
-      aria-label="Sweety 3D Magazine"
+      aria-label="Aysha 3D Magazine"
       className="relative h-[100dvh] w-full flex flex-col justify-between px-4 sm:px-8 pt-16 pb-4 bg-[#F8F2E6] text-[#111111] overflow-hidden select-none"
     >
       <CreamDoodleBackdrop />

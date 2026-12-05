@@ -130,11 +130,11 @@ export default function App() {
         {!preload.done ? (
           <div
             role="status"
-            aria-label="Loading Sweety birthday experience"
+            aria-label="Loading Aysha birthday experience"
             className="h-[100dvh] w-full bg-[#000000] text-[#FAF9F6] flex flex-col items-center justify-center px-6"
           >
             <p className="font-mono text-xs tracking-[0.28em] text-[#F59E0B] uppercase mb-3">
-              FOR SWEETY
+              FOR AYSHA
             </p>
             <p className="font-serif italic text-xl sm:text-2xl text-[#FAF9F6]/90 mb-5">
               Preparing your memories…

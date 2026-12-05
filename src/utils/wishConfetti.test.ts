@@ -8,7 +8,7 @@ import {
 } from './wishConfetti';
 
 test('normalizeWishText and canSubmitWish validate non-empty wishes cleanly', () => {
-  assert.equal(normalizeWishText('   Happy   20th   Sweety!  '), 'Happy 20th Sweety!');
+  assert.equal(normalizeWishText('   Happy   20th   Aysha!  '), 'Happy 20th Aysha!');
   assert.equal(canSubmitWish('   '), false);
   assert.equal(canSubmitWish(''), false);
   assert.equal(canSubmitWish('Wishing you endless joy'), true);

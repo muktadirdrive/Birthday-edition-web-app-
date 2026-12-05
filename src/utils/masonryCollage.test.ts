@@ -9,7 +9,7 @@ import {
   tokenizeHeadlineLetters,
 } from './masonryCollage';
 
-test('MASONRY_TILES contains 12 unique matched Sweety photos with alt texts', () => {
+test('MASONRY_TILES contains 12 unique matched Aysha photos with alt texts', () => {
   assert.equal(MASONRY_TILES.length, 12);
   assert.equal(new Set(MASONRY_TILES.map((tile) => tile.photo)).size, 12);
   assert.equal(

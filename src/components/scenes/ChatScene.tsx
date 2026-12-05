@@ -156,7 +156,7 @@ export function ChatScene({
 
   return (
     <section
-      aria-label="Sweety iMessage Finale"
+      aria-label="Aysha iMessage Finale"
       className="relative h-[100dvh] w-full flex flex-col items-center justify-between px-4 pt-16 pb-5 bg-gradient-to-br from-[#4D0F2D] via-[#2C1347] to-[#0B1F4B] text-[#FAF9F6] font-chat overflow-hidden"
     >
       {/* Floating Romantic Hearts Backdrop (fallback when global overlay has not triggered yet) */}
@@ -269,7 +269,7 @@ export function ChatScene({
                   sizes="36px"
                   objectPosition="50% 22%"
                   className="w-full h-full"
-                  label="Sweety"
+                  label="Aysha"
                 />
                 <span
                   aria-hidden="true"
@@ -279,7 +279,7 @@ export function ChatScene({
               <button
                 type="button"
                 onClick={() => onRevealSecret?.()}
-                aria-label="Sweety chat contact — reveal a secret final note"
+                aria-label="Aysha chat contact — reveal a secret final note"
                 className="min-w-0 flex-1 text-left cursor-pointer rounded-lg px-1.5 py-0.5 -mx-1.5 hover:bg-white/6 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B]"
               >
                 <p className="text-sm font-semibold text-white leading-tight truncate">

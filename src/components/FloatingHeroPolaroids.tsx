@@ -137,7 +137,7 @@ export function FloatingHeroPolaroids() {
                 <div className="w-full aspect-square overflow-hidden bg-[#D9D3C5]/50">
                   <PhotoFrame
                     src={item.photo}
-                    alt={`${item.title} — Sweety Polaroid`}
+                    alt={`${item.title} — Aysha Polaroid`}
                     className="w-full h-full"
                     imgClassName="transition-transform duration-300 group-hover:scale-105"
                     label={item.title}

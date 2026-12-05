@@ -23,9 +23,9 @@ test('AUTO_TYPED_REPLIES begins with the exact requested birthday line and inclu
 });
 
 test('getNextTypingSlice bounds character slices cleanly', () => {
-  assert.equal(getNextTypingSlice('Sweety', -3), '');
-  assert.equal(getNextTypingSlice('Sweety', 3), 'Swe');
-  assert.equal(getNextTypingSlice('Sweety', 99), 'Sweety');
+  assert.equal(getNextTypingSlice('Aysha', -3), '');
+  assert.equal(getNextTypingSlice('Aysha', 3), 'Ays');
+  assert.equal(getNextTypingSlice('Aysha', 99), 'Aysha');
 });
 
 test('createFloatingHearts produces bounded romantic heart configs', () => {

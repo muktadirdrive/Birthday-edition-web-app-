@@ -24,7 +24,7 @@ export const SCATTERED_POLAROIDS: ScatteredPolaroid[] = [
   {
     id: 'p1',
     photo: '/assets/aistudio/photo_2026-12-03_10-45-21_9ae17d7e.jpg',
-    alt: 'Sweety in a navy embroidered salwar kameez standing in an open field under clear blue sky',
+    alt: 'Aysha in a navy embroidered salwar kameez standing in an open field under clear blue sky',
     objectPosition: '50% 38%',
     caption: 'Queen 👑',
     note: 'Stepping into every space with effortless grace and calm.',
@@ -42,7 +42,7 @@ export const SCATTERED_POLAROIDS: ScatteredPolaroid[] = [
   {
     id: 'p2',
     photo: '/assets/aistudio/797841135_122128396406808870_5593753408357628516_n_f447c8f0.jpg',
-    alt: 'Sweety in a navy outfit with a pink scrunchie browsing stacks of books in a bookstore',
+    alt: 'Aysha in a navy outfit with a pink scrunchie browsing stacks of books in a bookstore',
     objectPosition: '50% 24%',
     caption: 'Dream Girl',
     note: 'Quiet bookstore mornings turning pages like time paused.',
@@ -60,7 +60,7 @@ export const SCATTERED_POLAROIDS: ScatteredPolaroid[] = [
   {
     id: 'p3',
     photo: '/assets/aistudio/810449065_122130468470808870_8662417658104766806_n_5e7177fc.jpg',
-    alt: 'Sweety in a crimson and gold salwar kameez laughing brightly in a chair beside a laptop',
+    alt: 'Aysha in a crimson and gold salwar kameez laughing brightly in a chair beside a laptop',
     objectPosition: '50% 24%',
     caption: 'Sunshine ☀️',
     note: 'That bright mid-laugh grin that warms up the whole room.',
@@ -78,7 +78,7 @@ export const SCATTERED_POLAROIDS: ScatteredPolaroid[] = [
   {
     id: 'p4',
     photo: '/assets/aistudio/706437046_122114645288808870_6806523539165364582_n_43411b67.jpg',
-    alt: 'Sweety in a magenta and orange patterned outfit tucking a red hibiscus flower behind her ear outdoors',
+    alt: 'Aysha in a magenta and orange patterned outfit tucking a red hibiscus flower behind her ear outdoors',
     objectPosition: '50% 20%',
     caption: 'My Love 💜',
     note: 'You always find the brightest blooms to tuck behind your ear.',
@@ -96,7 +96,7 @@ export const SCATTERED_POLAROIDS: ScatteredPolaroid[] = [
   {
     id: 'p5',
     photo: '/photos/p2.jpg',
-    alt: 'Sweety in a mustard yellow saree holding white and yellow flowers in evening rain',
+    alt: 'Aysha in a mustard yellow saree holding white and yellow flowers in evening rain',
     objectPosition: '50% 25%',
     caption: 'Beautiful 🌸',
     note: 'Raindrops, fresh petals, and a warm glow brighter than streetlamps.',
@@ -114,7 +114,7 @@ export const SCATTERED_POLAROIDS: ScatteredPolaroid[] = [
   {
     id: 'p6',
     photo: '/photos/p7.jpg',
-    alt: 'Sweety in a black saree smiling for a selfie on a river boat deck near calm water',
+    alt: 'Aysha in a black saree smiling for a selfie on a river boat deck near calm water',
     objectPosition: '50% 22%',
     caption: 'Baddie 😎',
     note: 'River breeze on the deck like the whole horizon is yours.',
@@ -132,7 +132,7 @@ export const SCATTERED_POLAROIDS: ScatteredPolaroid[] = [
   {
     id: 'p7',
     photo: '/assets/aistudio/photo_2026-11-08_13-55-27_580c4c3f.jpg',
-    alt: 'Muktadir in a maroon shirt seated at a desk beside Sweety in pink floral kameez smiling together',
+    alt: 'Muktadir in a maroon shirt seated at a desk beside Aysha in pink floral kameez smiling together',
     objectPosition: '50% 20%',
     caption: 'Always You',
     note: 'Every favorite memory from this year feels fuller beside you.',
@@ -150,7 +150,7 @@ export const SCATTERED_POLAROIDS: ScatteredPolaroid[] = [
   {
     id: 'p8',
     photo: '/assets/aistudio/864149799_17996215599116111_251950500600360621_n_83a35e4a.webp',
-    alt: 'Sweety in a striped hijab leaning over a desk smiling lovingly at a yellow-cheeked cockatiel bird',
+    alt: 'Aysha in a striped hijab leaning over a desk smiling lovingly at a yellow-cheeked cockatiel bird',
     objectPosition: '50% 42%',
     caption: 'Angel',
     note: 'Tenderness in the way you smile at every little soul.',
@@ -168,7 +168,7 @@ export const SCATTERED_POLAROIDS: ScatteredPolaroid[] = [
   {
     id: 'p9',
     photo: '/photos/p3.jpg',
-    alt: 'Sweety in a black embroidered saree sitting by the river terminal against pastel sunset clouds',
+    alt: 'Aysha in a black embroidered saree sitting by the river terminal against pastel sunset clouds',
     objectPosition: '50% 28%',
     caption: 'Golden Soul ✨',
     note: 'Pastel river sunset and promises for every chapter ahead.',
@@ -186,14 +186,14 @@ export const SCATTERED_POLAROIDS: ScatteredPolaroid[] = [
   {
     id: 'p10',
     photo: '/assets/aistudio/733810519_122119246118808870_4806572910990244745_n_20441cd5.jpg',
-    alt: 'Sweety seated in a festive red and gold salwar kameez with a red flower in her hair in a sunny courtyard',
+    alt: 'Aysha seated in a festive red and gold salwar kameez with a red flower in her hair in a sunny courtyard',
     objectPosition: '50% 30%',
     caption: 'Pure Magic 🦋',
     note: 'May every quiet wish this year bloom right on time.',
     date: 'Frame 10',
     memoryDate: 'Chapter 20 · Today',
     memoryStory:
-      'Twenty looks radiant on you, Sweety—here is to every bright chapter waiting just ahead of this frame.',
+      'Twenty looks radiant on you, Aysha—here is to every bright chapter waiting just ahead of this frame.',
     rotationDeg: 3.4,
     xPercent: 81,
     yPercent: 51,

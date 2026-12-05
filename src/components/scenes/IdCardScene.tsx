@@ -134,7 +134,7 @@ export function IdCardScene({ onRevealSecret, onNext }: IdCardSceneProps) {
 
   return (
     <section
-      aria-label="Official Sweety VIP Lanyard Pass"
+      aria-label="Official Aysha VIP Lanyard Pass"
       className="relative h-[100dvh] w-full flex flex-col items-center justify-between px-4 sm:px-8 pt-14 pb-4 sm:pb-6 bg-[#FAF9F6] paper-grain overflow-hidden select-none"
     >
       {/* Hanging Pendulum Lanyard + Draggable Beige ID Card Assembly */}
@@ -175,7 +175,7 @@ export function IdCardScene({ onRevealSecret, onNext }: IdCardSceneProps) {
                 style={{ writingMode: 'vertical-rl' }}
                 className="rotate-180 font-script text-[11px] sm:text-xs text-[#F59E0B] tracking-wide whitespace-nowrap leading-none select-none"
               >
-                happy birthday sweety
+                happy birthday aysha
               </span>
             ))}
           </button>
@@ -209,7 +209,7 @@ export function IdCardScene({ onRevealSecret, onNext }: IdCardSceneProps) {
               type="button"
               onClick={handleCardFlip}
               aria-pressed={isFlipped}
-              aria-label={`Sweety VIP Badge — ${getFlipAriaLabel(isFlipped)}`}
+              aria-label={`Aysha VIP Badge — ${getFlipAriaLabel(isFlipped)}`}
               className="w-full text-left rounded-[22px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F59E0B]"
             >
               <div
@@ -273,7 +273,7 @@ export function IdCardScene({ onRevealSecret, onNext }: IdCardSceneProps) {
 
                   <div className="w-full space-y-1 pt-2">
                     <p className="font-mono text-[10px] font-bold tracking-[0.18em] text-[#111111] uppercase">
-                      SWEETY — BIRTHDAY GIRL · VIP
+                      AYSHA — BIRTHDAY GIRL · VIP
                     </p>
                     <p className="font-script text-xl text-[#B45309]">
                       Official Celebration Pass
@@ -295,7 +295,7 @@ export function IdCardScene({ onRevealSecret, onNext }: IdCardSceneProps) {
                         sizes="(max-width: 640px) 80px, 96px"
                         objectPosition="50% 22%"
                         className="w-full h-full"
-                        label="Sweety VIP"
+                        label="Aysha VIP"
                       />
                     </div>
                     <span className="font-mono text-[9px] tracking-[0.2em] text-[#111111]/60 uppercase">

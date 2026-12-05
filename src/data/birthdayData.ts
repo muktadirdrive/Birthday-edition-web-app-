@@ -33,21 +33,21 @@ export interface CollagePiece {
 export interface ChatMessage {
   id: string;
   sender: string;
-  role: 'friend' | 'sweety';
+  role: 'friend' | 'aysha';
   text: string;
   time: string;
 }
 
 export const HERO_PHOTO = '/photos/p1.jpg';
 export const HERO_PHOTO_ALT =
-  'Sweety in a pink saree with jasmine gajra smiling on a sunlit garden path';
+  'Aysha in a pink saree with jasmine gajra smiling on a sunlit garden path';
 export const INTRO_TRACK_COVER =
   '/assets/aistudio/801326416_17987870868116111_2767242430005145612_n_055f602c.webp';
 export const INTRO_TRACK_COVER_ALT =
-  'Retro portrait of Sweety in a deep crimson saree beside a vintage Bengali cinema poster';
+  'Retro portrait of Aysha in a deep crimson saree beside a vintage Bengali cinema poster';
 export const CHAT_AVATAR_PHOTO = '/photos/p4.jpg';
 export const CHAT_AVATAR_ALT =
-  'Sweety in a black floral top and crimson dupatta smiling outdoors';
+  'Aysha in a black floral top and crimson dupatta smiling outdoors';
 
 export const POLAROID_MEMORIES: PolaroidMemory[] = [
   {
@@ -92,9 +92,9 @@ export const MAGAZINE_TABS: MagazineTab[] = [
   {
     id: 'story',
     label: 'Feature Story',
-    kicker: 'Issue No. 01 · The Sweety Monograph',
-    headline: 'The Quiet Magic of Being Sweety',
-    lead: 'Some people walk into a room and demand attention; Sweety walks in and makes everyone else feel like they belong there.',
+    kicker: 'Issue No. 01 · The Aysha Monograph',
+    headline: 'The Quiet Magic of Being Aysha',
+    lead: 'Some people walk into a room and demand attention; Aysha walks in and makes everyone else feel like they belong there.',
     paragraphs: [
       'Over the past twelve months, every unforgettable afternoon somehow had her fingerprints on it—the spontaneous playlist queue, the extra pastry saved for later, and the effortless warmth that turns ordinary errands into stories.',
       'This special birthday edition celebrates the laughter lines, the fearless curiosity, and the unmistakable grace she brings into every single season.',
@@ -108,7 +108,7 @@ export const MAGAZINE_TABS: MagazineTab[] = [
     label: 'Golden Rituals',
     kicker: 'Chapter II · Everyday Signatures',
     headline: 'Three Things That Define Her Year',
-    lead: 'A close look at the little habits that make Sweety unmistakably herself from sunrise to midnight.',
+    lead: 'A close look at the little habits that make Aysha unmistakably herself from sunrise to midnight.',
     paragraphs: [
       '01. First-Light Espresso: Never rushed, always paired with good music and a window seat whenever the sun hits just right.',
       '02. Unfiltered Laughter: The kind that starts quietly and ends up convincing the whole table to stay for one more hour.',
@@ -174,8 +174,8 @@ export const COLLAGE_PIECES: CollagePiece[] = [
 ];
 
 export const ID_CARD_DATA = {
-  fullName: 'SWEETY',
-  handle: '@sweety.edition',
+  fullName: 'AYSHA',
+  handle: '@aysha.edition',
   citizenCode: 'SWT-2026-VIP',
   issuedOn: 'TODAY · BIRTHDAY EDITION',
   status: 'PERMANENTLY CELEBRATED',
@@ -183,7 +183,7 @@ export const ID_CARD_DATA = {
   birthright: 'Unlimited cake, zero chores, permanent front-row seat',
   photo: '/photos/p5.jpg',
   photoAlt:
-    'Close-up portrait of Sweety in a pink saree and gold jhumkas in front of an arch',
+    'Close-up portrait of Aysha in a pink saree and gold jhumkas in front of an arch',
 };
 
 export const INITIAL_CHAT_MESSAGES: ChatMessage[] = [
@@ -191,7 +191,7 @@ export const INITIAL_CHAT_MESSAGES: ChatMessage[] = [
     id: 'msg-1',
     sender: 'From Us',
     role: 'friend',
-    text: 'Happy Birthday, Sweety! You made it all the way to the final page of your mini magazine.',
+    text: 'Happy Birthday, Aysha! You made it all the way to the final page of your mini magazine.',
     time: '09:38 AM',
   },
   {

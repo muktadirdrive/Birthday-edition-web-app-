@@ -160,7 +160,7 @@ export function WishScene({
             className="flex items-center gap-2 rounded-xl bg-[#FAF6EC]/95 border border-[#111111]/14 px-2.5 py-1.5 shadow-xs focus-within:border-[#D97706] transition-colors"
           >
             <label htmlFor="birthday-wish-input" className="sr-only">
-              Write a birthday wish for Sweety
+              Write a birthday wish for Aysha
             </label>
             <input
               id="birthday-wish-input"
@@ -171,7 +171,7 @@ export function WishScene({
                 setDraftWish(e.target.value);
                 if (hasError) setHasError(false);
               }}
-              placeholder="Write a birthday wish for Sweety…"
+              placeholder="Write a birthday wish for Aysha…"
               className="flex-1 min-w-0 bg-transparent px-2 py-1.5 text-xs sm:text-sm text-[#111111] placeholder:text-[#111111]/45 focus:outline-none"
             />
             <button

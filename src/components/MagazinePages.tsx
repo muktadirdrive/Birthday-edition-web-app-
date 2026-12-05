@@ -18,14 +18,14 @@ import { buildTypewriterTimeline, evaluateTypewriterAt } from '../utils/coverLet
  * CONFIG — Edit any magazine text, photo paths, or back-of-polaroid notes here
  * ========================================================================== */
 export const MAGAZINE_CONFIG = {
-  verticalEdgeLabel: 'THE SWEETY ISSUE · 20',
+  verticalEdgeLabel: 'THE AYSHA ISSUE · 20',
   cover: {
     photo: '/photos/p1.jpg',
-    alt: 'Sweety wearing a pink saree and jasmine flowers on The Sweety Issue magazine cover',
+    alt: 'Aysha wearing a pink saree and jasmine flowers on The Aysha Issue magazine cover',
     objectPosition: '50% 47%',
     eyebrow: 'BIRTHDAY EDITION · VOL. 20',
     mastheadLead: 'The ',
-    mastheadScript: 'Sweety',
+    mastheadScript: 'Aysha',
     mastheadTail: ' Issue',
     handwrittenLine: 'inside: 20 years of you',
     featureLabel: 'Collector’s Edition',
@@ -53,28 +53,28 @@ export const MAGAZINE_CONFIG = {
     visualGrid: [
       {
         src: '/photos/p2.jpg',
-        alt: 'Sweety in a mustard saree holding fresh white and yellow flowers in evening rain',
+        alt: 'Aysha in a mustard saree holding fresh white and yellow flowers in evening rain',
         objectPosition: '50% 25%',
         caption: '01 · Soft Glow',
         backNote: 'Golden hour looks like it was invented for you.',
       },
       {
         src: '/assets/aistudio/810449065_122130468470808870_8662417658104766806_n_5e7177fc.jpg',
-        alt: 'Sweety in red and gold salwar kameez laughing brightly beside her laptop',
+        alt: 'Aysha in red and gold salwar kameez laughing brightly beside her laptop',
         objectPosition: '50% 24%',
         caption: '02 · Brightest Laugh',
         backNote: 'The smile that fixes every slow day.',
       },
       {
         src: '/assets/aistudio/733810519_122119246118808870_4806572910990244745_n_20441cd5.jpg',
-        alt: 'Sweety seated outdoors in a crimson and gold outfit with a red blossom in her hair',
+        alt: 'Aysha seated outdoors in a crimson and gold outfit with a red blossom in her hair',
         objectPosition: '50% 30%',
         caption: '03 · Little Princess',
         backNote: 'My forever birthday girl.',
       },
       {
         src: '/assets/aistudio/866027168_17996215575116111_8220254977838833992_n_ab08f039.webp',
-        alt: 'Sweety in lilac attire and striped hijab smiling beside a yellow-cheeked cockatiel bird',
+        alt: 'Aysha in lilac attire and striped hijab smiling beside a yellow-cheeked cockatiel bird',
         objectPosition: '50% 48%',
         caption: '04 · Endless Joy',
         backNote: 'Still my favourite candid frame.',
@@ -87,20 +87,20 @@ export const MAGAZINE_CONFIG = {
     titleScript: 'Girl?',
     spotlightPhoto: {
       src: '/assets/aistudio/801326416_17987870868116111_2767242430005145612_n_055f602c.webp',
-      alt: 'Retro portrait of Sweety in a deep red saree with an orange flower in her hair beside a Bengali cinema poster',
+      alt: 'Retro portrait of Aysha in a deep red saree with an orange flower in her hair beside a Bengali cinema poster',
       objectPosition: '50% 25%',
       caption: 'Spotlight · Chapter 20',
       backNote: 'That quiet glow before you started laughing.',
     },
     featurePhoto: {
       src: '/assets/aistudio/797841135_122128396406808870_5593753408357628516_n_f447c8f0.jpg',
-      alt: 'Candid bookstore portrait of Sweety in a navy dress smiling softly while browsing stacks of books',
+      alt: 'Candid bookstore portrait of Aysha in a navy dress smiling softly while browsing stacks of books',
       objectPosition: '50% 24%',
       caption: 'Editorial Feature',
       backNote: 'Unfiltered grace, always.',
     },
     paragraph:
-      'She walks into a quiet room and the whole atmosphere changes without her even trying. Sweety carries warmth in the smallest gestures—the way her eyes light up mid-story and the kindness she hands out effortlessly.',
+      'She walks into a quiet room and the whole atmosphere changes without her even trying. Aysha carries warmth in the smallest gestures—the way her eyes light up mid-story and the kindness she hands out effortlessly.',
     highlightPhrase: 'the way her eyes light up mid-story',
     pullQuote: 'Effortless grace, wild laughter, and quiet magic.',
     marginNoteLeft: 'always the brightest light in the room',
@@ -126,7 +126,7 @@ export const MAGAZINE_CONFIG = {
     polaroid: {
       eyebrow: 'SPECIAL SNAPSHOT',
       src: '/assets/aistudio/706437046_122114645288808870_6806523539165364582_n_43411b67.jpg',
-      alt: 'Sweety in magenta patterned kameez tucking a bright red hibiscus behind her ear outdoors',
+      alt: 'Aysha in magenta patterned kameez tucking a bright red hibiscus behind her ear outdoors',
       objectPosition: '50% 20%',
       caption: 'Meet my birthday princess',
       backNote: 'Twenty looks impossibly lovely on you.',
@@ -143,10 +143,10 @@ export const MAGAZINE_CONFIG = {
     highlightPhrase: 'neither of us wanting the night to end',
     track: {
       eyebrow: 'OUR SONG · ON REPEAT',
-      title: 'Sweety Song',
+      title: 'Aysha Song',
       subtitle: 'Midnight Drive Mix',
       cover: '/assets/aistudio/864149799_17996215599116111_251950500600360621_n_83a35e4a.webp',
-      coverAlt: 'Sweety leaning over her desk smiling lovingly at a cockatiel bird',
+      coverAlt: 'Aysha leaning over her desk smiling lovingly at a cockatiel bird',
       coverObjectPosition: '50% 42%',
       duration: '03:18',
     },
@@ -155,28 +155,28 @@ export const MAGAZINE_CONFIG = {
     frames: [
       {
         src: '/assets/aistudio/photo_2026-11-08_13-55-27_580c4c3f.jpg',
-        alt: 'Muktadir and Sweety smiling side by side at a desk indoors',
+        alt: 'Muktadir and Aysha smiling side by side at a desk indoors',
         objectPosition: '50% 22%',
         caption: 'Side by side with you',
         backNote: 'Still my favourite frame of the two of us.',
       },
       {
         src: '/photos/p6.jpg',
-        alt: 'Sweety in pink saree seated on sunny green grass leaning her chin on her hand',
+        alt: 'Aysha in pink saree seated on sunny green grass leaning her chin on her hand',
         objectPosition: '50% 25%',
         caption: 'Sunlit afternoon smiles',
         backNote: 'Warm sun & your brightest grin.',
       },
       {
         src: '/photos/p7.jpg',
-        alt: 'Sweety in black saree taking a sunlit selfie on a river boat deck',
+        alt: 'Aysha in black saree taking a sunlit selfie on a river boat deck',
         objectPosition: '50% 22%',
         caption: 'Breeze on the river',
         backNote: 'Hours felt like five minutes here.',
       },
       {
         src: '/photos/p3.jpg',
-        alt: 'Sweety in black embroidered saree sitting by the river terminal at pastel sunset',
+        alt: 'Aysha in black embroidered saree sitting by the river terminal at pastel sunset',
         objectPosition: '50% 26%',
         caption: 'Our favourite evening',
         backNote: 'Wish I could replay this night.',
@@ -191,7 +191,7 @@ export const MAGAZINE_CONFIG = {
     titleScript: 'Dump',
     mainPhoto: {
       src: '/photos/p4.jpg',
-      alt: 'Sweety wearing a crimson dupatta beside a serene brick garden pond',
+      alt: 'Aysha wearing a crimson dupatta beside a serene brick garden pond',
       objectPosition: '50% 22%',
       caption: 'Caught mid-laugh ♡',
       backNote: 'Zero bad angles, honestly unfair.',
@@ -200,14 +200,14 @@ export const MAGAZINE_CONFIG = {
     rightPhotos: [
       {
         src: '/photos/p5.jpg',
-        alt: 'Close-up portrait of Sweety in pink saree and gold jhumkas smiling by a stone arch',
+        alt: 'Close-up portrait of Aysha in pink saree and gold jhumkas smiling by a stone arch',
         objectPosition: '50% 24%',
         caption: 'Sunshine',
         backNote: 'Pure morning warmth.',
       },
       {
         src: '/assets/aistudio/photo_2026-12-03_10-45-21_9ae17d7e.jpg',
-        alt: 'Sweety in navy embroidered salwar kameez standing in an open field under clear blue sky',
+        alt: 'Aysha in navy embroidered salwar kameez standing in an open field under clear blue sky',
         objectPosition: '50% 38%',
         caption: 'Main character',
         backNote: 'Always stealing the whole frame.',
@@ -223,7 +223,7 @@ export const MAGAZINE_CONFIG = {
     titleScript: 'II',
     mainPhoto: {
       src: '/assets/aistudio/706437046_122114645288808870_6806523539165364582_n_43411b67.jpg',
-      alt: 'Sweety outdoors in a patterned magenta kameez tucking a red hibiscus behind her ear',
+      alt: 'Aysha outdoors in a patterned magenta kameez tucking a red hibiscus behind her ear',
       objectPosition: '50% 20%',
       caption: 'My favourite view',
       backNote: 'Looking at you never gets old.',
@@ -232,14 +232,14 @@ export const MAGAZINE_CONFIG = {
     rightPhotos: [
       {
         src: '/assets/aistudio/866027168_17996215575116111_8220254977838833992_n_ab08f039.webp',
-        alt: 'Sweety in lilac attire and striped hijab smiling beside a yellow-cheeked cockatiel',
+        alt: 'Aysha in lilac attire and striped hijab smiling beside a yellow-cheeked cockatiel',
         objectPosition: '50% 48%',
         caption: 'Pure joy',
         backNote: 'Your eyes glow when you smile.',
       },
       {
         src: '/assets/aistudio/801326416_17987870868116111_2767242430005145612_n_055f602c.webp',
-        alt: 'Vintage aesthetic portrait of Sweety in crimson saree with an orange flower in her hair',
+        alt: 'Vintage aesthetic portrait of Aysha in crimson saree with an orange flower in her hair',
         objectPosition: '50% 28%',
         caption: 'Iconic ✨',
         backNote: 'Saved in my camera roll forever.',
@@ -255,7 +255,7 @@ export const MAGAZINE_CONFIG = {
     titleScript: 'Letter',
     titleTail: ' TO YOU',
     letterLines: [
-      'Dearest Sweety,',
+      'Dearest Aysha,',
       '',
       'Every single year you grow into someone even kinder, braver, and brighter than before. Watching you smile over the smallest things is honestly my favourite sight in the entire world.',
       '',
@@ -269,21 +269,21 @@ export const MAGAZINE_CONFIG = {
     filmPhotos: [
       {
         src: '/assets/aistudio/photo_2026-11-08_13-55-27_580c4c3f.jpg',
-        alt: '35mm filmstrip frame of Muktadir and Sweety smiling side by side',
+        alt: '35mm filmstrip frame of Muktadir and Aysha smiling side by side',
         objectPosition: '50% 22%',
         code: '01A',
         backNote: 'Twenty looks effortless on you.',
       },
       {
         src: '/assets/aistudio/810449065_122130468470808870_8662417658104766806_n_5e7177fc.jpg',
-        alt: '35mm filmstrip frame of Sweety laughing brightly beside her desk laptop',
+        alt: '35mm filmstrip frame of Aysha laughing brightly beside her desk laptop',
         objectPosition: '50% 22%',
         code: '02A',
         backNote: 'Golden hour & your brightest grin.',
       },
       {
         src: '/assets/aistudio/797841135_122128396406808870_5593753408357628516_n_f447c8f0.jpg',
-        alt: '35mm filmstrip frame of Sweety reading quietly beside stacks of books',
+        alt: '35mm filmstrip frame of Aysha reading quietly beside stacks of books',
         objectPosition: '50% 24%',
         code: '03A',
         backNote: 'An evening I never want to fade.',
@@ -293,7 +293,7 @@ export const MAGAZINE_CONFIG = {
     marginNote: '35mm keepsakes from our favourite days',
   },
   beyond: {
-    eyebrow: 'CHAPTER 06 · FOR SWEETY',
+    eyebrow: 'CHAPTER 06 · FOR AYSHA',
     titleLead: 'Chapter 20 & ',
     titleScript: 'Beyond',
     leftParagraphs: [
@@ -310,7 +310,7 @@ export const MAGAZINE_CONFIG = {
     signoffName: 'Your Boyfriend ♡',
   },
   backCover: {
-    eyebrow: 'THE SWEETY ISSUE · FINALE',
+    eyebrow: 'THE AYSHA ISSUE · FINALE',
     titleLead: 'This is Your ',
     titleScript: 'story',
     subtitle: 'CRAFTED WITH LOVE FOR AYSHA',
@@ -319,7 +319,7 @@ export const MAGAZINE_CONFIG = {
     signoff: 'to be continued…',
     readAgainLabel: 'Read again',
     tapHint: 'tap me',
-    secretMessage: 'Happy 20th, Sweety. Thank you for being my favourite person.',
+    secretMessage: 'Happy 20th, Aysha. Thank you for being my favourite person.',
     pageTag: 'PAGE 18 / 18',
   },
 } as const;
@@ -1290,7 +1290,7 @@ function PageFolio({ pageNumber, isDark = false }: { pageNumber: number; isDark?
         isDark ? 'text-[#f3e7d3]/65' : 'text-[#231815]/50'
       }`}
     >
-      <span>{isLeft ? String(pageNumber).padStart(2, '0') : 'THE SWEETY ISSUE'}</span>
+      <span>{isLeft ? String(pageNumber).padStart(2, '0') : 'THE AYSHA ISSUE'}</span>
       <span>{isLeft ? 'VOL. 20 · EDITION' : String(pageNumber).padStart(2, '0')}</span>
     </div>
   );
@@ -2491,7 +2491,7 @@ export function MagazinePageContent({
                   S
                 </span>
                 he walks into a quiet room and the whole atmosphere changes without her even
-                trying. Sweety carries warmth in the smallest gestures—
+                trying. Aysha carries warmth in the smallest gestures—
                 <HandwrittenHighlight isActive={isActive} delay={0.3} variant="marker">
                   {MAGAZINE_CONFIG.whosThatGirl.highlightPhrase}
                 </HandwrittenHighlight>{' '}
@@ -2773,7 +2773,7 @@ export function MagazinePageContent({
                     e.stopPropagation();
                     onToggleTrack();
                   }}
-                  aria-label={isPlayingTrack ? 'Pause Sweety Song' : 'Play Sweety Song'}
+                  aria-label={isPlayingTrack ? 'Pause Aysha Song' : 'Play Aysha Song'}
                   className="w-9 h-9 rounded-full bg-[#c9a24b] text-[#231815] flex items-center justify-center hover:bg-[#f3e7d3] transition-colors shrink-0"
                 >
                   {isPlayingTrack ? (

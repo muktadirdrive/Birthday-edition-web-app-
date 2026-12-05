@@ -45,14 +45,14 @@ export const CONFIG = {
     journalTama: '/assets/aistudio/864149799_17996215599116111_251950500600360621_n_83a35e4a.webp',
   },
   photoAlts: {
-    intro: 'Sweety wearing a pink saree and jasmine flowers on a sunlit garden path',
-    letter1: 'Muktadir and Sweety smiling side by side indoors beside the keyboard',
-    letter2: 'Vintage portrait of Sweety in a deep red saree with an orange flower in her hair',
-    film1: 'Sweety in magenta kameez tucking a red hibiscus flower behind her ear in a sunlit garden',
-    film2: 'Sweety in navy outfit browsing stacks of books in a cozy bookstore',
-    film3: 'Sweety in mustard saree holding white and yellow flowers on a rainy evening',
-    journalStar: 'Sweety in lilac attire and striped hijab smiling beside a yellow-cheeked cockatiel bird',
-    journalTama: 'Sweety leaning lovingly over her desk smiling down at the cockatiel bird',
+    intro: 'Aysha wearing a pink saree and jasmine flowers on a sunlit garden path',
+    letter1: 'Muktadir and Aysha smiling side by side indoors beside the keyboard',
+    letter2: 'Vintage portrait of Aysha in a deep red saree with an orange flower in her hair',
+    film1: 'Aysha in magenta kameez tucking a red hibiscus flower behind her ear in a sunlit garden',
+    film2: 'Aysha in navy outfit browsing stacks of books in a cozy bookstore',
+    film3: 'Aysha in mustard saree holding white and yellow flowers on a rainy evening',
+    journalStar: 'Aysha in lilac attire and striped hijab smiling beside a yellow-cheeked cockatiel bird',
+    journalTama: 'Aysha leaning lovingly over her desk smiling down at the cockatiel bird',
   },
   bgm: 'bgm.mp3', // optional in /public/birthday/ — mute button hides automatically if missing
 } as const;

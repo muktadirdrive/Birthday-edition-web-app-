@@ -27,7 +27,7 @@ export const HIDDEN_SECRETS: Record<HiddenSecretId, HiddenSecret> = {
     id: 'hero',
     chapterLabel: '02 / 08 · Cover Story',
     kicker: 'Hidden Birthday Poem',
-    title: 'For Sweety, On Turning Twenty',
+    title: 'For Aysha, On Turning Twenty',
     isPoem: true,
     lines: [
       'Twenty candles could never outshine the warmth you carry,',
@@ -51,7 +51,7 @@ export const HIDDEN_SECRETS: Record<HiddenSecretId, HiddenSecret> = {
     kicker: "Editor's Margin Note",
     title: 'Forever Our Cover Star',
     lines: [
-      'Unofficial Vogue footnote: No matter how many new chapters arrive next, Sweety remains the muse of every single season.',
+      'Unofficial Vogue footnote: No matter how many new chapters arrive next, Aysha remains the muse of every single season.',
     ],
   },
   collage: {

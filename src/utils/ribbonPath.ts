@@ -129,7 +129,7 @@ export const HERO_FLOATING_POLAROIDS: FloatingHeroPolaroid[] = [
     id: 'fp-1',
     photo: '/photos/p1.jpg',
     title: 'Sunlight',
-    caption: 'You carry sunlight into every room before you even say a word, Sweety.',
+    caption: 'You carry sunlight into every room before you even say a word, Aysha.',
     topPercent: 14,
     leftPercent: 39,
     mobileTopPercent: 14,

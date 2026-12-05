@@ -255,7 +255,7 @@ export function IntroScene({
                         sizes="(max-width: 640px) 112px, 144px"
                         objectPosition="50% 25%"
                         className="w-full h-full"
-                        label="Sweety"
+                        label="Aysha"
                       />
                     </div>
                   </motion.div>

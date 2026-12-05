@@ -209,7 +209,7 @@ export function PolaroidsScene({ onNext }: PolaroidsSceneProps) {
           Drag · Tap to flip · Long-press for memory
         </p>
         <span className="font-script text-xl sm:text-2xl text-[#111111]/80 hidden sm:inline">
-          10 Moments for Sweety
+          10 Moments for Aysha
         </span>
       </div>
 
@@ -531,7 +531,7 @@ export function PolaroidsScene({ onNext }: PolaroidsSceneProps) {
                     35mm Birthday Contact Sheet
                   </p>
                   <p className="font-script text-2xl text-[#FAF9F6]">
-                    Sweety’s 10 Polaroids
+                    Aysha’s 10 Polaroids
                   </p>
                 </div>
                 <button

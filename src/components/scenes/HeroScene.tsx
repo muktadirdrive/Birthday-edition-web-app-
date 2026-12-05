@@ -21,7 +21,7 @@ const CONFIG = {
   buttonLabel: 'See Polaroid Memories',
   signature: '– Muktadir',
   letterLines: [
-    'Dear Sweety,',
+    'Dear Aysha,',
     '',
     'Happy 20th Birthday!',
     'Thank you for being in my life,',
@@ -39,9 +39,9 @@ const CONFIG = {
     '/assets/aistudio/866027168_17996215575116111_8220254977838833992_n_ab08f039.webp',
   ],
   alts: [
-    'Muktadir seated at a keyboard beside Sweety smiling warmly in a pink floral kameez',
-    'Sweety tucking a red hibiscus flower behind her ear in a sunlit green garden',
-    'Sweety in lilac outfit and striped hijab smiling beside a yellow-cheeked cockatiel bird',
+    'Muktadir seated at a keyboard beside Aysha smiling warmly in a pink floral kameez',
+    'Aysha tucking a red hibiscus flower behind her ear in a sunlit green garden',
+    'Aysha in lilac outfit and striped hijab smiling beside a yellow-cheeked cockatiel bird',
   ],
   objectPositions: ['50% 22%', '50% 20%', '50% 50%'],
   captions: ['', '', ''],

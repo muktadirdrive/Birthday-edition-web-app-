@@ -10,15 +10,15 @@ import {
 } from './coverLetter';
 
 test('buildTypewriterTimeline assigns sequential intervals and accounts for blank paragraph pauses', () => {
-  const lines = ['Dear Sweety,', '', 'Happy 20th!'];
+  const lines = ['Dear Aysha,', '', 'Happy 20th!'];
   const timeline = buildTypewriterTimeline(lines, 40, 150, 240);
 
   assert.equal(timeline.entries.length, 3);
   assert.equal(timeline.entries[0].startMs, 0);
-  assert.equal(timeline.entries[0].endMs, 12 * 40 + 150);
+  assert.equal(timeline.entries[0].endMs, 11 * 40 + 150);
   assert.equal(timeline.entries[1].isBlank, true);
   assert.equal(timeline.entries[1].endMs - timeline.entries[1].startMs, 240);
-  assert.equal(timeline.totalDurationMs, 12 * 40 + 150 + 240 + 11 * 40);
+  assert.equal(timeline.totalDurationMs, 11 * 40 + 150 + 240 + 11 * 40);
 });
 
 test('evaluateTypewriterAt progresses character-by-character and completes cleanly', () => {

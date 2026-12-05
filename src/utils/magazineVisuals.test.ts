@@ -67,7 +67,7 @@ test('spread keys and mobile secondary-asset hiding work cleanly', () => {
 });
 
 test('truncateLetterLinesToMaxWords preserves paragraph gaps and enforces 110-word cap', () => {
-  const shortLines = ['Dear Sweety,', '', 'You shine bright every day.'];
+  const shortLines = ['Dear Aysha,', '', 'You shine bright every day.'];
   assert.deepEqual(truncateLetterLinesToMaxWords(shortLines, 110), shortLines);
   assert.equal(countWordsInLines(shortLines), 7);
 
