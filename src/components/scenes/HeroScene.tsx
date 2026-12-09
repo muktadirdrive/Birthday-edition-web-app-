@@ -35,15 +35,15 @@ const CONFIG = {
   ],
   photos: [
     '/assets/aistudio/photo_2026-11-08_13-55-27_580c4c3f.jpg',
-    '/assets/aistudio/706437046_122114645288808870_6806523539165364582_n_43411b67.jpg',
-    '/assets/aistudio/866027168_17996215575116111_8220254977838833992_n_ab08f039.webp',
+    '/assets/aistudio/photo_2026-11-29_10-35-18_2c4718b5.jpg',
+    '/assets/aistudio/photo_2026-11-29_10-34-40_fce4608b.jpg',
   ],
   alts: [
     'Muktadir seated at a keyboard beside Aysha smiling warmly in a pink floral kameez',
-    'Aysha tucking a red hibiscus flower behind her ear in a sunlit green garden',
-    'Aysha in lilac outfit and striped hijab smiling beside a yellow-cheeked cockatiel bird',
+    'Aysha in a mustard floral saree holding fresh white and yellow flowers in evening rain',
+    'Aysha in a sparkling pink saree and black sequined blouse smiling on sunny green grass',
   ],
-  objectPositions: ['50% 22%', '50% 20%', '50% 50%'],
+  objectPositions: ['50% 22%', '50% 45%', '50% 56%'],
   captions: ['', '', ''],
 } as const;
 

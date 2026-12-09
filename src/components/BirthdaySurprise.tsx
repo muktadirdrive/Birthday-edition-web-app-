@@ -20,7 +20,7 @@ export const CONFIG = {
   recipientName: 'My Girl Ayshaaa',
   senderName: 'Your Salman Muktadir',
   letterText: [
-    'My Dearest {recipientName},',
+    'My Dearest Ayshaaa',
     "I've been trying to find the right words to tell you how much you mean to me, and I keep coming back to the simplest truth: you make my ordinary days feel extraordinary.",
     "I love the way you laugh at your own jokes before you even finish telling them. I love how you always know exactly what to say when I'm having a rough day. I love that even after all this time, I still get a little thrill when I see your name pop up on my phone.",
     "Thank you for being my favorite person to talk to, my favorite person to be quiet with, and my favorite person to build a life alongside. Every day with you feels like a gift I didn't know I needed until I had it.",
