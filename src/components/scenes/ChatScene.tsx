@@ -157,14 +157,33 @@ export function ChatScene({
   return (
     <section
       aria-label="Aysha iMessage Finale"
-      className="relative h-[100dvh] w-full flex flex-col items-center justify-between px-4 pt-16 pb-5 bg-gradient-to-br from-[#4D0F2D] via-[#2C1347] to-[#0B1F4B] text-[#FAF9F6] font-chat overflow-hidden"
+      className="relative h-[100dvh] w-full flex flex-col items-center justify-between px-4 pt-16 pb-5 bg-[#3b121c] text-[#FAF9F6] font-chat overflow-hidden"
     >
+      {/* Attached Romantic Burgundy Scrapbook Background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
+      >
+        <img
+          src="/assets/aistudio/Design_romantic_digital_scrapboo__05b15370_2K_2d616d1f.jpg"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 68% 66% at 50% 48%, rgba(36, 8, 15, 0.14) 0%, rgba(24, 4, 10, 0.44) 100%)',
+          }}
+        />
+      </div>
+
       {/* Floating Romantic Hearts Backdrop (fallback when global overlay has not triggered yet) */}
       {!hasGlobalHearts && (
         <div
           aria-hidden="true"
           data-testid="floating-hearts-bg"
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+          className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
         >
         {floatingHearts.map((heart) => (
           <motion.div
