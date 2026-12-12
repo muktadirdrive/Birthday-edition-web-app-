@@ -157,23 +157,52 @@ export function ChatScene({
   return (
     <section
       aria-label="Aysha iMessage Finale"
-      className="relative h-[100dvh] w-full flex flex-col items-center justify-between px-4 pt-16 pb-5 bg-[#3b121c] text-[#FAF9F6] font-chat overflow-hidden"
+      className="relative h-[100dvh] w-full flex flex-col items-center justify-between px-4 pt-16 pb-5 bg-[#f3e7d3] text-[#2b0710] font-chat overflow-hidden"
     >
-      {/* Attached Romantic Burgundy Scrapbook Background */}
+      {/* Attached Romantic Scrapbook Background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
       >
         <img
-          src="/assets/aistudio/Design_romantic_digital_scrapboo__05b15370_2K_2d616d1f.jpg"
+          src="/assets/aistudio/Romantic_scrapbook_digital_backg__e457af3e_ed1835bf.jpg"
           alt=""
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
+
+        {/* Mobile portrait corner floral & paper accents from /public/cover/ */}
+        <img
+          src="/cover/babys-breath.png"
+          alt=""
+          className="sm:hidden absolute top-11 -left-6 w-28 h-28 object-contain rotate-12 opacity-90 drop-shadow-[0_6px_12px_rgba(43,7,16,0.2)]"
+        />
+        <img
+          src="/cover/flower-tl.png"
+          alt=""
+          className="sm:hidden absolute top-6 -left-10 w-32 h-32 object-contain drop-shadow-[0_10px_18px_rgba(43,7,16,0.34)]"
+        />
+        <img
+          src="/cover/torn-paper-tr.png"
+          alt=""
+          className="sm:hidden absolute top-11 -right-10 w-28 h-28 object-contain opacity-88 drop-shadow-[0_6px_14px_rgba(43,7,16,0.24)]"
+        />
+        <img
+          src="/cover/flower-br.png"
+          alt=""
+          className="sm:hidden absolute -bottom-10 -right-10 w-32 h-32 object-contain drop-shadow-[0_10px_20px_rgba(43,7,16,0.36)]"
+        />
+        <img
+          src="/cover/torn-paper-bl.png"
+          alt=""
+          className="sm:hidden absolute -bottom-10 -left-10 w-32 h-32 object-contain opacity-88 drop-shadow-[0_6px_14px_rgba(43,7,16,0.28)]"
+        />
+
+        {/* Soft warm vignette framing the central iPhone */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 68% 66% at 50% 48%, rgba(36, 8, 15, 0.14) 0%, rgba(24, 4, 10, 0.44) 100%)',
+              'radial-gradient(ellipse 68% 66% at 50% 50%, rgba(245, 234, 214, 0.08) 0%, rgba(74, 7, 18, 0.14) 100%)',
           }}
         />
       </div>
@@ -193,7 +222,7 @@ export function ChatScene({
               bottom: '-48px',
               width: heart.sizePx,
               height: heart.sizePx,
-              color: heart.color,
+              color: heart.color === '#FBCFE8' ? '#be123c' : heart.color,
             }}
             initial={{
               y: 0,
@@ -249,7 +278,7 @@ export function ChatScene({
           initial={{ opacity: 0, y: 20, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full max-w-[356px] sm:max-w-[376px] rounded-[46px] p-[9px] bg-[#18181B] border border-white/22 shadow-[0_32px_70px_-15px_rgba(0,0,0,0.75)] will-change-transform"
+          className="relative w-full max-w-[356px] sm:max-w-[376px] rounded-[46px] p-[9px] bg-[#18181B] border border-white/22 shadow-[0_28px_60px_-14px_rgba(43,7,16,0.48)] will-change-transform"
         >
           {/* Inner iPhone Screen */}
           <div className="rounded-[38px] bg-[#0B0B10] text-[#FAF9F6] overflow-hidden flex flex-col h-[min(575px,calc(100dvh-172px))] sm:h-[min(620px,calc(100dvh-172px))] border border-white/10">
@@ -434,14 +463,14 @@ export function ChatScene({
       </div>
 
       {/* Footer Love Note + Replay Link */}
-      <div className="relative z-10 flex flex-col items-center gap-1.5 pt-2 text-center">
-        <p className="font-mono text-[11px] tracking-[0.26em] text-[#FAF9F6]/75 uppercase">
+      <div className="relative z-10 flex flex-col items-center gap-1 pt-2 text-center">
+        <p className="font-mono text-[11px] font-semibold tracking-[0.26em] text-[#3b0a16]/90 uppercase">
           FOR AYSHA · WITH MY LOVE
         </p>
         <button
           type="button"
           onClick={onReplay}
-          className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-mono text-[#F59E0B] hover:text-white underline underline-offset-4 transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-mono font-semibold text-[#8e132c] hover:text-[#2b0710] underline underline-offset-4 transition-colors cursor-pointer"
         >
           <RotateCcw className="w-3 h-3" aria-hidden="true" />
           <span>replay</span>

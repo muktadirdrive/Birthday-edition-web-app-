@@ -35,7 +35,7 @@ export const CONFIG = {
   noteLinedText: "The world is a little brighter because you're in it.",
   noteYellowText: 'You have a way of making ordinary moments feel special.',
   photos: {
-    intro: '/photos/p1.jpg',
+    intro: '/assets/aistudio/photo_2026-12-09_13-37-13_bbc44a97.jpg',
     letter1: '/assets/aistudio/photo_2026-11-08_13-55-27_580c4c3f.jpg',
     letter2: '/assets/aistudio/801326416_17987870868116111_2767242430005145612_n_055f602c.webp',
     film1: '/assets/aistudio/706437046_122114645288808870_6806523539165364582_n_43411b67.jpg',
@@ -45,7 +45,7 @@ export const CONFIG = {
     journalTama: '/assets/aistudio/864149799_17996215599116111_251950500600360621_n_83a35e4a.webp',
   },
   photoAlts: {
-    intro: 'Aysha wearing a pink saree and jasmine flowers on a sunlit garden path',
+    intro: 'Aysha in a sparkling pink and black saree with a gold choker and wrist flowers outdoors at night',
     letter1: 'Muktadir and Aysha smiling side by side indoors beside the keyboard',
     letter2: 'Vintage portrait of Aysha in a deep red saree with an orange flower in her hair',
     film1: 'Aysha in magenta kameez tucking a red hibiscus flower behind her ear in a sunlit garden',
@@ -182,7 +182,7 @@ export const PLACEMENT = {
       top: '10%',
       width: '78%',
       height: '80%',
-      objectPosition: '50% 44%',
+      objectPosition: '55% 40%',
     } as PhotoWindowPlacement,
     letterRococoTop: {
       left: '17%',

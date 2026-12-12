@@ -29,7 +29,11 @@ export function SceneHeader({
 
   const meta = SCENE_META[currentScene];
   const progress = getSceneProgress(currentScene);
-  const isDarkScene = currentScene === 'collage' || currentScene === 'chat';
+  const isDarkScene =
+    currentScene === 'security' ||
+    currentScene === 'collage' ||
+    currentScene === 'moon' ||
+    currentScene === 'chat';
 
   return (
     <header

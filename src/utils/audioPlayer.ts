@@ -1,13 +1,13 @@
 /**
- * Background birthday song controller playing the uploaded "Tum Ho Toh" audio file
- * from the public folder with looping, instant mute/unmute, pause/resume, and
- * graceful user-gesture autoplay handling.
+ * Background birthday song controller playing the "Tum Ho Toh"
+ * audio file from the public folder with looping, instant mute/unmute,
+ * pause/resume, and graceful user-gesture autoplay handling.
  */
 
-export const BACKGROUND_SONG_PATH =
-  '/assets/aistudio/YTDown.com_YouTube_Media_8SYPKQMW_2Q_Lyrical-Tum-Ho-Toh-Song-Saiyaara-Ahaan-Aneet-Vishal-Mishra-Hansika-Pareek-Raj-Sh_010_256k_3a6553aa.m4a';
+export const BACKGROUND_SONG_PATH = '/audio/tum-ho-toh.m4a';
 
-export const PUBLIC_AUDIO_FALLBACK_PATH = '/audio/tum-ho-toh.m4a';
+export const PUBLIC_AUDIO_FALLBACK_PATH =
+  '/assets/aistudio/YTDown.com_YouTube_Media_8SYPKQMW_2Q_Lyrical-Tum-Ho-Toh-Song-Saiyaara-Ahaan-Aneet-Vishal-Mishra-Hansika-Pareek-Raj-Sh_010_256k_3a6553aa.m4a';
 
 export const BACKGROUND_SONG_META = {
   title: 'Tum Ho Toh',

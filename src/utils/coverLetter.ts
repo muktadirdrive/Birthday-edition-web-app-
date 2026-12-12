@@ -46,7 +46,7 @@ export function buildTypewriterTimeline(
     if (isBlank) {
       cursorMs += blankPauseMs;
     } else {
-      cursorMs += text.length * charIntervalMs;
+      cursorMs += Array.from(text).length * charIntervalMs;
       if (i < lines.length - 1) {
         cursorMs += linePauseMs;
       }
@@ -113,12 +113,13 @@ export function evaluateTypewriterAt(
       continue;
     }
 
+    const codePoints = Array.from(entry.text);
     const localElapsed = safeElapsed - entry.startMs;
     const charCount = Math.min(
-      entry.text.length,
+      codePoints.length,
       Math.floor(localElapsed / Math.max(1, charIntervalMs)) + 1
     );
-    visibleLines.push(entry.text.slice(0, charCount));
+    visibleLines.push(codePoints.slice(0, charCount).join(''));
 
     if (safeElapsed < entry.endMs) {
       activeLineIndex = i;

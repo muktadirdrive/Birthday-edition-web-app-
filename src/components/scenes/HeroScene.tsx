@@ -23,15 +23,17 @@ const CONFIG = {
   letterLines: [
     'Dear Aysha,',
     '',
-    'Happy 20th Birthday!',
+    'Happy 20th Birthday, my girl! 🎂',
     'Thank you for being in my life,',
-    'for your smile, your dreams,',
-    'and for making every moment special.',
+    'for your smile, your light,',
+    'and making every moment special.💕',
     '',
-    'May all your dreams come true,',
-    'and may you always be happy.',
+    'Stay always with me, support me,',
+    'May Allah fulfill all your wishes,',
+    'and keep you always happy and',
+    'smile on your face , i badly love that .😊🌸',
     '',
-    'Stay the same, stay amazing!',
+    'Love you lots !  💖',
   ],
   photos: [
     '/assets/aistudio/photo_2026-11-08_13-55-27_580c4c3f.jpg',
@@ -451,7 +453,7 @@ export function HeroScene({ onNext }: HeroSceneProps) {
           'radial-gradient(ellipse at 48% 42%, #F5E9D3 0%, #EFE0C4 62%, #E3CCA6 100%)',
       }}
       className={`relative w-full overflow-hidden ${
-        compact ? 'px-4 pt-7 pb-5' : 'px-[7.8%] pt-[10.5%] pb-[7.5%]'
+        compact ? 'px-4 pt-6 pb-4' : 'px-[7.6%] pt-[9.5%] pb-[6.8%]'
       }`}
     >
       {/* Subtle vintage paper fiber grain */}
@@ -480,19 +482,19 @@ export function HeroScene({ onNext }: HeroSceneProps) {
           <div
             style={{
               fontFamily: '"Special Elite", "Courier Prime", monospace',
-              lineHeight: compact ? 1.54 : 1.7,
+              lineHeight: compact ? 1.46 : 1.56,
             }}
             className={
               compact
-                ? 'text-[14px] text-[#3B2A1F]'
-                : 'text-[21.5px] text-[#3B2A1F]'
+                ? 'text-[13px] text-[#3B2A1F]'
+                : 'text-[19px] text-[#3B2A1F]'
             }
           >
             {CONFIG.letterLines.map((line, idx) =>
               line === '' ? (
                 <div
                   key={`ghost-gap-${idx}`}
-                  className={compact ? 'h-[0.6em]' : 'h-[0.85em]'}
+                  className={compact ? 'h-[0.5em]' : 'h-[0.65em]'}
                 />
               ) : (
                 <p key={`ghost-line-${idx}`} className="m-0">
@@ -503,16 +505,16 @@ export function HeroScene({ onNext }: HeroSceneProps) {
           </div>
           <div
             className={`flex items-center justify-end gap-2 ${
-              compact ? 'mt-2.5' : 'mt-5'
+              compact ? 'mt-2' : 'mt-3.5'
             }`}
           >
             <span
               style={{ fontFamily: '"Homemade Apple", cursive' }}
-              className={compact ? 'text-[18px]' : 'text-[26px]'}
+              className={compact ? 'text-[17px]' : 'text-[24px]'}
             >
               {CONFIG.signature}
             </span>
-            <SignatureHeartSvg className={compact ? 'w-4 h-4' : 'w-6 h-6'} />
+            <SignatureHeartSvg className={compact ? 'w-4 h-4' : 'w-5 h-5'} />
           </div>
         </div>
 
@@ -522,12 +524,12 @@ export function HeroScene({ onNext }: HeroSceneProps) {
             data-testid="letter-typewriter-body"
             style={{
               fontFamily: '"Special Elite", "Courier Prime", monospace',
-              lineHeight: compact ? 1.54 : 1.7,
+              lineHeight: compact ? 1.46 : 1.56,
             }}
             className={
               compact
-                ? 'text-[14px] text-[#3B2A1F]'
-                : 'text-[21.5px] text-[#3B2A1F]'
+                ? 'text-[13px] text-[#3B2A1F]'
+                : 'text-[19px] text-[#3B2A1F]'
             }
           >
             {CONFIG.letterLines.map((sourceLine, idx) => {
@@ -535,7 +537,7 @@ export function HeroScene({ onNext }: HeroSceneProps) {
                 return (
                   <div
                     key={`gap-${idx}`}
-                    className={compact ? 'h-[0.6em]' : 'h-[0.85em]'}
+                    className={compact ? 'h-[0.5em]' : 'h-[0.65em]'}
                   />
                 );
               }
@@ -547,7 +549,7 @@ export function HeroScene({ onNext }: HeroSceneProps) {
               return (
                 <p
                   key={`line-${idx}`}
-                  className={compact ? 'm-0 min-h-[1.54em]' : 'm-0 min-h-[1.7em]'}
+                  className={compact ? 'm-0 min-h-[1.46em]' : 'm-0 min-h-[1.56em]'}
                 >
                   <span>{visibleText}</span>
                   {showCursor && (
@@ -581,21 +583,21 @@ export function HeroScene({ onNext }: HeroSceneProps) {
             }
             data-testid="letter-signature"
             className={`flex items-center justify-end gap-2 pr-1 ${
-              compact ? 'mt-2.5' : 'mt-5'
+              compact ? 'mt-2' : 'mt-3.5'
             }`}
           >
             <span
               style={{ fontFamily: '"Homemade Apple", cursive' }}
               className={
                 compact
-                  ? 'text-[18px] text-[#3B2A1F]'
-                  : 'text-[26px] text-[#3B2A1F]'
+                  ? 'text-[17px] text-[#3B2A1F]'
+                  : 'text-[24px] text-[#3B2A1F]'
               }
             >
               {CONFIG.signature}
             </span>
             <SignatureHeartSvg
-              className={compact ? 'w-4 h-4 shrink-0' : 'w-6 h-6 shrink-0'}
+              className={compact ? 'w-4 h-4 shrink-0' : 'w-5 h-5 shrink-0'}
             />
           </motion.div>
         </div>

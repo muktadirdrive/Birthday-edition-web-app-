@@ -307,7 +307,7 @@ export const MAGAZINE_CONFIG = {
     pullQuote: 'Every page still unwritten belongs to your joy.',
     marginNote: 'to many more chapters side by side',
     signoffLead: 'Always yours,',
-    signoffName: 'Your Boyfriend ♡',
+    signoffName: 'Superman❌ Batman❌ Salman ✔️',
   },
   backCover: {
     eyebrow: 'THE AYSHA ISSUE · FINALE',
@@ -857,6 +857,7 @@ function MarginNote({
   arrowDirection = 'right',
   light = false,
   className = '',
+  textSizeClass = 'text-[18px] sm:text-[19px]',
 }: {
   text: string;
   isActive: boolean;
@@ -865,6 +866,7 @@ function MarginNote({
   arrowDirection?: 'left' | 'right' | 'up' | 'down';
   light?: boolean;
   className?: string;
+  textSizeClass?: string;
 }) {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const immediate = prefersReducedMotion;
@@ -901,7 +903,7 @@ function MarginNote({
         transform: `rotate(${rotate}deg)`,
         color: light ? '#f3e7d3' : MAGAZINE_PALETTE.brownNote,
       }}
-      className={`inline-flex items-center gap-1.5 text-[18px] sm:text-[19px] leading-none font-semibold select-none ${className}`}
+      className={`inline-flex items-center gap-1.5 ${textSizeClass} leading-none font-semibold select-none ${className}`}
     >
       {arrowDirection === 'left' && (
         <svg viewBox="0 0 34 30" className="w-7 h-5 shrink-0 opacity-85" fill="none">
@@ -3382,9 +3384,9 @@ export function MagazinePageContent({
             <EditorialReveal
               variant="text"
               delayMs={160}
-              className="pt-4 border-t border-[#5a0f1c]/20 flex items-end justify-between gap-2"
+              className="pt-4 border-t border-[#5a0f1c]/20 flex flex-col gap-2.5"
             >
-              <div>
+              <div className="min-w-0">
                 <p
                   style={{ fontFamily: FONT_PLAYFAIR }}
                   className="italic text-[16px] text-[#5e493d]"
@@ -3393,17 +3395,20 @@ export function MagazinePageContent({
                 </p>
                 <p
                   style={{ fontFamily: FONT_SCRIPT, color: MAGAZINE_PALETTE.burgundy }}
-                  className="text-[28px] sm:text-[32px] leading-tight mt-0.5 whitespace-nowrap"
+                  className="text-[20px] sm:text-[24px] leading-snug mt-0.5"
                 >
                   {MAGAZINE_CONFIG.beyond.signoffName}
                 </p>
               </div>
-              <MarginNote
-                text={MAGAZINE_CONFIG.beyond.marginNote}
-                isActive={isActive}
-                rotate={-2}
-                arrowDirection="left"
-              />
+              <div className="self-end max-w-full pr-1">
+                <MarginNote
+                  text={MAGAZINE_CONFIG.beyond.marginNote}
+                  isActive={isActive}
+                  rotate={-2}
+                  arrowDirection="left"
+                  textSizeClass="text-[15px] sm:text-[19px]"
+                />
+              </div>
             </EditorialReveal>
           </div>
 

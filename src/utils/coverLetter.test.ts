@@ -40,6 +40,17 @@ test('evaluateTypewriterAt progresses character-by-character and completes clean
   assert.equal(endSnap.isComplete, true);
 });
 
+test('evaluateTypewriterAt slices multi-byte emojis without splitting surrogate pairs', () => {
+  const lines = ['Hi 🎂'];
+  const timeline = buildTypewriterTimeline(lines, 40, 100, 200);
+  const emojiSnap = evaluateTypewriterAt(timeline, 125, 40);
+  assert.equal(emojiSnap.visibleLines[0], 'Hi 🎂');
+  assert.equal(emojiSnap.isComplete, false);
+  const doneSnap = evaluateTypewriterAt(timeline, timeline.totalDurationMs, 40);
+  assert.equal(doneSnap.visibleLines[0], 'Hi 🎂');
+  assert.equal(doneSnap.isComplete, true);
+});
+
 test('computeCoverStageScale fits 16:9 stage cleanly inside landscape viewports without cropping', () => {
   const desktop = computeCoverStageScale(1440, 844);
   assert.ok(Math.abs(desktop.scale - 1440 / COVER_STAGE_WIDTH) < 1e-6);

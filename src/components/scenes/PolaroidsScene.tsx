@@ -496,7 +496,7 @@ export function PolaroidsScene({ onNext }: PolaroidsSceneProps) {
           onClick={onNext}
           className="group inline-flex items-center gap-2.5 px-5 py-2.5 min-h-[42px] bg-[#111111] text-[#FAF9F6] font-grotesk font-medium text-sm rounded-xl hover:bg-[#F59E0B] hover:text-[#111111] transition-colors whitespace-nowrap shrink-0"
         >
-          <span>Open The Magazine</span>
+          <span>Miss Universe Quiz</span>
           <ArrowRight
             className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
             aria-hidden="true"

@@ -15,12 +15,15 @@ import { AmbientBirthdayMusic } from './utils/audioPlayer';
 import { CandlelightOverlay } from './components/CandlelightOverlay';
 import { SceneHeader } from './components/SceneHeader';
 import { IntroScene } from './components/scenes/IntroScene';
+import { SecurityCheckScene } from './components/scenes/SecurityCheckScene';
 import { HeroScene } from './components/scenes/HeroScene';
 import { PolaroidsScene } from './components/scenes/PolaroidsScene';
+import { MissUniverseQuizScene } from './components/scenes/MissUniverseQuizScene';
 import { MagazineScene } from './components/scenes/MagazineScene';
 import { CollageScene } from './components/scenes/CollageScene';
 import BirthdaySurprise from './components/BirthdaySurprise';
 import { IdCardScene } from './components/scenes/IdCardScene';
+import { MoonCaseScene } from './components/scenes/MoonCaseScene';
 import { ChatScene } from './components/scenes/ChatScene';
 
 const SCENE_TRANSITION = {
@@ -182,8 +185,14 @@ export default function App() {
                       onNext={handleNext}
                     />
                   )}
+                  {scene === 'security' && (
+                    <SecurityCheckScene isMuted={isMuted} onNext={handleNext} />
+                  )}
                   {scene === 'hero' && <HeroScene onNext={handleNext} />}
                   {scene === 'polaroids' && <PolaroidsScene onNext={handleNext} />}
+                  {scene === 'quiz' && (
+                    <MissUniverseQuizScene isMuted={isMuted} onNext={handleNext} />
+                  )}
                   {scene === 'magazine' && <MagazineScene onNext={handleNext} />}
                   {scene === 'collage' && <CollageScene onNext={handleNext} />}
                   {scene === 'surprise' && (
@@ -192,6 +201,7 @@ export default function App() {
                     </div>
                   )}
                   {scene === 'idcard' && <IdCardScene onNext={handleNext} />}
+                  {scene === 'moon' && <MoonCaseScene isMuted={isMuted} onNext={handleNext} />}
                   {scene === 'chat' && (
                     <ChatScene onReplay={handleReplay} />
                   )}

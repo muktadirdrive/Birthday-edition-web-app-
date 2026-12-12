@@ -1,21 +1,27 @@
 export type SceneId =
   | 'intro'
+  | 'security'
   | 'hero'
   | 'polaroids'
+  | 'quiz'
   | 'magazine'
   | 'collage'
   | 'surprise'
   | 'idcard'
+  | 'moon'
   | 'chat';
 
 export const SCENE_ORDER: readonly SceneId[] = [
   'intro',
+  'security',
   'hero',
   'polaroids',
+  'quiz',
   'magazine',
   'collage',
   'surprise',
   'idcard',
+  'moon',
   'chat',
 ] as const;
 
@@ -27,13 +33,16 @@ export interface SceneMeta {
 
 export const SCENE_META: Record<SceneId, SceneMeta> = {
   intro: { id: 'intro', chapter: '01', label: 'The Envelope' },
-  hero: { id: 'hero', chapter: '02', label: 'Cover Story' },
-  polaroids: { id: 'polaroids', chapter: '03', label: 'Polaroid Deck' },
-  magazine: { id: 'magazine', chapter: '04', label: 'The Issue' },
-  collage: { id: 'collage', chapter: '05', label: 'Scrapbook' },
-  surprise: { id: 'surprise', chapter: '06', label: 'Birthday Surprise' },
-  idcard: { id: 'idcard', chapter: '07', label: 'VIP Pass' },
-  chat: { id: 'chat', chapter: '08', label: 'Birthday Notes' },
+  security: { id: 'security', chapter: '02', label: 'Security Check' },
+  hero: { id: 'hero', chapter: '03', label: 'Cover Story' },
+  polaroids: { id: 'polaroids', chapter: '04', label: 'Polaroid Deck' },
+  quiz: { id: 'quiz', chapter: '05', label: 'Miss Universe Quiz' },
+  magazine: { id: 'magazine', chapter: '06', label: 'The Issue' },
+  collage: { id: 'collage', chapter: '07', label: 'Scrapbook' },
+  surprise: { id: 'surprise', chapter: '08', label: 'Birthday Surprise' },
+  idcard: { id: 'idcard', chapter: '09', label: 'VIP Pass' },
+  moon: { id: 'moon', chapter: '10', label: 'Case #20' },
+  chat: { id: 'chat', chapter: '11', label: 'Birthday Notes' },
 };
 
 export function getSceneIndex(scene: SceneId): number {

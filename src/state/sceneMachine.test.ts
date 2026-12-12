@@ -22,43 +22,60 @@ import {
 test('SCENE_ORDER follows the exact requested sequence', () => {
   assert.deepEqual(SCENE_ORDER, [
     'intro',
+    'security',
     'hero',
     'polaroids',
+    'quiz',
     'magazine',
     'collage',
     'surprise',
     'idcard',
+    'moon',
     'chat',
   ]);
 });
 
 test('getNextScene advances sequentially and loops from chat back to intro', () => {
-  assert.equal(getNextScene('intro'), 'hero');
+  assert.equal(getNextScene('intro'), 'security');
+  assert.equal(getNextScene('security'), 'hero');
   assert.equal(getNextScene('hero'), 'polaroids');
-  assert.equal(getNextScene('polaroids'), 'magazine');
+  assert.equal(getNextScene('polaroids'), 'quiz');
+  assert.equal(getNextScene('quiz'), 'magazine');
   assert.equal(getNextScene('magazine'), 'collage');
   assert.equal(getNextScene('collage'), 'surprise');
   assert.equal(getNextScene('surprise'), 'idcard');
-  assert.equal(getNextScene('idcard'), 'chat');
+  assert.equal(getNextScene('idcard'), 'moon');
+  assert.equal(getNextScene('moon'), 'chat');
   assert.equal(getNextScene('chat'), 'intro');
 });
 
 test('getPrevScene steps backward and clamps at intro', () => {
   assert.equal(getPrevScene('intro'), 'intro');
-  assert.equal(getPrevScene('hero'), 'intro');
+  assert.equal(getPrevScene('security'), 'intro');
+  assert.equal(getPrevScene('hero'), 'security');
+  assert.equal(getPrevScene('quiz'), 'polaroids');
+  assert.equal(getPrevScene('magazine'), 'quiz');
   assert.equal(getPrevScene('idcard'), 'surprise');
+  assert.equal(getPrevScene('moon'), 'idcard');
   assert.equal(getPrevScene('surprise'), 'collage');
-  assert.equal(getPrevScene('chat'), 'idcard');
+  assert.equal(getPrevScene('chat'), 'moon');
   assert.equal(canGoBack('intro'), false);
+  assert.equal(canGoBack('security'), true);
   assert.equal(canGoBack('hero'), true);
 });
 
 test('getSceneIndex and getSceneProgress compute accurate positions', () => {
   assert.equal(getSceneIndex('intro'), 0);
-  assert.equal(getSceneIndex('surprise'), 5);
-  assert.equal(getSceneIndex('chat'), 7);
-  assert.equal(getSceneProgress('intro'), 1 / 8);
-  assert.equal(getSceneProgress('surprise'), 6 / 8);
+  assert.equal(getSceneIndex('security'), 1);
+  assert.equal(getSceneIndex('hero'), 2);
+  assert.equal(getSceneIndex('quiz'), 4);
+  assert.equal(getSceneIndex('surprise'), 7);
+  assert.equal(getSceneIndex('moon'), 9);
+  assert.equal(getSceneIndex('chat'), 10);
+  assert.equal(getSceneProgress('intro'), 1 / 11);
+  assert.equal(getSceneProgress('security'), 2 / 11);
+  assert.equal(getSceneProgress('quiz'), 5 / 11);
+  assert.equal(getSceneProgress('moon'), 10 / 11);
   assert.equal(getSceneProgress('chat'), 1);
 });
 

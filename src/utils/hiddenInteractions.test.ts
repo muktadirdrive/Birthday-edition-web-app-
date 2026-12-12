@@ -36,7 +36,7 @@ test('recordDiscoveredSecret appends uniquely without duplicating existing IDs',
 });
 
 test('getSecretProgressLabel formats bounded discovery counts cleanly', () => {
-  assert.equal(getSecretProgressLabel(0), '0 of 8 hidden notes discovered');
-  assert.equal(getSecretProgressLabel(3), '3 of 8 hidden notes discovered');
-  assert.equal(getSecretProgressLabel(99), '8 of 8 hidden notes discovered');
+  assert.equal(getSecretProgressLabel(0), '0 of 11 hidden notes discovered');
+  assert.equal(getSecretProgressLabel(3), '3 of 11 hidden notes discovered');
+  assert.equal(getSecretProgressLabel(99), '11 of 11 hidden notes discovered');
 });
