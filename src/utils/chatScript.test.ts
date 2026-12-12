@@ -17,9 +17,15 @@ test('buildInitialChatSequence ends with the hug message flagged for Read receip
   assert.equal(seq[seq.length - 2].showReceiptAndHeart, false);
 });
 
-test('AUTO_TYPED_REPLIES begins with the exact requested birthday line and includes a second reply', () => {
+test('AUTO_TYPED_REPLIES begins with the birthday greeting and closes with the two new sign-off SMS messages', () => {
   assert.equal(AUTO_TYPED_REPLIES[0], 'Happpyyeee birthday My Girl 💖');
-  assert.equal(AUTO_TYPED_REPLIES.length, 2);
+  assert.equal(
+    AUTO_TYPED_REPLIES[1],
+    'Now go enjoy every second of your special day, birthday girl ✨'
+  );
+  assert.equal(AUTO_TYPED_REPLIES[2], 'Love you, Aysha 🎀');
+  assert.equal(AUTO_TYPED_REPLIES[3], 'Always your Superman❌ Batman❌ Salman ✔️');
+  assert.equal(AUTO_TYPED_REPLIES.length, 4);
 });
 
 test('getNextTypingSlice bounds character slices cleanly', () => {

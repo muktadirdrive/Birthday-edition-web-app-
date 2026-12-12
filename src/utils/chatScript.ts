@@ -22,6 +22,8 @@ export const CORE_BIRTHDAY_MESSAGES: string[] = [
 export const AUTO_TYPED_REPLIES: string[] = [
   'Happpyyeee birthday My Girl 💖',
   'Now go enjoy every second of your special day, birthday girl ✨',
+  'Love you, Aysha 🎀',
+  'Always your Superman❌ Batman❌ Salman ✔️',
 ];
 
 export function buildInitialChatSequence(): ScriptedChatItem[] {

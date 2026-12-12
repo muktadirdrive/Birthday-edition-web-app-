@@ -195,13 +195,114 @@
   animation-delay: 4s;
 }
 
+@keyframes secPulseGlow {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes secScanSweep {
+  0% {
+    transform: translate3d(0, -14dvh, 0);
+  }
+  100% {
+    transform: translate3d(0, 114dvh, 0);
+  }
+}
+
+@keyframes secBorderPulse {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+@keyframes secRingPing {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes secTokenDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.06;
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+    opacity: 0.14;
+  }
+}
+
+@keyframes secSparkleRise {
+  0% {
+    transform: translate3d(0, 24px, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.92;
+  }
+  75% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(0, -170px, 0);
+    opacity: 0;
+  }
+}
+
+.sec-pulse-glow {
+  animation: secPulseGlow 4s ease-in-out infinite;
+}
+
+.sec-scan-sweep {
+  animation: secScanSweep 6s linear infinite;
+}
+
+.sec-border-pulse {
+  animation: secBorderPulse 2.8s ease-in-out infinite;
+}
+
+.sec-ring-ping {
+  animation: secRingPing 2s ease-out infinite;
+}
+
+.sec-token-drift {
+  animation: secTokenDrift 12s ease-in-out infinite;
+}
+
+.sec-sparkle-rise {
+  animation: secSparkleRise 3s ease-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scrapbook-petal,
   .scrapbook-flutter,
   .scrapbook-flutter-slow,
   .scrapbook-twinkle,
   .scrapbook-twinkle-delay,
-  .scrapbook-confetti {
+  .scrapbook-confetti,
+  .sec-pulse-glow,
+  .sec-scan-sweep,
+  .sec-border-pulse,
+  .sec-ring-ping,
+  .sec-token-drift,
+  .sec-sparkle-rise {
     animation: none !important;
   }
 }
